@@ -1,9 +1,11 @@
 import type { ReactNode } from 'react'
 import type { FrameCtx } from '../types.ts'
-import { artInfo, artUrl, useEnv } from './stage.tsx'
+import { artInfo, artLog, artUrl, useEnv } from './stage.tsx'
 import { E, at, clamp, hash, ramp, step, sway, type Num } from './time.ts'
 
 export type Who = 'aman' | 'laozhou' | 'azhou' | 'qianpo' | 'husan'
+/** 路人，不说话 */
+export type Folk = 'nong' | 'sao' | 'sheng' | 'lu'
 type P2 = [x: number, y: number]
 interface PoseArt { file: string; /** 源图里：站直时头顶的 y、脚底 y、两脚中点 x */ top: number; foot: number; cx: number; /** 脸、手的位置（源图坐标） */ head: P2; hand: P2 }
 interface Person { native: 'L' | 'R'; /** 相对阿满的身高 */ tall: number; poses: Record<string, PoseArt> }
@@ -48,11 +50,16 @@ export const PEOPLE = {
     /** 弯腰凑近说悄悄话 */ whisper: p('husan-d', 1540, 1508, 492, [320, 270], [210, 360]),
     /** 垂头拎着空钱袋 */ broke: p('husan-e', 1530, 1516, 488, [380, 250], [160, 490]),
   } },
-} satisfies Record<Who, Person>
-export type PoseOf<W extends Who> = keyof (typeof PEOPLE)[W]['poses'] & string
+  // 路人：没有名字、不说话，排队、围观、做买卖用
+  nong: { native: 'R', tall: .97, poses: { /** 斗笠蓑衣的老农，拢袖看天 */ wait: p('luren-a', 1510, 1526, 489, [573, 220], [591, 604]) } },
+  sao: { native: 'L', tall: .95, poses: { /** 挎菜篮的大嫂，拢着嘴议论 */ gossip: p('luren-b', 1510, 1522, 408, [353, 220], [238, 270]) } },
+  sheng: { native: 'R', tall: 1.02, poses: { /** 夹着伞的书生，搭手张望 */ peer: p('luren-c', 1560, 1512, 323, [742, 190], [832, 118]) } },
+  lu: { native: 'R', tall: 1, poses: { /** 打伞行人的背影 */ back: p('luren-d', 1200, 1502, 466, [458, 374], [594, 515]) } },
+} satisfies Record<Who | Folk, Person>
+export type PoseOf<W extends Who | Folk> = keyof (typeof PEOPLE)[W]['poses'] & string
 
 type Face = 'L' | 'R'
-export interface ActorProps<W extends Who> {
+export interface ActorProps<W extends Who | Folk> {
   c: FrameCtx; who: W
   /** 姿势名，或 [[秒, 姿势], …] 到点换（带一下皮影式的顿挫，脚不动） */ pose: PoseOf<W> | readonly (readonly [number, PoseOf<W>])[]
   /** 两脚中点。给关键帧就会走过去（有步态，走出画面写 -300 / 1900） */ x: Num
@@ -64,13 +71,14 @@ export interface ActorProps<W extends Who> {
   o?: number; shadow?: boolean
   /** 在人物前面、跟着人物走的东西，坐标是舞台坐标 */ children?: ReactNode
 }
-const native = (who: Who) => PEOPLE[who].native
-const pose = (who: Who, name: string) => (PEOPLE[who].poses as Record<string, PoseArt>)[name]
+const native = (who: Who | Folk) => PEOPLE[who].native
+const pose = (who: Who | Folk, name: string) => (PEOPLE[who].poses as Record<string, PoseArt>)[name]
 
-export function Actor<W extends Who>({ c, who, pose: ps, x, y = 830, h = 640, face, em = 0, tilt = 0, o = 1, shadow = true, children }: ActorProps<W>) {
+export function Actor<W extends Who | Folk>({ c, who, pose: ps, x, y = 830, h = 640, face, em = 0, tilt = 0, o = 1, shadow = true, children }: ActorProps<W>) {
   const { reduced } = useEnv(), t = c.t, X = at(t, x), Y = at(t, y), H = at(t, h) * PEOPLE[who].tall
   const keys = typeof ps === 'string' ? null : ps, name = keys ? step(t, keys) : ps as string
   const art = pose(who, name) ?? Object.values(PEOPLE[who].poses)[0], info = artInfo('cast/' + art.file), k = H / (art.foot - art.top)
+  if (artLog.on && keys) for (const [, n] of keys) { const q = pose(who, n); if (q) artUrl('cast/' + q.file) }
   // 换姿势：先蹲一下，再弹起来
   let sq = 0
   if (keys) for (const [s] of keys.slice(1)) sq = Math.max(sq, t < s ? ramp(t, s - .1, s, E.in) : 1 - ramp(t, s, s + .34, E.back))
@@ -97,7 +105,7 @@ export function Shadow({ x, y, rx, o = .32 }: { x: number; y: number; rx: number
   return <g opacity={o} fill="#1a1008"><ellipse cx={x} cy={y} rx={rx} ry={rx * .16} opacity=".35" /><ellipse cx={x} cy={y} rx={rx * .8} ry={rx * .12} opacity=".45" /><ellipse cx={x} cy={y} rx={rx * .56} ry={rx * .08} opacity=".5" /></g>
 }
 /** 人物身上某一点在舞台上的坐标：往手里塞东西、从嘴边引一条线、镜头推到脸上，都用它 */
-export function spot<W extends Who>(who: W, name: PoseOf<W>, part: 'head' | 'hand', o: { x: number; y?: number; h?: number; face?: Face }): P2 {
+export function spot<W extends Who | Folk>(who: W, name: PoseOf<W>, part: 'head' | 'hand', o: { x: number; y?: number; h?: number; face?: Face }): P2 {
   const a = pose(who, name), k = (o.h ?? 640) * PEOPLE[who].tall / (a.foot - a.top), s = (o.face ?? native(who)) === native(who) ? 1 : -1
   return [o.x + (a[part][0] - a.cx) * k * s, (o.y ?? 830) + (a[part][1] - a.foot) * k]
 }

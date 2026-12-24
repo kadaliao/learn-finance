@@ -1,14 +1,14 @@
 // 工具箱样张：每一拍摆一类组件，拿来抄。看图：node scripts/film-check.ts _kit --board；浏览器里看：/film.html?id=_kit
-import { Actor, Arrow, Area, Axes, Backdrop, Bar, BigNum, Board, Boat, C, Cam, Coin, CoinRain, Curve, E, Flow, Formula, Ledger, PEOPLE, Pile, Pool, Prop, Ring, Scale, Scroll, Seal, Slip, Spring, Stack, T, Tag, Timeline, Umbrella, Underline, fmt, fx, fy, ramp, scrollInner, spot, track, type Film, type PropName, type Who } from '../kit/index.ts'
+import { Actor, Arrow, Area, Axes, Backdrop, Bar, BigNum, Board, Boat, C, Cam, Coin, CoinRain, Curve, E, Flow, Formula, Ledger, PEOPLE, Pile, Pool, Prop, Ring, Scale, Scroll, Seal, Slip, Spring, Stack, T, Tag, Timeline, Umbrella, Underline, fmt, fx, fy, ramp, scrollInner, spot, track, type Film, type PropName, type Folk, type Who } from '../kit/index.ts'
 
-const CN: Record<Who, string> = { aman: '阿满', laozhou: '老周', azhou: '阿舟', qianpo: '钱婆婆', husan: '胡三' }
-const all = (Object.keys(PEOPLE) as Who[]).flatMap(w => Object.keys(PEOPLE[w].poses).map(p => [w, p] as const))
+const CN: Record<Who | Folk, string> = { nong: '老农', sao: '大嫂', sheng: '书生', lu: '路人', aman: '阿满', laozhou: '老周', azhou: '阿舟', qianpo: '钱婆婆', husan: '胡三' }
+const all = (Object.keys(PEOPLE) as (Who | Folk)[]).flatMap(w => Object.keys(PEOPLE[w].poses).map(p => [w, p] as const))
 const NAMES: PropName[] = ['string', 'heap', 'abacus', 'chest', 'jar', 'sack', 'umbrella-shut', 'umbrella', 'umbrella-red', 'ship', 'skiff', 'boat', 'crane-up', 'crane-down', 'pavilion', 'village', 'tower', 'bridge', 'pine', 'pines', 'grove', 'trees', 'm1', 'm2', 'm3', 'm4', 'm5', 'm6', 'm7', 'm8']
 const shot = (id: string, scene: Film['beats'][number]['scene'], cap: string) => ({ kind: 'shot' as const, id, enter: 'cut' as const, min: 6, lines: [{ who: 'narrator' as const, text: cap }], scene })
 
 const film: Film = {
   id: '_kit', title: '工具箱样张', logline: '给编剧抄的', beats: [
-    shot('cast', c => <g><Backdrop set="silk" />{all.map(([who, pose], i) => { const x = 100 + i % 9 * 175, y = 280 + Math.floor(i / 9) * 270, o = { x, y, h: 225 }, [hx, hy] = spot(who, pose as never, 'hand', o)
+    shot('cast', c => <g><Backdrop set="silk" />{all.map(([who, pose], i) => { const x = 85 + i % 11 * 143, y = 280 + Math.floor(i / 11) * 270, o = { x, y, h: 210 }, [hx, hy] = spot(who, pose as never, 'hand', o)
       return <g key={who + pose}><Actor c={c} who={who} pose={pose as never} {...o} /><circle cx={hx} cy={hy} r="9" fill="none" stroke={C.zhusha} strokeWidth="4" /><T x={x} y={y + 28} size={24} halo>{`${CN[who]} ${pose}`}</T></g> })}</g>, '全部姿势，红圈是手'),
     shot('props', () => <g><Backdrop set="silk" />{NAMES.map((n, i) => { const x = 90 + i % 10 * 158, y = 240 + Math.floor(i / 10) * 280; return <g key={n}><Prop name={n} x={x} y={y} h={n.startsWith('m') ? 90 : 170} o={1} /><T x={x} y={y + 34} size={24}>{n}</T></g> })}</g>, '画好的器物'),
     shot('money', c => <Cam c={c} path={[[0, 800, 450, 1], [c.dur, 800, 450, 1.04]]}><Backdrop set="bank" />

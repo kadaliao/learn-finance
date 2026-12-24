@@ -1,0 +1,236 @@
+{
+ "storm#0": {
+  "file": "money-creation/5235d111a52e17.mp3",
+  "hash": "5235d111a52e17",
+  "dur": 3.586,
+  "env": "378775982000534733953886670287388569756876000"
+ },
+ "storm#1": {
+  "file": "money-creation/d26f58be08122b.mp3",
+  "hash": "d26f58be08122b",
+  "dur": 3.027,
+  "env": "04975777832585300056387446673584425400"
+ },
+ "storm#2": {
+  "file": "money-creation/e4b094434c0120.mp3",
+  "hash": "e4b094434c0120",
+  "dur": 1.099,
+  "env": "289444345647100"
+ },
+ "thief#0": {
+  "file": "money-creation/ecda420a3d9caf.mp3",
+  "hash": "ecda420a3d9caf",
+  "dur": 3.895,
+  "env": "474748646211249936323210003510053530002692114200"
+ },
+ "check.savers#0": {
+  "file": "money-creation/dfc16508a32978.mp3",
+  "hash": "dfc16508a32978",
+  "dur": 3.8,
+  "env": "79676367000028499755300004767135300006777842100"
+ },
+ "check.vault#0": {
+  "file": "money-creation/e182acfa7b0d6c.mp3",
+  "hash": "e182acfa7b0d6c",
+  "dur": 4.148,
+  "env": "599799684000248666327832100012356768610022152632000"
+ },
+ "check.none#0": {
+  "file": "money-creation/b0ef6b0f4b3f17.mp3",
+  "hash": "b0ef6b0f4b3f17",
+  "dur": 3.308,
+  "env": "48994000397487467510001547500433468435100"
+ },
+ "extra#0": {
+  "file": "money-creation/6965fa0c51c31e.mp3",
+  "hash": "6965fa0c51c31e",
+  "dur": 4.699,
+  "env": "1662127965586723693321000254365565620003958400166533354200"
+ },
+ "extra#1": {
+  "file": "money-creation/e239b0eab1bf4a.mp3",
+  "hash": "e239b0eab1bf4a",
+  "dur": 1.827,
+  "env": "57565750050005885878500"
+ },
+ "extra#2": {
+  "file": "money-creation/1bb5993b2f3c6c.mp3",
+  "hash": "1bb5993b2f3c6c",
+  "dur": 1.275,
+  "env": "14425957465387300"
+ },
+ "ink#0": {
+  "file": "money-creation/f1ab5f2d5a6916.mp3",
+  "hash": "f1ab5f2d5a6916",
+  "dur": 2.151,
+  "env": "001543447872000774449241800"
+ },
+ "ink#1": {
+  "file": "money-creation/5fb555aea99e97.mp3",
+  "hash": "5fb555aea99e97",
+  "dur": 2.247,
+  "env": "4877594210016267752789777410"
+ },
+ "ink#2": {
+  "file": "money-creation/9e2e1f72e0866f.mp3",
+  "hash": "9e2e1f72e0866f",
+  "dur": 1.685,
+  "env": "0014888753750002665100"
+ },
+ "ink#3": {
+  "file": "money-creation/465d97404abd69.mp3",
+  "hash": "465d97404abd69",
+  "dur": 2.642,
+  "env": "236166410000048664000385666796500"
+ },
+ "air#0": {
+  "file": "money-creation/d92eb1b9592bbb.mp3",
+  "hash": "d92eb1b9592bbb",
+  "dur": 4.665,
+  "env": "139786100752582210000355595110016996717420001375343313200"
+ },
+ "air#1": {
+  "file": "money-creation/95b4d1065c8d1f.mp3",
+  "hash": "95b4d1065c8d1f",
+  "dur": 1.72,
+  "env": "5200055874797665358200"
+ },
+ "air#2": {
+  "file": "money-creation/1b78c5648f52fe.mp3",
+  "hash": "1b78c5648f52fe",
+  "dur": 2.389,
+  "env": "006982697585204614843384532400"
+ },
+ "spend#0": {
+  "file": "money-creation/2d636f518ecf94.mp3",
+  "hash": "2d636f518ecf94",
+  "dur": 2.319,
+  "env": "08976868684004666102745647400"
+ },
+ "spend#1": {
+  "file": "money-creation/b055317a5aca19.mp3",
+  "hash": "b055317a5aca19",
+  "dur": 3.722,
+  "env": "5666812866544100385585697570001285232767431100"
+ },
+ "greed#0": {
+  "file": "money-creation/80d7641c018059.mp3",
+  "hash": "80d7641c018059",
+  "dur": 3.323,
+  "env": "96133879846520550016857754100212546627500"
+ },
+ "husan#0": {
+  "file": "money-creation/7ae77c345dad51.mp3",
+  "hash": "7ae77c345dad51",
+  "dur": 2.8,
+  "env": "79888945634200021043235661001544200"
+ },
+ "sour.none#0": {
+  "file": "money-creation/718e78de09f50c.mp3",
+  "hash": "718e78de09f50c",
+  "dur": 2.825,
+  "env": "50035403465500077896137574675859800"
+ },
+ "sour.dent#0": {
+  "file": "money-creation/336697539e963f.mp3",
+  "hash": "336697539e963f",
+  "dur": 3.312,
+  "env": "69511064886847486972104650000322634554310"
+ },
+ "sour.broke#0": {
+  "file": "money-creation/1daf60ae41dafb.mp3",
+  "hash": "1daf60ae41dafb",
+  "dur": 4.299,
+  "env": "99646997654327744547857475466883003452000000324231100"
+ },
+ "hole.none#0": {
+  "file": "money-creation/67297114441fbb.mp3",
+  "hash": "67297114441fbb",
+  "dur": 4.157,
+  "env": "000797279645352200038785774443210007788630006653300"
+ },
+ "hole.dent#0": {
+  "file": "money-creation/625aa2fb18a017.mp3",
+  "hash": "625aa2fb18a017",
+  "dur": 5.634,
+  "env": "379648731297444520000277728856620124525430007222463003888785674265800"
+ },
+ "hole.broke#0": {
+  "file": "money-creation/1e465294584b76.mp3",
+  "hash": "1e465294584b76",
+  "dur": 4.067,
+  "env": "45676667465496813477850001977100074796430008754800"
+ },
+ "where#0": {
+  "file": "money-creation/1e61145fc2a199.mp3",
+  "hash": "1e61145fc2a199",
+  "dur": 2.874,
+  "env": "287687469600478475638775100386678200"
+ },
+ "where#1": {
+  "file": "money-creation/66a9506a7834d1.mp3",
+  "hash": "66a9506a7834d1",
+  "dur": 2.34,
+  "env": "188877406842600049664003655000"
+ },
+ "wipe.box#0": {
+  "file": "money-creation/b6cdad3a9deb8d.mp3",
+  "hash": "b6cdad3a9deb8d",
+  "dur": 3.279,
+  "env": "48947630000145445625673450022679912246400"
+ },
+ "wipe.box#1": {
+  "file": "money-creation/68519bebb3a628.mp3",
+  "hash": "68519bebb3a628",
+  "dur": 5.606,
+  "env": "475982200024225420000004897647945200027543323420002358400022233443100"
+ },
+ "wipe.split#0": {
+  "file": "money-creation/797432818548cf.mp3",
+  "hash": "797432818548cf",
+  "dur": 2.72,
+  "env": "0003334514259621000358577053569400"
+ },
+ "wipe.split#1": {
+  "file": "money-creation/68519bebb3a628.mp3",
+  "hash": "68519bebb3a628",
+  "dur": 5.606,
+  "env": "475982200024225420000004897647945200027543323420002358400022233443100"
+ },
+ "wipe.gone#0": {
+  "file": "money-creation/4bd973a0502f0c.mp3",
+  "hash": "4bd973a0502f0c",
+  "dur": 1.857,
+  "env": "025860003785775155524400"
+ },
+ "wipe.gone#1": {
+  "file": "money-creation/68519bebb3a628.mp3",
+  "hash": "68519bebb3a628",
+  "dur": 5.606,
+  "env": "475982200024225420000004897647945200027543323420002358400022233443100"
+ },
+ "end#0": {
+  "file": "money-creation/0fc0fdbca6f66e.mp3",
+  "hash": "0fc0fdbca6f66e",
+  "dur": 1.629,
+  "env": "795446610013648864300"
+ },
+ "end#1": {
+  "file": "money-creation/ef589eb20ff366.mp3",
+  "hash": "ef589eb20ff366",
+  "dur": 2.697,
+  "env": "9877644100065726863410065437440000"
+ },
+ "end#2": {
+  "file": "money-creation/843058b148c5ac.mp3",
+  "hash": "843058b148c5ac",
+  "dur": 3.325,
+  "env": "85720026743753757400005745847686465359500"
+ },
+ "end#3": {
+  "file": "money-creation/58de64e1784420.mp3",
+  "hash": "58de64e1784420",
+  "dur": 1.186,
+  "env": "3644675565589100"
+ }
+}

@@ -81,6 +81,8 @@ export default film
 | qianpo 钱婆婆 | 左 | `weigh` 提秤（秤）　`invite` 伸手请（掌心）　`stern` 拢袖冷眼（袖口）　`giggle` 掩口偷笑（捏的钱） |
 | husan 胡三 | 左 | `hype` 举扇嚷嚷（扇）　`panic` 抱头掉帽（头顶）　`smug` 抱臂斜眼（臂弯）　`whisper` 弯腰凑近（扇）　`broke` 拎空钱袋（钱袋） |
 
+路人（不说话，排队、围观、做买卖用，写法和主角一样，每人一个姿势）：`nong` 斗笠老农 `wait`　`sao` 挎篮大嫂 `gossip`　`sheng` 夹伞书生 `peer`　`lu` 打伞的背影 `back`。人群用它们错开大小、朝向叠几个，不要再手画小人。
+
 - 面对面站：左边的人朝右，右边的人朝左。朝向不对写 `face="L"`。
 - 往手里塞东西：`const [hx, hy] = spot('qianpo', 'invite', 'hand', { x, y, h })`，和 Actor 用同一组 x y h；翻了面也要传 `face`。`'head'` 是脸，推镜头用。
 - 阿满撑伞时伞会伸到头的左上方，占宽约 `h × .55`，旁边别放字。

@@ -1,7 +1,7 @@
 // 影片工具箱。编剧只从这里引：import { Cam, Backdrop, Actor, … } from '../../kit/index.ts'
 export * from './time.ts'
 export { Cam, Layer, Backdrop, Fade, T, VT, BigNum, onScene, useEnv, type CamKey } from './stage.tsx'
-export { Actor, Shadow, spot, PEOPLE, type Who, type PoseOf } from './actor.tsx'
+export { Actor, Shadow, spot, PEOPLE, type Who, type Folk, type PoseOf } from './actor.tsx'
 export { Stroke, Arrow, Ring, Underline, Axes, Curve, Area, Bar, Timeline, Coin, Clip, arc, through, fx, fy, type Frame, type Pt } from './brush.tsx'
 export { Prop, propH, Stack, stackH, Pile, CoinRain, Slip, Board, Ledger, Scroll, scrollInner, Seal, Tag, Scale, Umbrella, Pool, Flow, Boat, Spring, type PropName } from './props.tsx'
 export { Formula, type Part } from './formula.tsx'
