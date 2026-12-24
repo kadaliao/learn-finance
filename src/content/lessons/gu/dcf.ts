@@ -29,7 +29,7 @@ const lesson: Lesson = {
     { kind: 'list', ordered: true, items: ['逐年预测 5 到 10 年的 FCFF。', '在第 N 年末，用增长型永续年金算出之后所有现金流的价值，叫**终值**（terminal value）。', '把各年 FCFF 和终值按 WACC（见 [[wacc]]）折回今天，加起来。'] },
     {
       kind: 'formula',
-      tex: T`EV = \sum_{t=1}^{N}\frac{FCFF_t}{(1+WACC)^t} + \frac{TV_N}{(1+WACC)^N},\quad TV_N = \frac{FCFF_N\,(1+g)}{WACC-g}`,
+      tex: T`\begin{aligned}EV ={}& \sum_{t=1}^{N}\frac{FCFF_t}{(1+WACC)^t}\\ &+ \frac{TV_N}{(1+WACC)^N}\\ TV_N ={}& \frac{FCFF_N\,(1+g)}{WACC-g}\end{aligned}`,
       legend: [
         { sym: 'EV', mean: '企业价值（enterprise value）' },
         { sym: 'TV_N', mean: '第 N 年末的终值' },

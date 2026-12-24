@@ -30,6 +30,7 @@ figcaption { margin-top: 12px; font-size: var(--fs-1); color: var(--mo-2); line-
 .ls-table { margin-inline: 0; margin-bottom: 0 } .ls-table > div { overflow-x: auto } .ls-table table { border-collapse: collapse; width: 100%; font-size: var(--fs-1); line-height: 1.6; font-variant-numeric: tabular-nums } .ls-table th { text-align: left; font-weight: 600; color: var(--touqing); border-bottom: 2px solid var(--rc); padding: 8px 14px 8px 0; vertical-align: bottom } .ls-table td { border-bottom: 1px solid var(--line); padding: 10px 14px 10px 0; vertical-align: top } .ls-table td.num { white-space: nowrap }
 .ls-note { padding: 20px 26px 22px; background: color-mix(in oklab, var(--silv), transparent 58%); font-size: 16px; line-height: 1.85 } .ls-note h3 { font-size: var(--fs-3); margin-bottom: 4px }
 .katex { font-size: 1.06em }
+.tex-d.more { mask-image: linear-gradient(90deg, #000 86%, transparent) }
 
 .lesson .ls-main > section { margin-top: 88px }
 .lesson .ls-main > .ls-up { margin-top: 0; max-width: 940px } .ls-main > .ls-lab { max-width: 940px }

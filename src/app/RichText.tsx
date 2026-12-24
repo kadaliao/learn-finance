@@ -1,4 +1,4 @@
-import { Fragment, memo, type ReactNode } from 'react'
+import { Fragment, memo, useLayoutEffect, useRef, type ReactNode } from 'react'
 import katex from 'katex'
 import { NODE_BY_ID } from '../content/graph.ts'
 import { to } from '../lib/router.ts'
@@ -28,8 +28,25 @@ export function texHtml(tex: string, display = false) {
   if (h === undefined) texCache.set(k, h = katex.renderToString(tex.replace(/(\d),(?=\d{3})/g, '$1{,}'), { displayMode: display, throwOnError: false, strict: false }))
   return h
 }
+/** 独立公式：放不下就缩字，最多缩到六成多；还放不下才横向滚动，右边渐隐提示后面还有 */
+function TexBlock({ tex }: { tex: string }) {
+  const ref = useRef<HTMLDivElement>(null)
+  useLayoutEffect(() => {
+    const el = ref.current!, inner = el.firstElementChild as HTMLElement
+    const fit = () => {
+      inner.style.fontSize = ''
+      const k = el.clientWidth / el.scrollWidth
+      if (k < 1) inner.style.fontSize = `${Math.max(.64, k * .985)}em`
+      el.classList.toggle('more', el.scrollWidth > el.clientWidth + 2)
+    }
+    fit(); document.fonts?.ready.then(fit)
+    let w = el.clientWidth; const o = new ResizeObserver(() => { if (el.clientWidth !== w) { w = el.clientWidth; fit() } })
+    o.observe(el); return () => o.disconnect()
+  }, [tex])
+  return <div ref={ref} className="tex-d" tabIndex={-1} dangerouslySetInnerHTML={{ __html: texHtml(tex, true) }} />
+}
 export const Tex = memo(({ tex, display }: { tex: string; display?: boolean }) =>
-  display ? <div className="tex-d" tabIndex={-1} dangerouslySetInnerHTML={{ __html: texHtml(tex, true) }} /> : <span className="tex" dangerouslySetInnerHTML={{ __html: texHtml(tex) }} />)
+  display ? <TexBlock tex={tex} /> : <span className="tex" dangerouslySetInnerHTML={{ __html: texHtml(tex) }} />)
 
 /** 行内记号：**重点**、$公式$、[[泉]]。links=false 时泉名只当文字（放在按钮里用） */
 export const RichText = memo(({ children, links = true }: { children: string; links?: boolean }) =>

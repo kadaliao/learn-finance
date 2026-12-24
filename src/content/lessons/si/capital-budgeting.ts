@@ -21,7 +21,7 @@ const lesson: Lesson = {
     ] },
     { kind: 'h', text: '折旧不花钱，却能省税' },
     { kind: 'p', text: T`折旧是把过去买设备的钱分摊到各年，当年并没有现金流出。可它能压低应税利润，少交的税是真金白银，这叫**折旧税盾**（depreciation tax shield）。` },
-    { kind: 'formula', tex: T`OCF=(S-C)(1-T)+T\cdot Dep=(S-C-Dep)(1-T)+Dep`, legend: [
+    { kind: 'formula', tex: T`\begin{aligned}OCF&=(S-C)(1-T)+T\cdot Dep\\&=(S-C-Dep)(1-T)+Dep\end{aligned}`, legend: [
       { sym: 'OCF', mean: '项目当年的税后经营现金流，还没扣营运资本的变动' },
       { sym: 'S,\\ C', mean: '增量收入和增量付现成本。机会成本、侵蚀掉的利润也放进来' },
       { sym: 'Dep', mean: '当年可以在税前扣除的折旧' },
