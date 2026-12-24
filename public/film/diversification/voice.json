@@ -1,0 +1,188 @@
+{
+ "lunch#0": {
+  "file": "diversification/534c5a928ac7cd.mp3",
+  "hash": "534c5a928ac7cd",
+  "dur": 3.788,
+  "env": "63686993008484497400016746701745646476014228400"
+ },
+ "lunch#1": {
+  "file": "diversification/db5a817999a2b4.mp3",
+  "hash": "db5a817999a2b4",
+  "dur": 3.236,
+  "env": "0076686462387000178973475571648259525200"
+ },
+ "splash#0": {
+  "file": "diversification/ee2487a8ddb543.mp3",
+  "hash": "ee2487a8ddb543",
+  "dur": 1.287,
+  "env": "03840000285379200"
+ },
+ "splash#1": {
+  "file": "diversification/c42b8ec66d4d16.mp3",
+  "hash": "c42b8ec66d4d16",
+  "dur": 6.433,
+  "env": "8837971489627326610001765775664976782580013767464423245834620000083444135251000"
+ },
+ "guess#0": {
+  "file": "diversification/d52784b2d64bbd.mp3",
+  "hash": "d52784b2d64bbd",
+  "dur": 3.775,
+  "env": "08956556561006568544452000432551720068331588200"
+ },
+ "guess#1": {
+  "file": "diversification/f2ec5321c7c11a.mp3",
+  "hash": "f2ec5321c7c11a",
+  "dur": 2.744,
+  "env": "7992352644625400256468642756425500"
+ },
+ "join.low#0": {
+  "file": "diversification/4c3c4392fbb983.mp3",
+  "hash": "4c3c4392fbb983",
+  "dur": 1.805,
+  "env": "00304846956550024435400"
+ },
+ "join.low#1": {
+  "file": "diversification/78624d3ade4e72.mp3",
+  "hash": "78624d3ade4e72",
+  "dur": 6.075,
+  "env": "12993353656385330019951351663447000395478331830005674000267530035225225400"
+ },
+ "join.near#0": {
+  "file": "diversification/42193b524547fa.mp3",
+  "hash": "42193b524547fa",
+  "dur": 2.094,
+  "env": "587854394357932000358668100"
+ },
+ "join.near#1": {
+  "file": "diversification/78624d3ade4e72.mp3",
+  "hash": "78624d3ade4e72",
+  "dur": 6.075,
+  "env": "12993353656385330019951351663447000395478331830005674000267530035225225400"
+ },
+ "join.high#0": {
+  "file": "diversification/8011ee26d06b59.mp3",
+  "hash": "8011ee26d06b59",
+  "dur": 1.867,
+  "env": "005985331562110001444200"
+ },
+ "join.high#1": {
+  "file": "diversification/78624d3ade4e72.mp3",
+  "hash": "78624d3ade4e72",
+  "dur": 6.075,
+  "env": "12993353656385330019951351663447000395478331830005674000267530035225225400"
+ },
+ "eat#0": {
+  "file": "diversification/e3cd2bfe07c9e9.mp3",
+  "hash": "e3cd2bfe07c9e9",
+  "dur": 4.157,
+  "env": "003887410015989584687530003877575300019974866644000"
+ },
+ "eat#1": {
+  "file": "diversification/150e629281d85a.mp3",
+  "hash": "150e629281d85a",
+  "dur": 3.361,
+  "env": "255850001358696436560017839332533552335200"
+ },
+ "boats#0": {
+  "file": "diversification/f74a4e4f75e6b6.mp3",
+  "hash": "f74a4e4f75e6b6",
+  "dur": 2.016,
+  "env": "56469600013534413586368100"
+ },
+ "swell.few#0": {
+  "file": "diversification/178141a802167f.mp3",
+  "hash": "178141a802167f",
+  "dur": 1.668,
+  "env": "1582552136004854273000"
+ },
+ "swell.few#1": {
+  "file": "diversification/bd52c0fcf32d3c.mp3",
+  "hash": "bd52c0fcf32d3c",
+  "dur": 8.458,
+  "env": "8996411656983000399636962661006543582000322620026465663311100553355533400524229100018158422310032112200"
+ },
+ "swell.some#0": {
+  "file": "diversification/d1bd9b24cc4de0.mp3",
+  "hash": "d1bd9b24cc4de0",
+  "dur": 1.784,
+  "env": "26757983000054565387200"
+ },
+ "swell.some#1": {
+  "file": "diversification/bd52c0fcf32d3c.mp3",
+  "hash": "bd52c0fcf32d3c",
+  "dur": 8.458,
+  "env": "8996411656983000399636962661006543582000322620026465663311100553355533400524229100018158422310032112200"
+ },
+ "swell.many#0": {
+  "file": "diversification/1148f6a5f644ee.mp3",
+  "hash": "1148f6a5f644ee",
+  "dur": 2.069,
+  "env": "36457934540008622595342300"
+ },
+ "swell.many#1": {
+  "file": "diversification/bd52c0fcf32d3c.mp3",
+  "hash": "bd52c0fcf32d3c",
+  "dur": 8.458,
+  "env": "8996411656983000399636962661006543582000322620026465663311100553355533400524229100018158422310032112200"
+ },
+ "rest#0": {
+  "file": "diversification/997abc4a845c8a.mp3",
+  "hash": "997abc4a845c8a",
+  "dur": 4.327,
+  "env": "36857627900027784368455300010001143327211119980612600"
+ },
+ "result.more#0": {
+  "file": "diversification/c6e0faaf6acb26.mp3",
+  "hash": "c6e0faaf6acb26",
+  "dur": 2.853,
+  "env": "368995362002837400031110013252344200"
+ },
+ "result.more#1": {
+  "file": "diversification/b1a5a2ed2316b8.mp3",
+  "hash": "b1a5a2ed2316b8",
+  "dur": 2.587,
+  "env": "326483664299310004453814664343000"
+ },
+ "result.tea#0": {
+  "file": "diversification/b1e9ba01d19409.mp3",
+  "hash": "b1e9ba01d19409",
+  "dur": 5.284,
+  "env": "43788982533453410222131336125354241000000057224583001886644477200"
+ },
+ "result.tea#1": {
+  "file": "diversification/1ad01f4bd92ae2.mp3",
+  "hash": "1ad01f4bd92ae2",
+  "dur": 1.684,
+  "env": "0279734576745747865300"
+ },
+ "result.best#0": {
+  "file": "diversification/f00d36c47a968b.mp3",
+  "hash": "f00d36c47a968b",
+  "dur": 2.25,
+  "env": "0653832700066580003699685820"
+ },
+ "result.best#1": {
+  "file": "diversification/a287ebd2e51cfd.mp3",
+  "hash": "a287ebd2e51cfd",
+  "dur": 3.541,
+  "env": "00995001786344532321001385471001412286422300"
+ },
+ "bill#0": {
+  "file": "diversification/98abb452222293.mp3",
+  "hash": "98abb452222293",
+  "dur": 2.964,
+  "env": "3872300015863657846851002683864512500"
+ },
+ "bill#1": {
+  "file": "diversification/145aff92343657.mp3",
+  "hash": "145aff92343657",
+  "dur": 4.382,
+  "env": "598425456422100089846331140007834332100153756342447200"
+ },
+ "bill#2": {
+  "file": "diversification/85b19cd09d45a9.mp3",
+  "hash": "85b19cd09d45a9",
+  "dur": 3.157,
+  "env": "006942558497200255586870037663333585510"
+ }
+}

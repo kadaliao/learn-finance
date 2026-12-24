@@ -41,5 +41,6 @@
 - 债川：付息日剪票角（bond-basics）、一根轴三只辘轳（bond-pricing）、手提杆秤（ytm）、竹竿上的绸（yield-curve）、十年长的扁担（duration）、弯伞骨和直尺（convexity）、放出去的一百只鸽子（credit-risk）、官道和山路的镖（credit-spread）、一百扇窗与三级水潭（securitization）
 - 股江：末座没画线的粥碗（stock-basics）、梁上七块价牌和脚印（order-book）、漏钱的传匣（ddm）、没打开的画轴（dcf）、烧伞的灶（multiples）、跑在人前头翻过去的价牌（market-efficiency）、三层筛子（factor-models）、偏心的小戥子（behavioral）、把人吊上天的飞天伞（bubbles）
 - 衍峡：撕成两半的雨票晴票（no-arbitrage）、背利息的油坛子（forwards）、谁也不许动的箱子（swaps）、水位和搁船的石台（options）、两盏走马灯一个影子（put-call-parity）、雨线分开的两个世界（binomial）、漫出书房的纸（bsm）、船上的跷跷板（greeks）、石碑上的水线（var）
+- 衡水：接一截剪一截的绳（returns）、十个明天填坑推平（probability）、插进江底的竹竿（volatility）、越往上越薄的铜钱（risk-aversion）、步调不一的轿子（correlation）、几十条船驮一桌饭（diversification）、连成一张弓的纸鸢（efficient-frontier）、两座坡一面墙（sharpe）、潮水与船帮水线（capm）
 
 封面不要剧透：poster 那一拍不能露出第一个猜数或断案的答案。
