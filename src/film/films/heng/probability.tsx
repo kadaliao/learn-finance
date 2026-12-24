@@ -1,4 +1,5 @@
 import { Actor, Arrow, Backdrop, BigNum, Boat, C, Cam, Clip, Coin, CoinRain, E, Fade, Formula, Prop, Ring, Scroll, Stack, T, Tag, Umbrella, clamp, fmt, hash, lerp, pulse, ramp, spot, sway, track, type Film, type FrameCtx, type Line } from '../../kit/index.ts'
+import { Rain, Sun, Wet } from './_heng.tsx'
 
 // 全片只有这几个数。下雨净赚 1200，天晴倒赔 300，让位稳拿 150。一枚铜钱代表 50
 const HI = 1200, LO = -300, SURE = 150, CHIP = 50, P = .4, P2 = .2
@@ -9,15 +10,6 @@ const money = (v: number) => (v < 0 ? '−' : '') + fmt(Math.abs(v), 0)
 const DAYS = Array.from({ length: 100 }, (_, i) => hash(i + 1, 897) < P)
 const AVG = DAYS.reduce<number[]>((a, w, i) => [...a, ((a[i - 1] ?? 0) * i + (w ? HI : LO)) / (i + 1)], [])
 const avgAt = (n: number) => { const i = clamp(n, 1, 100) - 1, a = Math.floor(i); return lerp(AVG[a], AVG[Math.min(99, a + 1)], i - a) }
-
-/** 雨 */
-function Rain({ c, o = .5, n = 90, x0 = -100, x1 = 1700, y1 = 920 }: { c: FrameCtx; o?: number; n?: number; x0?: number; x1?: number; y1?: number }) {
-  return <g stroke="#e4eee9" strokeLinecap="round" opacity={o}>{Array.from({ length: n }, (_, i) => { const l = 34 + hash(i, 3) * 40, q = (hash(i, 1) + c.t * (1.1 + hash(i, 2) * .5)) % 1, x = x0 + hash(i, 5) * (x1 - x0) - q * 70, y = -80 + q * (y1 + 80); return <path key={i} d={`M${x} ${y}l${-l * .1} ${l}`} strokeWidth={2 + hash(i, 4) * 2} opacity={.4 + hash(i, 6) * .6} /> })}</g>
-}
-/** 一个日头 */
-const Sun = ({ x, y, r = 34, t = 0, o = 1 }: { x: number; y: number; r?: number; t?: number; o?: number }) => <g opacity={o}>{Array.from({ length: 12 }, (_, i) => { const a = i / 12 * 6.283 + t * .15; return <path key={i} d={`M${x + Math.cos(a) * r * 1.22} ${y + Math.sin(a) * r * 1.22}L${x + Math.cos(a) * r * (i % 2 ? 1.5 : 1.66)} ${y + Math.sin(a) * r * (i % 2 ? 1.5 : 1.66)}`} stroke={C.zhusha} strokeWidth={r * .13} strokeLinecap="round" /> })}<circle cx={x} cy={y} r={r} fill={C.zhusha} stroke={C.nijin} strokeWidth={r * .1} /></g>
-/** 一个雨天：小伞底下几道雨 */
-const Wet = ({ x, y, s = 1, t = 0, o = 1 }: { x: number; y: number; s?: number; t?: number; o?: number }) => <g opacity={o}>{[-34, -14, 12, 34].map((d, i) => { const q = (t * 1.3 + hash(i, 8)) % 1; return <path key={d} d={`M${x + d * s} ${y + (4 + q * 34) * s}l${-3 * s} ${15 * s}`} stroke={C.shiqing} strokeWidth={5 * s} strokeLinecap="round" opacity={1 - q * .7} /> })}<Prop name="umbrella" x={x} y={y + 56 * s} h={104 * s} /></g>
 
 /* —— 十个明天 —— */
 const ORDER = [3, 7, 1, 8, 5, 0, 9, 4, 2, 6], G = 610, W = 96, GAP = 12, SIT = 12, X = (i: number) => 800 + (i - 4.5) * 140
@@ -51,7 +43,7 @@ const MARKS = ({ x, y, k, c, w = 1000, seed = 0 }: { x: number; y: number; k: nu
 const film: Film = {
   id: 'probability', title: '十个明天', music: 'xing',
   logline: '明天下不下雨，谁也不知道。可明天值多少钱，算得出来。',
-  poster: { beat: 'level', t: 3.2 },
+  poster: { beat: 'offer', t: 4 },
   beats: [
     {
       kind: 'shot', id: 'offer', enter: 'cut', cues: [{ at: .1, sfx: 'water', gain: .4 }, { at: { line: 0, f: .7 }, sfx: 'coins', gain: .5 }],
@@ -195,7 +187,7 @@ const film: Film = {
     {
       kind: 'choose', id: 'last', auto: 'sell', enter: 'scroll',
       lines: [
-        { who: 'husan', text: '阿满！今天船位让不让？还是一百五！', style: 'breathless, eager' },
+        { who: 'husan', text: '阿满，船位今天卖不卖？还是一百五！', style: 'clear and brisk, asking again' },
         { who: 'laozhou', text: '今天这天色，十回里两回雨。', style: 'glancing at the sky' },
       ],
       prompt: '只有两成雨。这回呢？',

@@ -1,0 +1,188 @@
+{
+ "steady#0": {
+  "file": "efficient-frontier/a0f899875889ab.mp3",
+  "hash": "a0f899875889ab",
+  "dur": 5.808,
+  "env": "00883253469854378310039522691172454020003386256561482004644680079643400"
+ },
+ "steady#1": {
+  "file": "efficient-frontier/61afbcd599a9bc.mp3",
+  "hash": "61afbcd599a9bc",
+  "dur": 2.322,
+  "env": "36740069887465242450577443300"
+ },
+ "steady#2": {
+  "file": "efficient-frontier/567ef50e459301.mp3",
+  "hash": "567ef50e459301",
+  "dur": 4.023,
+  "env": "00345224581000982554530634745744523320077448534200"
+ },
+ "rules#0": {
+  "file": "efficient-frontier/84a9c32c79da4a.mp3",
+  "hash": "84a9c32c79da4a",
+  "dur": 2.841,
+  "env": "135569701747391001235643410483747100"
+ },
+ "rules#1": {
+  "file": "efficient-frontier/d36fa7f8dd7441.mp3",
+  "hash": "d36fa7f8dd7441",
+  "dur": 3.598,
+  "env": "442256810025100162001124596000392002681059100"
+ },
+ "bet#0": {
+  "file": "efficient-frontier/f6b684fba3e4e2.mp3",
+  "hash": "f6b684fba3e4e2",
+  "dur": 2.763,
+  "env": "58500088664810067863753200686428300"
+ },
+ "closer.bond#0": {
+  "file": "efficient-frontier/ca45fc16ea5ee8.mp3",
+  "hash": "ca45fc16ea5ee8",
+  "dur": 1.901,
+  "env": "765484766700088159874710"
+ },
+ "closer.bond#1": {
+  "file": "efficient-frontier/44a238516750ac.mp3",
+  "hash": "44a238516750ac",
+  "dur": 4.059,
+  "env": "99856246696435266000155300154500016100385401575600"
+ },
+ "closer.bond#2": {
+  "file": "efficient-frontier/31b0b756fb4d6a.mp3",
+  "hash": "31b0b756fb4d6a",
+  "dur": 1.768,
+  "env": "49621000034211763685000"
+ },
+ "closer.bit#0": {
+  "file": "efficient-frontier/ec5c2b8185baa9.mp3",
+  "hash": "ec5c2b8185baa9",
+  "dur": 3.064,
+  "env": "15856630001255338971005971004863545700"
+ },
+ "closer.bit#1": {
+  "file": "efficient-frontier/44a238516750ac.mp3",
+  "hash": "44a238516750ac",
+  "dur": 4.059,
+  "env": "99856246696435266000155300154500016100385401575600"
+ },
+ "closer.bit#2": {
+  "file": "efficient-frontier/31b0b756fb4d6a.mp3",
+  "hash": "31b0b756fb4d6a",
+  "dur": 1.768,
+  "env": "49621000034211763685000"
+ },
+ "closer.half#0": {
+  "file": "efficient-frontier/c127b6376b1e5b.mp3",
+  "hash": "c127b6376b1e5b",
+  "dur": 3.612,
+  "env": "245573559000144562213798740001687410179535300"
+ },
+ "closer.half#1": {
+  "file": "efficient-frontier/44a238516750ac.mp3",
+  "hash": "44a238516750ac",
+  "dur": 4.059,
+  "env": "99856246696435266000155300154500016100385401575600"
+ },
+ "closer.half#2": {
+  "file": "efficient-frontier/31b0b756fb4d6a.mp3",
+  "hash": "31b0b756fb4d6a",
+  "dur": 1.768,
+  "env": "49621000034211763685000"
+ },
+ "why#0": {
+  "file": "efficient-frontier/e559645615a6b1-sl2k.mp3",
+  "hash": "e559645615a6b1+sl2k",
+  "dur": 4.458,
+  "env": "5564286467986944100335939532373000226634301751106723400"
+ },
+ "why#1": {
+  "file": "efficient-frontier/bb904615f624e4-sl2m.mp3",
+  "hash": "bb904615f624e4+sl2m",
+  "dur": 1.801,
+  "env": "00446668784002184558500"
+ },
+ "ship#0": {
+  "file": "efficient-frontier/68f474437aba29.mp3",
+  "hash": "68f474437aba29",
+  "dur": 3.76,
+  "env": "48759677750007008228867683869500777651066567000"
+ },
+ "bow#0": {
+  "file": "efficient-frontier/517c3818726e53.mp3",
+  "hash": "517c3818726e53",
+  "dur": 2.764,
+  "env": "44365524688369266018653046736476200"
+ },
+ "bow#1": {
+  "file": "efficient-frontier/bf0c9f0cfb7b6b.mp3",
+  "hash": "bf0c9f0cfb7b6b",
+  "dur": 6.292,
+  "env": "56577987276100056225836518721333262001579953500122322400038982781000221212700"
+ },
+ "bow#2": {
+  "file": "efficient-frontier/f5f479ce8fb5ef.mp3",
+  "hash": "f5f479ce8fb5ef",
+  "dur": 3.724,
+  "env": "7957708997335434312300014321044014511222443300"
+ },
+ "who#0": {
+  "file": "efficient-frontier/35125d2b2eaf75.mp3",
+  "hash": "35125d2b2eaf75",
+  "dur": 3.606,
+  "env": "875487397332266000153371155950006726865546200"
+ },
+ "pick.qianpo#0": {
+  "file": "efficient-frontier/4a5e0a7aefb24b.mp3",
+  "hash": "4a5e0a7aefb24b",
+  "dur": 2.878,
+  "env": "008974777884698485427410006872837000"
+ },
+ "pick.qianpo#1": {
+  "file": "efficient-frontier/35fe10351d8ea4.mp3",
+  "hash": "35fe10351d8ea4",
+  "dur": 2.533,
+  "env": "88644540045687654001675674985100"
+ },
+ "pick.qianpo#2": {
+  "file": "efficient-frontier/7417cf331af000.mp3",
+  "hash": "7417cf331af000",
+  "dur": 4.628,
+  "env": "599462532362100013797841132551100013233111019853312531100"
+ },
+ "pick.aman#0": {
+  "file": "efficient-frontier/38dd0c66d9d266-lk90.mp3",
+  "hash": "38dd0c66d9d266+lk90",
+  "dur": 3.4,
+  "env": "087858500006725477500069986692001535856700"
+ },
+ "pick.aman#1": {
+  "file": "efficient-frontier/7417cf331af000.mp3",
+  "hash": "7417cf331af000",
+  "dur": 4.628,
+  "env": "599462532362100013797841132551100013233111019853312531100"
+ },
+ "pick.azhou#0": {
+  "file": "efficient-frontier/aa349340d2e27e.mp3",
+  "hash": "aa349340d2e27e",
+  "dur": 3.784,
+  "env": "24583639800014533667467000481265387860079714900"
+ },
+ "pick.azhou#1": {
+  "file": "efficient-frontier/7417cf331af000.mp3",
+  "hash": "7417cf331af000",
+  "dur": 4.628,
+  "env": "599462532362100013797841132551100013233111019853312531100"
+ },
+ "home#0": {
+  "file": "efficient-frontier/efd03fca27c2e4.mp3",
+  "hash": "efd03fca27c2e4",
+  "dur": 2.147,
+  "env": "016783005596356300353469500"
+ },
+ "home#1": {
+  "file": "efficient-frontier/0683c173ddd898.mp3",
+  "hash": "0683c173ddd898",
+  "dur": 1.428,
+  "env": "3316884277553320000"
+ }
+}

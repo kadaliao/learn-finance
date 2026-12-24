@@ -87,7 +87,7 @@ const COUNT = (n: number, y = 150) => <T x={800} y={y} size={56} halo>{`${Math.r
 const film: Film = {
   id: 'diversification', title: '江上一顿饭', music: 'xing',
   logline: '阿舟请客，汤泼了钱婆婆一脸。要让一桌饭在江上放稳，得拴几条船？',
-  poster: { beat: 'eat', t: 2 },
+  poster: { beat: 'splash', t: 2.2 },
   beats: [
     {
       kind: 'shot', id: 'lunch', enter: 'cut', pad: .1, cues: [{ at: .1, sfx: 'water', gain: .5 }],
@@ -167,8 +167,9 @@ const film: Film = {
       kind: 'shot', id: 'swell', enter: 'cut', pad: 1.2, cues: [{ at: { line: 1, f: .44 }, sfx: 'water', gain: 1 }, { at: { line: 1, f: .46 }, sfx: 'drum', gain: .5 }],
       lines: { by: 'boats', cases: { few: two('才这几条，当然晃。'), some: two('稳多了。可它还在晃。'), many: two('几十条了！怎么还在晃？') }, fallback: two('怎么还在晃？') },
       scene: c => {
-        const own = +c.vars.boats, n = own >= 10 ? own : own + (10 - own) * ramp(c.t, c.at(1) - .2, c.at(1, .12)), a = c.at(1, .12), b = c.at(1, .46), k = ramp(c.t, b - .3, b + .5), sea = { t: c.t + 12, comK: 1 - ramp(c.t, a - .5, a + .2) + k * 1.9, ownK: 1 - k }, m = deck(n, sea), sm = ramp(c.t, a, a + .4) * (1 - k), end = ramp(c.t, c.at(1, .8), c.at(1, .9)), side = Math.min(240, (380 + (Math.min(n, 10) - 1) * 98) * .48 - 42) // 船少板子短，人往桌边靠
-        return <Cam c={c} path={[[0, 800, 450, 1], [a, 800, 450, 1], [a + .8, 800, 560, 1.3], [b - .2, 800, 560, 1.3], [b + .7, 800, 450, 1]]}><Backdrop set="river" dim={.1 + .16 * k} />
+        // 两件事分先后：先只剩一排船，看小浪各晃各的；小浪淡掉，静一下，再整个江面连船一起抬；最后船加到四十条，照样抬
+        const own = +c.vars.boats, a = c.at(1, .12), b = c.at(1, .46), more = ramp(c.t, c.at(1, .7), c.at(1, .86)), n = own + (10 - own) * ramp(c.t, c.at(1) - .3, a) + 30 * more, calm = ramp(c.t, b - .75, b - .15), k = ramp(c.t, b, b + .7), sea = { t: c.t + 12, comK: 1 - ramp(c.t, a - .5, a + .2) + k * 1.9, ownK: 1 - calm }, m = deck(n, sea), sm = ramp(c.t, a, a + .4) * (1 - calm), end = ramp(c.t, c.at(1, .8), c.at(1, .9)), side = Math.min(240, (380 + (Math.min(n, 10) - 1) * 98) * .48 - 42) // 船少板子短，人往桌边靠
+        return <Cam c={c} path={[[0, 800, 450, 1], [a, 800, 450, 1], [a + .8, 800, 560, 1.3], [b - .4, 800, 560, 1.3], [b + .1, 800, 450, 1]]}><Backdrop set="river" dim={.1 + .16 * k} />
           <Fleet n={n} sea={sea}><Table c={c} x={800} y={Y0} sea={sea} n={n} s={lerp(.72, 1.1, clamp((n - 1) / 2))} /><Actor c={c} who="azhou" pose={[[0, 'muse'], [b, 'look']]} x={800 - side} y={Y0} h={290} shadow={false} /><Actor c={c} who="aman" pose={[[0, 'think'], [b + .2, 'shock']]} x={800 + side} y={Y0} h={290} shadow={false} /></Fleet>
           {sm > 0 && Array.from({ length: 10 }, (_, i) => { const v = lift(i, sea) - m; return Math.abs(v) > .2 && <Arrow key={i} from={[800 + (slotOf(i) - .5) * 126, 716]} to={[800 + (slotOf(i) - .5) * 126, 716 - v * 60]} bend={0} w={12} color={v > 0 ? '#fff0b8' : '#ffb08c'} o={sm} /> })}
           {k > .1 && [230, 1370].map(x => <g key={x} transform={`translate(0 ${-river(sea.t) * 20})`}><Arrow from={[x, 700]} to={[x, 470]} bend={0} w={13} color="#fff0b8" p={k} /></g>)}
