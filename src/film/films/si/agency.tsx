@@ -129,20 +129,27 @@ const film: Film = {
       },
     },
     {
-      kind: 'shot', id: 'why', enter: 'fade', cues: [{ at: { line: 0, f: .3 }, sfx: 'coin' }, { at: { line: 0, f: .95 }, sfx: 'drop' }],
-      lines: [
-        { who: 'laozhou', text: '坐这船，他心里舒坦，值八百。船亏的钱，他只摊五十。' },
-        { who: 'narrator', text: '替人做主，好处归自己，坏处大家摊。不用是坏人，也会点头。这就叫代理问题。' },
-      ],
+      kind: 'shot', id: 'why', enter: 'cut', pad: .3, cues: [{ at: { line: 0, f: .3 }, sfx: 'coin' }, { at: { line: 0, f: .95 }, sfx: 'drop' }],
+      lines: [{ who: 'laozhou', text: '坐这船，他心里舒坦，值八百。船亏的钱，他只摊五十。' }],
       scene: c => {
         const l = B * ramp(c.t, c.at(0, .22), c.at(0, .5)), r = his(A0) * ramp(c.t, c.at(0, .85), c.at(0, 1))
-        return <Cam c={c} path={[[0, 800, 450, 1], [c.dur, 800, 450, 1.04]]}><Backdrop set="silk" />
+        return <Cam c={c} path={[[0, 800, 450, 1], [c.dur, 780, 450, 1.05]]}><Backdrop set="silk" />
           <Scale x={580} y={770} h={480} l={l + 1} r={r + 1} left={l > 1 ? <Prop name="ship" x={0} y={-2} w={150 * clamp(l / B)} /> : undefined} right={r > 1 ? <Drip x={0} y={-24} s={56} color={C.zhusha} /> : undefined} />
           <Fade c={c} from={c.at(0, .35)}><T x={225} y={330} size={44} halo color={C.shilv}>心里舒坦 800</T></Fade><Fade c={c} from={c.at(0, .9)}><T x={940} y={650} size={44} halo color={C.zhusha}>他摊 50</T></Fade>
-          <Actor c={c} who="husan" pose="hype" x={1340} y={1170} h={900} shadow={false} />
-          <Formula c={c} at={c.at(1, .08)} x={580} y={150} size={76} tex={String.raw`\k{b}{800}>\k{a}{1\%}\times\k{l}{5{,}000}`} parts={{ b: { at: c.at(1, .08), color: C.shilv }, a: { at: c.at(1, .3), color: C.zhusha }, l: { at: c.at(1, .34) } }} />
+          <Actor c={c} who="husan" pose={[[0, 'smug'], [c.at(0, .6), 'whisper']]} x={1330} y={1170} h={900} shadow={false} />
+          <Formula c={c} at={c.at(0, .4)} x={580} y={150} size={76} tex={String.raw`\k{b}{800}>\k{a}{1\%}\times\k{l}{5{,}000}`} parts={{ b: { at: c.at(0, .4), color: C.shilv }, a: { at: c.at(0, .75), color: C.zhusha }, l: { at: c.at(0, .85) } }} />
         </Cam>
       },
+    },
+    {
+      kind: 'shot', id: 'nod', enter: 'cut',
+      lines: [{ who: 'narrator', text: '替人做主，好处归自己，坏处大家摊。不用是坏人，也会点头。这就叫代理问题。' }],
+      scene: c => <Cam c={c} path={[[0, 640, 430, 1.32], [c.at(0, .34), 640, 430, 1.34], [c.at(0, .42), 800, 450, 1.02], [c.dur, 800, 450, 1.06]]}><Backdrop set="shop" dim={.25} soft={.6} />
+        <Actor c={c} who="husan" pose="smug" x={560} y={1150} h={880} shadow={false} />
+        {/* 退开一步：同一笔船钱，他摊一滴，后面的人摊九十九滴 */}
+        <Actor c={c} who="aman" pose={[[0, 'doubt'], [c.at(0, .75), 'regret']]} x={1050} y={1130} h={720} shadow={false} /><Actor c={c} who="laozhou" pose="sigh" x={1360} y={1130} h={720} shadow={false} />
+        <Drip x={330} y={330} s={92} color={C.zhusha} />{Array.from({ length: 99 }, (_, i) => <Drip key={i} x={985 + i % 11 * 50} y={62 + Math.floor(i / 11) * 38} s={34} color={C.shiqing} o={ramp(c.t, c.at(0, .3) + i * .006, c.at(0, .32) + i * .006 + .25)} />)}
+        <Fade c={c} from={c.at(0, .84)}><T x={800} y={690} size={92} halo color={C.zhusha}>代理问题</T></Fade></Cam>,
     },
     {
       kind: 'shot', id: 'plan', enter: 'cut',

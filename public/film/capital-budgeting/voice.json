@@ -1,0 +1,230 @@
+{
+ "open#0": {
+  "file": "capital-budgeting/f5a7920dd73a57.mp3",
+  "hash": "f5a7920dd73a57",
+  "dur": 3.448,
+  "env": "4537747100313353535035370088564464622989700"
+ },
+ "open#1": {
+  "file": "capital-budgeting/344c4b2fd3f7e0.mp3",
+  "hash": "344c4b2fd3f7e0",
+  "dur": 1.086,
+  "env": "788675006677200"
+ },
+ "open#2": {
+  "file": "capital-budgeting/319a846ba3d3fa.mp3",
+  "hash": "319a846ba3d3fa",
+  "dur": 2.838,
+  "env": "358843200013673636510004589534753100"
+ },
+ "drink#0": {
+  "file": "capital-budgeting/afd1c737bbbf4b.mp3",
+  "hash": "afd1c737bbbf4b",
+  "dur": 1.993,
+  "env": "5626687567414485755953100"
+ },
+ "rob.drink#0": {
+  "file": "capital-budgeting/af1f61b79e7d14.mp3",
+  "hash": "af1f61b79e7d14",
+  "dur": 1.018,
+  "env": "00078400598200"
+ },
+ "rob.drink#1": {
+  "file": "capital-budgeting/44f36dddd4d3e7.mp3",
+  "hash": "44f36dddd4d3e7",
+  "dur": 4.125,
+  "env": "237754800002599486352561002433595338100014382262700"
+ },
+ "rob.drink#2": {
+  "file": "capital-budgeting/1b903bb4313403.mp3",
+  "hash": "1b903bb4313403",
+  "dur": 0.953,
+  "env": "8193658755100"
+ },
+ "rob.wait#0": {
+  "file": "capital-budgeting/72fd2bb61caba9.mp3",
+  "hash": "72fd2bb61caba9",
+  "dur": 1.577,
+  "env": "88766500001675886600"
+ },
+ "rob.wait#1": {
+  "file": "capital-budgeting/44f36dddd4d3e7.mp3",
+  "hash": "44f36dddd4d3e7",
+  "dur": 4.125,
+  "env": "237754800002599486352561002433595338100014382262700"
+ },
+ "rob.wait#2": {
+  "file": "capital-budgeting/1b903bb4313403.mp3",
+  "hash": "1b903bb4313403",
+  "dur": 0.953,
+  "env": "8193658755100"
+ },
+ "rent#0": {
+  "file": "capital-budgeting/f22263e673dc83.mp3",
+  "hash": "f22263e673dc83",
+  "dur": 3.29,
+  "env": "89945521000484861369421001576786154223200"
+ },
+ "rent#1": {
+  "file": "capital-budgeting/e2d1facdd3e933.mp3",
+  "hash": "e2d1facdd3e933",
+  "dur": 3.178,
+  "env": "8935652000794566610001295510010024352000"
+ },
+ "rent#2": {
+  "file": "capital-budgeting/8d2466debad7da.mp3",
+  "hash": "8d2466debad7da",
+  "dur": 2.53,
+  "env": "03547748310011694857100044448200"
+ },
+ "rent#3": {
+  "file": "capital-budgeting/cb497e0da6eea0.mp3",
+  "hash": "cb497e0da6eea0",
+  "dur": 2.767,
+  "env": "00761487100098458730008687735622100"
+ },
+ "feng#0": {
+  "file": "capital-budgeting/fa97040ff817b0.mp3",
+  "hash": "fa97040ff817b0",
+  "dur": 2.725,
+  "env": "6567655435455412854820286826585100"
+ },
+ "fold.yes#0": {
+  "file": "capital-budgeting/65c22140e2a336.mp3",
+  "hash": "65c22140e2a336",
+  "dur": 2.787,
+  "env": "24868420003597433335510008743854100"
+ },
+ "fold.yes#1": {
+  "file": "capital-budgeting/8e8740a1bf1f42.mp3",
+  "hash": "8e8740a1bf1f42",
+  "dur": 8.113,
+  "env": "646425394000265642410002366383000481397997112000212700002787754210002456235741993884005651383331000"
+ },
+ "fold.no#0": {
+  "file": "capital-budgeting/cf586059acc125.mp3",
+  "hash": "cf586059acc125",
+  "dur": 2.062,
+  "env": "76310001275610007948487600"
+ },
+ "fold.no#1": {
+  "file": "capital-budgeting/8e8740a1bf1f42.mp3",
+  "hash": "8e8740a1bf1f42",
+  "dur": 8.113,
+  "env": "646425394000265642410002366383000481397997112000212700002787754210002456235741993884005651383331000"
+ },
+ "count#0": {
+  "file": "capital-budgeting/91008356f6db30.mp3",
+  "hash": "91008356f6db30",
+  "dur": 6.544,
+  "env": "59379732223003756676186510007600009895000736447753000730000565200059879244265300"
+ },
+ "later#0": {
+  "file": "capital-budgeting/9e59c4114f3705.mp3",
+  "hash": "9e59c4114f3705",
+  "dur": 3.118,
+  "env": "398960878663000667667176356565455555100"
+ },
+ "later#1": {
+  "file": "capital-budgeting/53fb70ba7c9812.mp3",
+  "hash": "53fb70ba7c9812",
+  "dur": 8.185,
+  "env": "0157994211641000353633544577235200001034556841966963388200023985179614300010221125533322245321462000"
+ },
+ "later#2": {
+  "file": "capital-budgeting/24184d6bff73f8.mp3",
+  "hash": "24184d6bff73f8",
+  "dur": 1.674,
+  "env": "5884643646735778556000"
+ },
+ "steal#0": {
+  "file": "capital-budgeting/5d4c086f352ea7.mp3",
+  "hash": "5d4c086f352ea7",
+  "dur": 5.005,
+  "env": "58859961047451941100323622200023367424511234267421000234658100"
+ },
+ "verdict.ok#0": {
+  "file": "capital-budgeting/6cab2c4cea9174.mp3",
+  "hash": "6cab2c4cea9174",
+  "dur": 4.64,
+  "env": "264594478466943332127523931000269331510004874554446132200"
+ },
+ "verdict.ok#1": {
+  "file": "capital-budgeting/5946c788f993bd.mp3",
+  "hash": "5946c788f993bd",
+  "dur": 1.364,
+  "env": "009600168553332000"
+ },
+ "verdict.ok#2": {
+  "file": "capital-budgeting/3d73f00f78080d.mp3",
+  "hash": "3d73f00f78080d",
+  "dur": 2.382,
+  "env": "244216530049832585101453114800"
+ },
+ "verdict.ok#3": {
+  "file": "capital-budgeting/16c084a4c911ef.mp3",
+  "hash": "16c084a4c911ef",
+  "dur": 2.739,
+  "env": "5755865465004877607978544567846910"
+ },
+ "verdict.bad#0": {
+  "file": "capital-budgeting/612bec157001c6.mp3",
+  "hash": "612bec157001c6",
+  "dur": 4.381,
+  "env": "133685689842100016373257000572314400158883001446333400"
+ },
+ "verdict.bad#1": {
+  "file": "capital-budgeting/5946c788f993bd.mp3",
+  "hash": "5946c788f993bd",
+  "dur": 1.364,
+  "env": "009600168553332000"
+ },
+ "verdict.bad#2": {
+  "file": "capital-budgeting/3d73f00f78080d.mp3",
+  "hash": "3d73f00f78080d",
+  "dur": 2.382,
+  "env": "244216530049832585101453114800"
+ },
+ "verdict.bad#3": {
+  "file": "capital-budgeting/16c084a4c911ef.mp3",
+  "hash": "16c084a4c911ef",
+  "dur": 2.739,
+  "env": "5755865465004877607978544567846910"
+ },
+ "pour.drink#0": {
+  "file": "capital-budgeting/812f660f6e7e75.mp3",
+  "hash": "812f660f6e7e75",
+  "dur": 1.929,
+  "env": "6445850115947683017586300"
+ },
+ "pour.drink#1": {
+  "file": "capital-budgeting/e3f191c6cde1f0.mp3",
+  "hash": "e3f191c6cde1f0",
+  "dur": 1.203,
+  "env": "0026197673868000"
+ },
+ "pour.drink#2": {
+  "file": "capital-budgeting/663cb5bba28e2f.mp3",
+  "hash": "663cb5bba28e2f",
+  "dur": 1.899,
+  "env": "124678762469410001245200"
+ },
+ "pour.wait#0": {
+  "file": "capital-budgeting/900e18813b7f71.mp3",
+  "hash": "900e18813b7f71",
+  "dur": 1.501,
+  "env": "33475755651009867000"
+ },
+ "pour.wait#1": {
+  "file": "capital-budgeting/e3f191c6cde1f0.mp3",
+  "hash": "e3f191c6cde1f0",
+  "dur": 1.203,
+  "env": "0026197673868000"
+ },
+ "pour.wait#2": {
+  "file": "capital-budgeting/663cb5bba28e2f.mp3",
+  "hash": "663cb5bba28e2f",
+  "dur": 1.899,
+  "env": "124678762469410001245200"
+ }
+}

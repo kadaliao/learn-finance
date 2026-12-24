@@ -9,7 +9,7 @@ const coins = (v: number) => v / 1000, yuan = (v: number) => fmt(v, 0), YEAR = [
 /* —— 水路：往后的钱装船往今天开。s 是离今天还有几年，道道年关立在两年之间 —— */
 const DOCK = 280, YR = 372, X = (s: number) => DOCK + s * YR, GATE = (i: number) => X(i + .5)
 /** 江面放大，水从 y≈240 铺到画底 */
-const Water = ({ dim = 0 }: { dim?: number }) => <Backdrop set="river" zoom={2.6} tilt={1} depth={1} dim={dim} />
+const Water = ({ dim = 0, lift = 0 }: { dim?: number; lift?: number }) => <><Backdrop set="river" zoom={2.6} tilt={1} depth={1} dim={dim} />{lift > 0 && <><path d="M-800 262Q400 236 2400 268V1700H-800Z" fill="#8fdccb" opacity={lift} /><path d="M-800 262Q400 236 2400 268" fill="none" stroke="#f3edcb" strokeWidth="5" /></>}</>
 /** 年关的后半边（先画）和前半边（后画），船从中间穿过去 */
 const Post = ({ x, y, h, w = 15 }: { x: number; y: number; h: number; w?: number }) => <g><ellipse cx={x} cy={y} rx={w * 1.3} ry={w * .35} fill="#0f2a2c" opacity=".4" /><path d={`M${x - w / 2} ${y}L${x - w * .42} ${y - h}H${x + w * .42}L${x + w / 2} ${y}Z`} fill="#8a3a26" stroke={C.zhe} strokeWidth="3" /><path d={`M${x - w * .18} ${y - 4}V${y - h + 6}`} stroke="#d98f5e" strokeWidth="2.5" opacity=".7" /></g>
 const GateBack = ({ x, y, h, d = 30 }: { x: number; y: number; h: number; d?: number }) => <Post x={x + d} y={y - d * .8} h={h} w={12} />
@@ -25,9 +25,9 @@ function Cargo({ c, x, y, n, w = 230, cw = 46, cols = 3 }: { c: FrameCtx; x: num
     <Boat c={c} kind="skiff" x={x} y={y} w={w} flip /></g>
 }
 /** 过关那一下，卸下去的钱划个弧掉进水里 */
-function Shed({ t, at, x, y, k = 3, v, size = 38 }: { t: number; at: number; x: number; y: number; k?: number; v: number; size?: number }) {
+function Shed({ t, at, x, y, k = 3, v, size = 38, cw = 34 }: { t: number; at: number; x: number; y: number; k?: number; v: number; size?: number; cw?: number }) {
   const q = (t - at) / 1.5; if (q <= 0 || q >= 1) return null
-  return <g>{Array.from({ length: k }, (_, i) => { const p = clamp((t - at - i * .07) / .62); return p > 0 && p < 1 ? <Coin key={i} x={x + 40 + p * (54 + i * 26)} y={y - 60 - Math.sin(p * Math.PI) * 66 + p * 82} w={34} rot={p * 300 + i * 40} o={1 - ramp(p, .82, 1)} /> : null })}
+  return <g>{Array.from({ length: k }, (_, i) => { const p = clamp((t - at - i * .07) / .62); return p > 0 && p < 1 ? <Coin key={i} x={x + 40 + p * (54 + i * 26)} y={y - 60 - Math.sin(p * Math.PI) * 66 + p * 82} w={cw} rot={p * 300 + i * 40} o={1 - ramp(p, .82, 1)} /> : null })}
     {[0, 1].map(i => { const p = clamp((t - at - .6 - i * .16) / .7); return p > 0 && p < 1 ? <ellipse key={i} cx={x + 108} cy={y + 24} rx={14 + p * 52} ry={5 + p * 15} fill="none" stroke="#f0e6c4" strokeWidth="3.5" opacity={1 - p} /> : null })}
     <T x={x + 100} y={y - 74 - q * 26} size={size} halo color={C.zhusha} o={1 - ramp(q, .7, 1)}>{`−${yuan(v)}`}</T></g>
 }
@@ -70,7 +70,7 @@ const tip = (first: Line): Line[] => [first, { who: 'narrator', text: '一年一
 const film: Film = {
   id: 'npv', title: '过年关', music: 'xing',
   logline: '三万块盘个铺面，三年收回四万。阿满满街喊白赚一万，真把铺面算到今天，只剩一个零头。',
-  poster: { beat: 'boats', t: 4.6 },
+  poster: { beat: 'boats', t: 1.2 },
   beats: [
     {
       kind: 'shot', id: 'open', enter: 'cut', cues: [{ at: { line: 2, f: .72 }, sfx: 'coins', gain: .5 }],
@@ -125,7 +125,7 @@ const film: Film = {
       scene: c => {
         const go = c.at(1, .06), out = c.at(1, .38), back = c.at(1, .58), home = c.at(1, .92), x = track(c.t, [[go, 380], [out, 1210], [back, 1210], [home, 380]]), y = 640, gx = 780
         const pastOut = c.t < back && x > gx + 20, big = c.t < back ? pastOut : x > gx, tenth = big ? 1 : 0, cross = back + (home - back) * .52
-        return <Cam c={c} path={[[0, 800, 450, 1], [c.dur, 800, 460, 1.04]]}><Water />
+        return <Cam c={c} path={[[0, 800, 450, 1], [c.dur, 800, 460, 1.04]]}><Water lift={.55} />
           <Tag x={250} y={300} size={48} to={[250, 470]}>今天</Tag><Tag x={1330} y={300} size={48} to={[1330, 470]}>明年</Tag>
           <GateBack x={gx} y={y + 40} h={330} d={70} />
           <g><Stack x={x - 30} y={y - 58} n={1} w={190} shadow={false} />{tenth > 0 && <g opacity={ramp(c.t, 0, .1)}><Stack x={x + 110} y={y - 82} n={1} w={74} shadow={false} /></g>}
@@ -143,18 +143,18 @@ const film: Film = {
         { who: 'narrator', text: '每过一道年关，就卸下一截。头一条过一关，第二条过两关，第三条，过三关。' },
       ],
       scene: c => {
-        const t0 = c.at(0, .5), t1 = c.at(1, .98), s0 = track(c.t, [[t0, 3], [t1, 0]], E.lin), lanes = [350, 525, 700]
-        return <Cam c={c} path={[[0, 800, 450, 1]]}><Water />
-          <Jetty y0={250} y1={800} x={104} /><Tag x={92} y={206} size={42}>今天</Tag>
+        const t0 = c.at(0, .5), t1 = c.at(1, .98), s0 = track(c.t, [[t0, 3], [t1, 0]], E.lin), lanes = [345, 527, 709]
+        return <Cam c={c} path={[[0, 800, 450, 1]]}><Water lift={.78} />
+          <Jetty y0={250} y1={800} x={84} /><Tag x={92} y={196} size={48}>今天</Tag>
           {lanes.map((y, l) => {
             // 三条船一起开船，同一个快慢；近的先到
-            const s = clamp(s0 - (2 - l), 0, l + 1), n = Math.ceil(s - .5 - 1e-9), left = clamp(n, 0, l + 1), k = l + 1 - left, v = CF[l] / (1 + R) ** k, x = X(s) + 14, hit = (i: number) => t0 + (3 - (i + .5) - (2 - l)) / 3 * (t1 - t0), H = 104
+            const s = clamp(s0 - (2 - l), 0, l + 1), n = Math.ceil(s - .5 - 1e-9), left = clamp(n, 0, l + 1), k = l + 1 - left, v = CF[l] / (1 + R) ** k, x = X(s) + 14, hit = (i: number) => t0 + (3 - (i + .5) - (2 - l)) / 3 * (t1 - t0), H = 122
             const pre = Array.from({ length: l + 1 }, (_, i) => l - i)
-            return <g key={l}><Tag x={X(l + 1) + 60} y={y - 104} size={34} o={1 - ramp(c.t, t1 - .6, t1)}>{YEAR[l]}</Tag>{pre.map(i => <GateBack key={i} x={GATE(i)} y={y + 6} h={H} d={26} />)}
-              <Cargo c={c} x={x} y={y} n={coins(v)} w={236} cw={50} />
-              {pre.map(i => <GateFront key={i} x={GATE(i)} y={y + 26} h={H} d={26} label={i === l || l === 0 ? '年关' : undefined} size={34} glow={pulse(c.t, hit(i) - .2, .7)} />)}
-              {pre.map(i => <Shed key={i} t={c.t} at={hit(i)} x={GATE(i)} y={y} v={CF[l] / (1 + R) ** (l - i) - CF[l] / (1 + R) ** (l - i + 1)} />)}
-              <T x={x} y={y + 56} size={46} halo color={k ? C.zhusha : C.mo}>{yuan(v)}</T></g>
+            return <g key={l}><Tag x={X(l + 1) + 60} y={y - 126} size={40} o={1 - ramp(c.t, t0 + .1, t0 + .5)}>{YEAR[l]}</Tag>{pre.map(i => <GateBack key={i} x={GATE(i)} y={y + 6} h={H} d={26} />)}
+              <Cargo c={c} x={x} y={y} n={coins(v)} w={300} cw={66} />
+              {pre.map(i => <GateFront key={i} x={GATE(i)} y={y + 26} h={H} d={26} label={i === l || l === 0 ? '年关' : undefined} size={42} glow={pulse(c.t, hit(i) - .2, .7) * 1.6} />)}
+              {pre.map(i => <Shed key={i} t={c.t} at={hit(i)} x={GATE(i)} y={y} k={5} size={62} cw={52} v={CF[l] / (1 + R) ** (l - i) - CF[l] / (1 + R) ** (l - i + 1)} />)}
+              <T x={x} y={y + 62} size={62} halo color={k ? C.zhusha : C.mo}>{yuan(v)}</T></g>
           })}
         </Cam>
       },
@@ -182,7 +182,7 @@ const film: Film = {
     {
       kind: 'shot', id: 'sunk', enter: 'cut', cues: [{ at: .3, sfx: 'water', gain: .4 }],
       lines: [{ who: 'laozhou', text: '少的那七千，都卸在三道年关上了。等三年，本来就该得这些，不算多赚。', style: 'deadpan' }],
-      scene: c => { const lost = CF.reduce((a, b) => a + b, 0) - SUM, n = Math.round(coins(lost)), y = 560; return <Cam c={c} path={[[0, 780, 440, 1.04], [c.dur, 820, 450, 1.1]]}><Water />
+      scene: c => { const lost = CF.reduce((a, b) => a + b, 0) - SUM, n = Math.round(coins(lost)), y = 560; return <Cam c={c} path={[[0, 780, 440, 1.04], [c.dur, 820, 450, 1.1]]}><Water lift={.55} />
         <GateBack x={520} y={y - 20} h={330} d={70} /><GateFront x={520} y={y + 30} h={330} d={70} label="年关" size={54} />
         {Array.from({ length: n }, (_, i) => { const p = ramp(c.t, .1 + i * .16, .6 + i * .16, E.out), x = 250 + (i % 4) * 185 + (i > 3 ? 90 : 0) + (hash(i, 3) - .5) * 70, Y = (i > 3 ? 710 : 620) + (hash(i, 8) - .5) * 46; return p > 0 && <g key={i}><ellipse cx={x} cy={Y} rx={70 * p} ry={20 * p} fill="none" stroke="#e8e2bd" strokeWidth="3" opacity={.6} /><Prop name="coin-flat" x={x} y={Y + 24 * p} w={96} o={p * .62} /></g> })}
         <BigNum v={lost} x={860} y={300} size={104} fmt={yuan} unit="元" color={C.zhusha} o={ramp(c.t, c.at(0, .05), c.at(0, .2))} />
