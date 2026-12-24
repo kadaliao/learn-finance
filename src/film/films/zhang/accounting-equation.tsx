@@ -44,13 +44,13 @@ function Goods({ s, x, base, u, w }: { s: Books; x: number; base: number; u: num
 /** 出钱的人叠成一座塔 */
 function Tower({ c, s, x, base, u, tint, part }: { c: FrameCtx; s: Books; x: number; base: number; u: number; tint?: boolean; part?: number }) {
   const y1 = base - s.am * u, y2 = y1 - s.qian * u, q = part ?? 1, side = (dx: number, dy: number) => ({ x: lerp(x + dx, x, q), dy: lerp(dy, 0, q) - Math.sin(q * Math.PI) * 60 })
-  const a = side(-150, 0), b = side(130, base - y1)
+  const a = side(-90, 0), b = side(170, base - y1)
   return <g><Shade c={c} who="aman" pose="think" x={a.x} y={base + a.dy * 0} h={s.am * u} rgb={tint ? GREEN : INK} /><Shade c={c} who="qianpo" pose="weigh" x={b.x} y={y1 + b.dy} h={s.qian * u} rgb={tint ? RED : INK} /><Shade c={c} who="azhou" pose="carry" x={x} y={y2} h={s.zhou * u} rgb={tint ? RED : INK} /></g>
 }
 
 interface Look { c: FrameCtx; s: Books; /** 每千元几个像素 */ u?: number; base?: number; px?: number; sx?: number; w?: number; labels?: boolean; tint?: boolean; part?: number; line?: number; nums?: boolean; sheet?: [number, number, number, number]; children?: ReactNode; dim?: number }
 /** 全片的主画面：左边一摞家当，右边影窗上一座人塔，一根金线拉平 */
-function Wall({ c, s, u = 3.5, base = 690, px = 455, sx = 960, w = 150, labels, tint, part = 1, line = 1, nums = true, sheet = [730, 48, 770, 652], children, dim = .34 }: Look) {
+function Wall({ c, s, u = 4.2, base = 690, px = 455, sx = 970, w = 150, labels, tint, part = 1, line = 1, nums = true, sheet = [780, 48, 530, 652], children, dim = .34 }: Look) {
   const yl = base - left(s) * u, yr = base - right(s) * u, off = Math.abs(yl - yr) > .6, col = off ? C.zhusha : C.nijin, wide = u > 5
   const tag = (y0: number, v: number, name: string, x: number, right?: boolean) => v * u > 34 && <g><T x={x} y={y0 - v * u / 2 + 2} size={36} anchor={right ? 'start' : 'end'} halo={right ? '#f3d79a' : true}>{name}</T><T x={x} y={y0 - v * u / 2 + 38} size={34} anchor={right ? 'start' : 'end'} halo={right ? '#f3d79a' : true}>{yuan(v)}</T></g>
   return <g><Backdrop set="study" dim={dim} shade="#140b06" soft={wide ? 1 : 0} />
@@ -108,9 +108,9 @@ const film: Film = {
     {
       kind: 'shot', id: 'rule', pad: .5,
       lines: [{ who: 'laozhou', text: '我这盏灯，不照东西，照的是出钱的人。你投八万，她借你四万。', style: 'matter-of-fact' }],
-      scene: c => <Cam c={c} path={[[0, 640, 470, 1.15], [c.at(0, .42), 700, 480, 1.18], [c.at(0, .6), 990, 500, 1.55]]}>
+      scene: c => <Cam c={c} path={[[0, 640, 470, 1.15], [c.at(0, .42), 700, 480, 1.18], [c.at(0, .6), 1010, 480, 1.4]]}>
         <Wall c={c} s={NIGHT} part={0} line={0} nums={false}>
-          <Fade c={c} from={c.at(0, .6)}><T x={810} y={376} size={36} halo="#f3d79a">{`阿满 ${yuan(OWN)}`}</T></Fade><Fade c={c} from={c.at(0, .82)}><T x={1190} y={520} size={36} halo="#f3d79a">{`钱婆婆 ${yuan(LOAN)}`}</T></Fade>
+          <Fade c={c} from={c.at(0, .6)}><T x={880} y={320} size={36} halo="#f3d79a">{`阿满 ${yuan(OWN)}`}</T></Fade><Fade c={c} from={c.at(0, .82)}><T x={1150} y={480} size={36} halo="#f3d79a">{`钱婆婆 ${yuan(LOAN)}`}</T></Fade>
         </Wall></Cam>,
     },
     {
@@ -130,7 +130,7 @@ const film: Film = {
       scene: c => { const v = String(c.vars.bet), cut = MACHINE / (OWN + LOAN), g = v === 'short' ? { am: OWN - MACHINE, qian: LOAN } : v === 'both' ? { am: OWN * (1 - cut), qian: LOAN * (1 - cut) } : { am: OWN, qian: LOAN }
         return <Cam c={c} path={[[0, 800, 450, 1], [c.dur, 850, 440, 1.08]]}><Wall c={c} s={{ ...NIGHT, ...g }} line={0} nums={false}>
           <Actor c={c} who="aman" pose="think" x={150} y={1150} h={960} shadow={false} />
-          {v && <T x={1320} y={400} size={44} halo="#f3d79a" color={C.zhusha}>这样？</T>}
+          {v && <T x={1190} y={400} size={44} halo="#f3d79a" color={C.zhusha}>这样？</T>}
         </Wall></Cam> },
     },
     {
@@ -140,7 +140,7 @@ const film: Film = {
         const a = c.at(1, .05), b = c.at(1, .42), p = ramp(c.t, a, b)
         return <Cam c={c} path={[[0, 640, 560, 1.5], [a, 560, 560, 1.62], [b, 560, 560, 1.62], [c.at(1, .62), 800, 450, 1]]}><Wall c={c} s={buy(p)} labels={c.t > c.at(1, .55)} line={c.t > c.at(1, .55) ? 1 : 0} nums={c.t > c.at(1, .55)}>
           {Array.from({ length: 12 }, (_, i) => { const q = ramp(c.t, a + i * .12, a + .7 + i * .12, E.in); return q > 0 && q < 1 && <Coin key={i} x={455 - q * 420 - 60} y={668 - Math.sin(q * 3) * 70 - (i % 3) * 14} w={54} rot={-q * 500} /> })}
-          {c.t > c.at(1, .6) && <Ring x={960} y={486} rx={138} ry={206} p={ramp(c.t, c.at(1, .62), c.at(1, .85))} />}
+          {c.t > c.at(1, .6) && <Ring x={970} y={440} rx={142} ry={262} p={ramp(c.t, c.at(1, .62), c.at(1, .85))} />}
         </Wall></Cam>
       },
     },
@@ -162,7 +162,7 @@ const film: Film = {
       kind: 'dial', id: 'pay', min: 0, max: GOODS * 1000, step: 1000, start: 0, auto: 12000, show: '付 {} 元', bands: [{ max: 0, id: 'none' }, { max: (GOODS - 1) * 1000, id: 'some' }, { max: GOODS * 1000, id: 'full' }],
       lines: [{ who: 'narrator', text: '当场付多少？你来拨。盯住那根金线。' }],
       prompt: '三万的货，当场付多少现钱？',
-      scene: c => <Wall c={c} s={stock(payOf(c))} labels />,
+      scene: c => <Wall c={c} s={stock(payOf(c))} u={3.7} labels />,
     },
     {
       kind: 'shot', id: 'owe', enter: 'cut', pad: .8,
@@ -185,7 +185,7 @@ const film: Film = {
       ],
       scene: c => {
         const s = stock(payOf(c)), y = 700, u = 3.3, t1 = c.at(0, .2), t2 = c.at(0, .52), t3 = c.at(0, .84), yt = y - left(s) * u
-        return <g><Wall c={c} s={s} base={y} u={u} tint={c.t > t2 - .1} nums={false} line={ramp(c.t, c.at(1, .1), c.at(1, .7))} sheet={[730, 176, 770, 534]} />
+        return <g><Wall c={c} s={s} base={y} u={u} tint={c.t > t2 - .1} nums={false} line={ramp(c.t, c.at(1, .1), c.at(1, .7))} sheet={[780, 176, 610, 534]} />
           <Fade c={c} from={t2 + .5}><T x={1190} y={y - (s.am + (s.qian + s.zhou) / 2) * u + 2} size={42} anchor="start" halo="#f3d79a" color={C.zhusha}>欠别人的</T><T x={1190} y={y - (s.am + (s.qian + s.zhou) / 2) * u + 46} size={36} anchor="start" halo="#f3d79a" color={C.zhusha}>{yuan(s.qian + s.zhou)}</T></Fade>
           <Fade c={c} from={t3 + .5}><T x={1190} y={y - s.am / 2 * u + 2} size={42} anchor="start" halo="#f3d79a" color="#26705c">归你的</T><T x={1190} y={y - s.am / 2 * u + 46} size={36} anchor="start" halo="#f3d79a" color="#26705c">{yuan(s.am)}</T></Fade>
           <path d="M330 34H1270V146H330Z" fill="#ead7ab" stroke={C.zhe} strokeWidth="4" />

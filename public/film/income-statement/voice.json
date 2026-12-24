@@ -1,0 +1,230 @@
+{
+ "open#0": {
+  "file": "income-statement/fd8455d99c079b.mp3",
+  "hash": "fd8455d99c079b",
+  "dur": 2.297,
+  "env": "68976775566774634303786654000"
+ },
+ "open#1": {
+  "file": "income-statement/13584b50b4df04.mp3",
+  "hash": "13584b50b4df04",
+  "dur": 2.312,
+  "env": "00343325785388553125673744100"
+ },
+ "open#2": {
+  "file": "income-statement/eb840778d7de4c.mp3",
+  "hash": "eb840778d7de4c",
+  "dur": 5.627,
+  "env": "478969272000797700261333100000282696541055666253300043450003215769700"
+ },
+ "book#0": {
+  "file": "income-statement/03dfdcd77a962d.mp3",
+  "hash": "03dfdcd77a962d",
+  "dur": 1.981,
+  "env": "0069868776300555786625300"
+ },
+ "roll.old#0": {
+  "file": "income-statement/ec01ea1e2615d6.mp3",
+  "hash": "ec01ea1e2615d6",
+  "dur": 3.076,
+  "env": "00871000169753432976414731100354258400"
+ },
+ "roll.old#1": {
+  "file": "income-statement/8f994f2b9c2e69.mp3",
+  "hash": "8f994f2b9c2e69",
+  "dur": 3.301,
+  "env": "01599987345520700002636747310014434532200"
+ },
+ "roll.new#0": {
+  "file": "income-statement/1d3b67f3fccc4d.mp3",
+  "hash": "1d3b67f3fccc4d",
+  "dur": 2.76,
+  "env": "25720039932620005857500013635447200"
+ },
+ "roll.new#1": {
+  "file": "income-statement/e2e9ac1a9689cd.mp3",
+  "hash": "e2e9ac1a9689cd",
+  "dur": 5.16,
+  "env": "478989425632439200460462951006865667752420004426510442425412100"
+ },
+ "cost#0": {
+  "file": "income-statement/38eda99b7df62a.mp3",
+  "hash": "38eda99b7df62a",
+  "dur": 3.279,
+  "env": "24983225004753221134222200003850004994400"
+ },
+ "cost#1": {
+  "file": "income-statement/1b6a76469c6e1d.mp3",
+  "hash": "1b6a76469c6e1d",
+  "dur": 1.278,
+  "env": "16867575898588100"
+ },
+ "cost#2": {
+  "file": "income-statement/496641addcab88.mp3",
+  "hash": "496641addcab88",
+  "dur": 4.757,
+  "env": "58765367967642243124210000001199877652344100123442355322100"
+ },
+ "rest#0": {
+  "file": "income-statement/f20b68bcdae832.mp3",
+  "hash": "f20b68bcdae832",
+  "dur": 1.277,
+  "env": "47866510769867100"
+ },
+ "rest#1": {
+  "file": "income-statement/8520e6581990a2.mp3",
+  "hash": "8520e6581990a2",
+  "dur": 4.21,
+  "env": "4843289421000388454101373783059641000159855522242000"
+ },
+ "rest#2": {
+  "file": "income-statement/2bd142742be112.mp3",
+  "hash": "2bd142742be112",
+  "dur": 1.892,
+  "env": "856748475101456587411200"
+ },
+ "cuts.low#0": {
+  "file": "income-statement/ccb82e3e0b4ee2.mp3",
+  "hash": "ccb82e3e0b4ee2",
+  "dur": 1.368,
+  "env": "110024488532214000"
+ },
+ "cuts.low#1": {
+  "file": "income-statement/11abc0c24709ed.mp3",
+  "hash": "11abc0c24709ed",
+  "dur": 5.639,
+  "env": "797885860035484361001433740037561027540004351210018530005930057258200"
+ },
+ "cuts.near#0": {
+  "file": "income-statement/75f17192136415.mp3",
+  "hash": "75f17192136415",
+  "dur": 1.546,
+  "env": "09621166534881211100"
+ },
+ "cuts.near#1": {
+  "file": "income-statement/11abc0c24709ed.mp3",
+  "hash": "11abc0c24709ed",
+  "dur": 5.639,
+  "env": "797885860035484361001433740037561027540004351210018530005930057258200"
+ },
+ "cuts.high#0": {
+  "file": "income-statement/0f2ed6335da166.mp3",
+  "hash": "0f2ed6335da166",
+  "dur": 1.46,
+  "env": "0003464323894112100"
+ },
+ "cuts.high#1": {
+  "file": "income-statement/11abc0c24709ed.mp3",
+  "hash": "11abc0c24709ed",
+  "dur": 5.639,
+  "env": "797885860035484361001433740037561027540004351210018530005930057258200"
+ },
+ "hankie.old#0": {
+  "file": "income-statement/ba130d2115c6a8.mp3",
+  "hash": "ba130d2115c6a8",
+  "dur": 2.569,
+  "env": "48434537687100884000087784642300"
+ },
+ "hankie.old#1": {
+  "file": "income-statement/696149c2c32c4a.mp3",
+  "hash": "696149c2c32c4a",
+  "dur": 3.407,
+  "env": "189733693882121111000561110002321152131100"
+ },
+ "hankie.new#0": {
+  "file": "income-statement/26f5f3401db455.mp3",
+  "hash": "26f5f3401db455",
+  "dur": 7.052,
+  "env": "15954223648941155000343374188985686730000391520143524510000000026215422000114303214200"
+ },
+ "hankie.new#1": {
+  "file": "income-statement/bd4d28b16a1730.mp3",
+  "hash": "bd4d28b16a1730",
+  "dur": 0.899,
+  "env": "820036644500"
+ },
+ "hankie.new#2": {
+  "file": "income-statement/b630a4a29fd2e1.mp3",
+  "hash": "b630a4a29fd2e1",
+  "dur": 4.659,
+  "env": "284972114851000444593116983430000368633664713000144163800"
+ },
+ "till#0": {
+  "file": "income-statement/489b0896a45e80.mp3",
+  "hash": "489b0896a45e80",
+  "dur": 2.124,
+  "env": "468630000135689643477342000"
+ },
+ "till#1": {
+  "file": "income-statement/faf7cf0ec98c69.mp3",
+  "hash": "faf7cf0ec98c69",
+  "dur": 4.717,
+  "env": "0057743954578545931100023894432222640122844400001347432500"
+ },
+ "years#0": {
+  "file": "income-statement/486df76801beba.mp3",
+  "hash": "486df76801beba",
+  "dur": 3.954,
+  "env": "5317656200026445646589000058297477737300032136400"
+ },
+ "why.few#0": {
+  "file": "income-statement/3253ac524e9788.mp3",
+  "hash": "3253ac524e9788",
+  "dur": 3.185,
+  "env": "1498521365110000295438500003225711317100"
+ },
+ "why.few#1": {
+  "file": "income-statement/fba9e054a34f85.mp3",
+  "hash": "fba9e054a34f85",
+  "dur": 4.849,
+  "env": "358569242341001411943759312100069643001357100168642313114100"
+ },
+ "why.six#0": {
+  "file": "income-statement/544b7bd577f940.mp3",
+  "hash": "544b7bd577f940",
+  "dur": 1.809,
+  "env": "34388371100029521175400"
+ },
+ "why.six#1": {
+  "file": "income-statement/fba9e054a34f85.mp3",
+  "hash": "fba9e054a34f85",
+  "dur": 4.849,
+  "env": "358569242341001411943759312100069643001357100168642313114100"
+ },
+ "why.many#0": {
+  "file": "income-statement/175a2f47f5b6fe.mp3",
+  "hash": "175a2f47f5b6fe",
+  "dur": 3.348,
+  "env": "247789500045422351001342740013213897780000"
+ },
+ "why.many#1": {
+  "file": "income-statement/fba9e054a34f85.mp3",
+  "hash": "fba9e054a34f85",
+  "dur": 4.849,
+  "env": "358569242341001411943759312100069643001357100168642313114100"
+ },
+ "sneeze#0": {
+  "file": "income-statement/3625ccaface37c.mp3",
+  "hash": "3625ccaface37c",
+  "dur": 3.003,
+  "env": "54468467888671022459542731001200030000"
+ },
+ "sneeze#1": {
+  "file": "income-statement/02ca2888885710.mp3",
+  "hash": "02ca2888885710",
+  "dur": 0.842,
+  "env": "001785541000"
+ },
+ "sneeze#2": {
+  "file": "income-statement/a3ef8caf498a65.mp3",
+  "hash": "a3ef8caf498a65",
+  "dur": 1.04,
+  "env": "00884973001000"
+ },
+ "sneeze#3": {
+  "file": "income-statement/0786e69e50a691.mp3",
+  "hash": "0786e69e50a691",
+  "dur": 2.608,
+  "env": "189887771157255664256322184211000"
+ }
+}

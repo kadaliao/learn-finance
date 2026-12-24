@@ -1,6 +1,6 @@
 import { useId, type ReactNode } from 'react'
 import { Actor, Arrow, Backdrop, BigNum, C, Cam, Clip, Coin, E, Fade, Prop, Ring, Shadow, Slip, Stack, T, Tag, Umbrella, clamp, fmt, hash, lerp, ramp, spot, sway, track, type Film, type FrameCtx, type Line } from '../../kit/index.ts'
-import { Machines, Tint } from './_parts.tsx'
+import { DARK, Machines, March, Planks, Tint } from './_parts.tsx'
 
 // 单位：千元。一枚铜钱代表 1,000 元。全部取自课文「满记第二年」：先有这些原始数，其余都算出来
 const OPEN = 57.5, PROFIT = 30, SOLD = 400, AR_UP = 60, PAID = 262 + 116 /* 付供应商；房租、工资、其他、税 */, MACHINE = 24, BORROW = 40, INT_DIV = 4 + 6
@@ -9,14 +9,6 @@ const AR = 90, AP = 46, MISS = OPEN + PROFIT - LEFT // 62
 const NOLOAN = LEFT - BORROW // −14.5
 const yuan = (v: number) => `${v < 0 ? '−' : ''}${fmt(Math.abs(v) * 1000, 0)}`, sign = (v: number) => (v > 0 ? '+' : '') + yuan(v)
 
-const WOOD = ['#5b3420', '#6a3e26', '#4e2b1a', '#623823'], DARK = '#22110a'
-/** 一面木板墙：竖板或横板，带木纹 */
-function Planks({ x, y, w, h, n, seed = 0, tone = 0 }: { x: number; y: number; w: number; h: number; n: number; seed?: number; tone?: number }) {
-  const s = h / n
-  return <Clip x={x} y={y} w={w} h={h}>{Array.from({ length: n }, (_, i) => <g key={i}><rect x={x} y={y + i * s} width={w} height={s + 1} fill={WOOD[Math.floor(hash(i, seed) * 4)]} />
-    {Array.from({ length: 5 }, (_, j) => { const yy = y + (i + .15 + j * .17) * s, a = hash(i * 7 + j, seed) * 14; return <path key={j} d={`M${x} ${yy}C${x + w * .3} ${yy - a} ${x + w * .6} ${yy + a} ${x + w} ${yy - a * .4}`} stroke={j % 2 ? '#7d4d30' : DARK} strokeWidth="2.2" fill="none" opacity=".38" /> })}
-    <path d={`M${x} ${y + i * s}H${x + w}`} stroke={DARK} strokeWidth="4" /></g>)}{tone > 0 && <rect x={x} y={y} width={w} height={h} fill="#120804" opacity={tone} />}</Clip>
-}
 const DOORS = [[400, '做买卖'], [800, '添家伙'], [1200, '借和还']] as const, FLOOR = 610
 /** 抽屉里面：一间很大的木头屋子，后墙三扇门。lit 是哪几扇亮着 */
 function Inside({ c, lit, children }: { c: FrameCtx; lit: (i: number) => number; children?: ReactNode }) {
@@ -37,10 +29,6 @@ function Through({ name, children }: { name: string; children: ReactNode }) {
 }
 /** 站在门里往外看的两个人 */
 const Pair = ({ c, x = 330, y = 856, h = 330, a = 'think' }: { c: FrameCtx; x?: number; y?: number; h?: number; a?: 'think' | 'shock' | 'cheer' | 'proud' | 'doubt' | 'point' }) => <><Actor c={c} who="laozhou" pose="write" face="R" x={x} y={y - 6} h={h} /><Actor c={c} who="aman" pose={a} x={x + h * .46} y={y} h={h} /></>
-/** 一串铜钱沿着弧线走。from→to，n 枚，t0 起 */
-function March({ c, from, to, t0, n, w = 54, up = 90, gap = .16 }: { c: FrameCtx; from: readonly [number, number]; to: readonly [number, number]; t0: number; n: number; w?: number; up?: number; gap?: number }) {
-  return <>{Array.from({ length: n }, (_, i) => { const q = clamp((c.t - t0 - i * gap) / 1.1); return q > 0 && q < 1 && <Coin key={i} x={lerp(from[0], to[0], q)} y={lerp(from[1], to[1], q) - Math.sin(q * Math.PI) * up} w={w} rot={q * 400} /> })}</>
-}
 /** 门口的结算：+进 −出 = 净 */
 const Net = ({ c, at, v, x = 800, y = 740 }: { c: FrameCtx; at: number; v: number; x?: number; y?: number }) => { const k = ramp(c.t, at, at + .25, E.back); return k > 0 && <g transform={`translate(${x} ${y}) scale(${lerp(.6, 1, k)})`}><path d="M-190 -62H190V46H-190Z" fill="#ead7ab" stroke={v < 0 ? C.zhusha : C.shilv} strokeWidth="7" /><T x={0} y={24} size={84} color={v < 0 ? C.zhusha : '#26705c'}>{sign(v)}</T></g> }
 

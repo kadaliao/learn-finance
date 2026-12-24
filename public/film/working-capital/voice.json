@@ -1,0 +1,236 @@
+{
+ "news#0": {
+  "file": "working-capital/6a709ecbf1c7fc.mp3",
+  "hash": "6a709ecbf1c7fc",
+  "dur": 2.141,
+  "env": "396765400188635500164778300"
+ },
+ "news#1": {
+  "file": "working-capital/ab6722ea458941.mp3",
+  "hash": "ab6722ea458941",
+  "dur": 1.659,
+  "env": "054475400382678744100"
+ },
+ "news#2": {
+  "file": "working-capital/dd39b27854d31e.mp3",
+  "hash": "dd39b27854d31e",
+  "dur": 4.104,
+  "env": "247982268653122000239684110005378741265121488201500"
+ },
+ "news#3": {
+  "file": "working-capital/9f57c666c97e6f.mp3",
+  "hash": "9f57c666c97e6f",
+  "dur": 1.754,
+  "env": "47686827762200365584100"
+ },
+ "trip#0": {
+  "file": "working-capital/18c7190ac3685a.mp3",
+  "hash": "18c7190ac3685a",
+  "dur": 1.728,
+  "env": "2234731000118942284100"
+ },
+ "trip#1": {
+  "file": "working-capital/9b2e6baa7dc1d7.mp3",
+  "hash": "9b2e6baa7dc1d7",
+  "dur": 5.719,
+  "env": "6769527695627000691028576120004733605333437225000286866550014193533300"
+ },
+ "span#0": {
+  "file": "working-capital/fb4e06f1fa2465.mp3",
+  "hash": "fb4e06f1fa2465",
+  "dur": 6.918,
+  "env": "9910000476044230000000059884024210641420853247413000340000038893001335100673216301000"
+ },
+ "dragon#0": {
+  "file": "working-capital/fe76385e064976.mp3",
+  "hash": "fe76385e064976",
+  "dur": 3.1,
+  "env": "004976855973003544122143110001782014100"
+ },
+ "dragon#1": {
+  "file": "working-capital/f18c39a302882f.mp3",
+  "hash": "f18c39a302882f",
+  "dur": 3.406,
+  "env": "143235485633449741660015476589557773222100"
+ },
+ "dragon#2": {
+  "file": "working-capital/ea1d5cb077d6bc.mp3",
+  "hash": "ea1d5cb077d6bc",
+  "dur": 2.249,
+  "env": "2359977658300004311482365400"
+ },
+ "deal#0": {
+  "file": "working-capital/c2d2db0dea8200.mp3",
+  "hash": "c2d2db0dea8200",
+  "dur": 6.268,
+  "env": "38555499977100168637168600057898339763000100345542766432523000482372414543100"
+ },
+ "run.full#0": {
+  "file": "working-capital/63e240eed6dd9f.mp3",
+  "hash": "63e240eed6dd9f",
+  "dur": 3.946,
+  "env": "0248759622443574431740000229874232000122733122400"
+ },
+ "run.full#1": {
+  "file": "working-capital/9e0c409d2ec178.mp3",
+  "hash": "9e0c409d2ec178",
+  "dur": 1.716,
+  "env": "5757856546762647596200"
+ },
+ "run.full#2": {
+  "file": "working-capital/96c405ac251010.mp3",
+  "hash": "96c405ac251010",
+  "dur": 3.566,
+  "env": "18984558982023764103000022863310444451621100"
+ },
+ "run.half#0": {
+  "file": "working-capital/1cada64f1320b3.mp3",
+  "hash": "1cada64f1320b3",
+  "dur": 3.704,
+  "env": "1389709779455555110003386862222000111344311100"
+ },
+ "run.half#1": {
+  "file": "working-capital/4acd388a7fa077.mp3",
+  "hash": "4acd388a7fa077",
+  "dur": 1.915,
+  "env": "464966655300068175577600"
+ },
+ "run.half#2": {
+  "file": "working-capital/bd6e145bb10564.mp3",
+  "hash": "bd6e145bb10564",
+  "dur": 2.556,
+  "env": "88876521355000681000012243424200"
+ },
+ "run.first#0": {
+  "file": "working-capital/d503c1c90c9d06.mp3",
+  "hash": "d503c1c90c9d06",
+  "dur": 4.347,
+  "env": "236753100255995231451820003695883655100143421234333200"
+ },
+ "run.first#1": {
+  "file": "working-capital/0d9278a677918e.mp3",
+  "hash": "0d9278a677918e",
+  "dur": 1.699,
+  "env": "6729745202774886878200"
+ },
+ "run.first#2": {
+  "file": "working-capital/a87e105dde1ef5.mp3",
+  "hash": "a87e105dde1ef5",
+  "dur": 2.944,
+  "env": "1368981034755532012711000343482661100"
+ },
+ "days#0": {
+  "file": "working-capital/6936a76e0823d2.mp3",
+  "hash": "6936a76e0823d2",
+  "dur": 4.173,
+  "env": "9997977845771013543643221000644646456414640001472000"
+ },
+ "tail.quick#0": {
+  "file": "working-capital/eb56a5013407d3.mp3",
+  "hash": "eb56a5013407d3",
+  "dur": 4.028,
+  "env": "48962977735464440321300019637635732441001332210100"
+ },
+ "tail.quick#1": {
+  "file": "working-capital/db9ea143cc43a1.mp3",
+  "hash": "db9ea143cc43a1",
+  "dur": 6.042,
+  "env": "08983666257851760000345533354001312620002443668773321100697500026388532400"
+ },
+ "tail.mid#0": {
+  "file": "working-capital/e822390519b716.mp3",
+  "hash": "e822390519b716",
+  "dur": 3.599,
+  "env": "383768559600752494231000013651000101234121100"
+ },
+ "tail.mid#1": {
+  "file": "working-capital/db9ea143cc43a1.mp3",
+  "hash": "db9ea143cc43a1",
+  "dur": 6.042,
+  "env": "08983666257851760000345533354001312620002443668773321100697500026388532400"
+ },
+ "tail.slow#0": {
+  "file": "working-capital/edc228fb507f6d.mp3",
+  "hash": "edc228fb507f6d",
+  "dur": 4.114,
+  "env": "798498855752211366473432600000359723111254225942000"
+ },
+ "tail.slow#1": {
+  "file": "working-capital/db9ea143cc43a1.mp3",
+  "hash": "db9ea143cc43a1",
+  "dur": 6.042,
+  "env": "08983666257851760000345533354001312620002443668773321100697500026388532400"
+ },
+ "idea#0": {
+  "file": "working-capital/bbc2a8ba091700.mp3",
+  "hash": "bbc2a8ba091700",
+  "dur": 1.491,
+  "env": "5872279567464457400"
+ },
+ "idea#1": {
+  "file": "working-capital/2e009ca7c3f1e5.mp3",
+  "hash": "2e009ca7c3f1e5",
+  "dur": 4.028,
+  "env": "00639830003542352000138732400016869323200151422300"
+ },
+ "reply.full#0": {
+  "file": "working-capital/795e6c6599936d.mp3",
+  "hash": "795e6c6599936d",
+  "dur": 2.361,
+  "env": "899645400008740007600166554100"
+ },
+ "reply.full#1": {
+  "file": "working-capital/5cef4498012d81.mp3",
+  "hash": "5cef4498012d81",
+  "dur": 1.181,
+  "env": "7726887776695000"
+ },
+ "reply.full#2": {
+  "file": "working-capital/df20ce5658dd1c.mp3",
+  "hash": "df20ce5658dd1c",
+  "dur": 2.043,
+  "env": "00456200048894433644322200"
+ },
+ "reply.half#0": {
+  "file": "working-capital/552307c3bf75ec.mp3",
+  "hash": "552307c3bf75ec",
+  "dur": 2.769,
+  "env": "58987567300067300078669200175675200"
+ },
+ "reply.half#1": {
+  "file": "working-capital/5cef4498012d81.mp3",
+  "hash": "5cef4498012d81",
+  "dur": 1.181,
+  "env": "7726887776695000"
+ },
+ "reply.half#2": {
+  "file": "working-capital/df20ce5658dd1c.mp3",
+  "hash": "df20ce5658dd1c",
+  "dur": 2.043,
+  "env": "00456200048894433644322200"
+ },
+ "reply.first#0": {
+  "file": "working-capital/c2171eafed8e70.mp3",
+  "hash": "c2171eafed8e70",
+  "dur": 1.906,
+  "env": "687734300284000474573400"
+ },
+ "reply.first#1": {
+  "file": "working-capital/5cef4498012d81.mp3",
+  "hash": "5cef4498012d81",
+  "dur": 1.181,
+  "env": "7726887776695000"
+ },
+ "reply.first#2": {
+  "file": "working-capital/df20ce5658dd1c.mp3",
+  "hash": "df20ce5658dd1c",
+  "dur": 2.043,
+  "env": "00456200048894433644322200"
+ },
+ "bang#0": {
+  "file": "working-capital/889ed3135cd819.mp3",
+  "hash": "889ed3135cd819",
+  "dur": 2.502,
+  "env": "46798521000564689208668557687100"
+ }
+}
