@@ -19,7 +19,7 @@ export FILM_URL=http://localhost:<你的 dev 端口>   # 可选。指向自己�
 6. `--vars guess:9000,line:wait` 接在上面任何一条后面，看别的分支，互动拍也会用这个值。每条分支都要看。几帧 × 几条分支拼一张：`--grid open:80%,after:50% --vars 'line:rate|line:wait'`，一条分支一行。
 7. `node scripts/film-check.ts <id>`：全查，含「字被切、被盖、叠在一起」（约 10 秒）。提醒逐条处理，处理不了的说明理由。「封面可能剧透」：封面那一拍在第一个猜数之后，或者画面上写着答案，换一拍。
 8. `node scripts/voice.ts <id> --review`：只读核对全部录音，不重录。同音字放过；数字不一致算错；八字以内的短句和带数字的句子，增、漏、改一个字都列出来。听写自己也会听错（尤其「哎」「嘿」和句尾的啊、呢），列出来的先用耳朵听，再决定改不改。只听几句：`--listen snow.low#2,read`（key 里含这些字的）。念错就写 `read`；念得怪用 `--redo <拍id#行号>`。早先录的用 `--check` 补核对，不像的会重录。
-9. `node scripts/film-play.mjs <id> --all-branches`：真开播放器从头播到尾，自动点完互动，用尽量少的遍数走到每个选项、每一档。列出报错、404、空底帧、等图、音画差和字幕时间，有毛病退出码是 1。按真实时长放，三遍同时，约两分钟。只走一条：`film-play.mjs <id> bet:late day:0`。`--shots` 顺便截图（`.shots/film/play/`），`--net 1600` 限速，`--cpu 6` 放慢处理器，`--size 375x812` 竖屏。跑完再自己打开 `/film.html?id=<id>` 看一遍：好不好看，脚本不知道。
+9. `node scripts/film-play.mjs <id> --all-branches`：真开播放器从头播到尾，自动点完互动，用尽量少的遍数走到每个选项、每一档。列出报错、404、空底帧、等图、漏声（一句没响够）、音画差和字幕时间，有毛病退出码是 1。按真实时长放，三遍同时，约两分钟。只走一条：`film-play.mjs <id> bet:late day:0`。`--shots` 顺便截图（`.shots/film/play/`），`--net 1600` 限速，`--cpu 6` 放慢处理器，`--size 375x812` 竖屏。跑完再自己打开 `/film.html?id=<id>` 看一遍：好不好看，脚本不知道。
 10. 要 mp4：`node scripts/film-render.mjs <id>` → `dist-video/<id>.mp4`。编剧不用跑，最后统一渲。
 11. 封面：`node scripts/film-poster.mjs --all` 把缺的和改过的一次做完，`--force` 没改过也重做（`public/film/<id>/poster.webp` 和片名清单 `public/film/cards.json`）。也是最后统一跑。取自影片的 `poster: { beat, t }`。
 

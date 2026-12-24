@@ -1,4 +1,4 @@
-// 真开播放器，从头播到尾，用鼠标点完每个互动点。查：报错、404、空底帧（图还没到就画出来了）、等图停了多久、字幕时间、配音有没有接上。
+// 真开播放器，从头播到尾，用鼠标点完每个互动点。查：报错、404、空底帧（图还没到就画出来了）、等图停了多久、字幕时间、配音有没有接上、每句是不是响够了。
 //   node scripts/film-play.mjs <id> [互动点:值 …]      没写到的互动点用 auto。值：选项 id，或数字，或档位名（low near high、bands 的 id）
 //   node scripts/film-play.mjs <id> --all-branches     用尽量少的遍数走到每个选项、每一档（三遍同时放）；同时写了「互动点:值」就把那个固定住
 //   --net 1600   限速，单位 kbps（另加 150 毫秒延迟），用来查图跟不跟得上      --cpu 6  把处理器放慢几倍，查低帧率
@@ -25,7 +25,7 @@ const todo = has('all-branches') ? Array.from({ length: Math.max(1, ...asks.map(
 /** 页面里每一帧看一眼：台上有没有还没到的图，字幕换了没有 */
 const spy = () => {
   performance.setResourceTimingBufferSize(9999)
-  const w = window, P = w.__play = { blank: [], caps: [], waits: [], frames: 0, slow: 0, on: false, ask: 0, off: [] }, els = new Set(), play = HTMLMediaElement.prototype.play, got = new Set(), now = () => +((performance.now() - P.t0) / 1000).toFixed(2)
+  const w = window, P = w.__play = { blank: [], caps: [], waits: [], frames: 0, slow: 0, on: false, ask: 0, off: [], said: {} }, els = new Set(), play = HTMLMediaElement.prototype.play, got = new Set(), now = () => +((performance.now() - P.t0) / 1000).toFixed(2)
   const here = u => { if (got.has(u)) return true; if (u.startsWith('data:') || performance.getEntriesByName(u).some(e => e.responseEnd > 0 && !(e.responseStatus >= 400))) { got.add(u); return true } return false }
   HTMLMediaElement.prototype.play = function () { if (this.src.startsWith('blob:')) els.add(this); return play.call(this) }
   let last = 0; const f = t => { requestAnimationFrame(f); if (!P.on) return; const dt = last ? t - last : 0; last = t; P.frames++; if (dt > 120) P.slow++; if (document.querySelector('.film-ask')) P.ask += dt / 1000
@@ -34,6 +34,7 @@ const spy = () => {
     if (miss.size) { const b = P.blank.at(-1), k = [...miss].join(' '); if (b && b.k === k && now() - b.to < .5) { b.to = now(); b.n++ } else P.blank.push({ from: now(), to: now(), n: 1, k, at }) }
     if (document.querySelector('[data-wait]')) { const q = P.waits.at(-1); if (q && now() - q.to < .5) q.to = now(); else P.waits.push({ from: now(), to: now(), at }) }
     const h = w.__ph, l = h?.playing && h.beat.lines.find(x => h.t >= x.at && h.t < x.at + x.dur), a = l && [...els].find(e => !e.paused && !e.ended && e.currentTime > .05); if (a) P.off.push(Math.abs(h.t - l.at - a.currentTime))
+    if (l?.file) { const k = h.index + ' ' + l.key, s = P.said[k] ??= { key: l.key, dur: l.dur, heard: 0 }; if (a) { let n = 0; for (let i = 0; i < a.played.length; i++) n += a.played.end(i) - a.played.start(i); s.heard = Math.max(s.heard, n) } }
     const c = document.querySelector('.film-cap')?.textContent ?? ''; if (c && c !== P.caps.at(-1)?.[1]) P.caps.push([now(), c]) }
   requestAnimationFrame(f)
 }
@@ -60,9 +61,9 @@ async function run(picks, k) {
     if (done) { await p.waitForTimeout(400); await shot('end') } else errs.push('没有播完，停在 ' + await p.$eval('.film-bar time', e => e.textContent).catch(() => '?'))
   } catch (e) { errs.push(e.message.split('\n').slice(0, 3).join(' ')) }
   const R = await p.evaluate(() => window.__play).catch(() => ({ blank: [], caps: [], waits: [] })), wall = sec(), plan = eng.buildPlan(film, picks, voiceOn(id)), lines = plan.beats.flatMap(b => b.lines), mute = lines.filter(l => !l.file), away = lines.filter(l => l.file && ![...voices].some(u => u.includes(l.file.split('/').pop())))
-  await ctx.close(); const empty = R.blank.reduce((s, b) => s + b.n, 0), wait = R.waits.reduce((s, b) => s + b.to - b.from, 0), off = (R.off ?? []).sort((a, b) => a - b), fail = !!(errs.length || gone.length || empty || !done || away.length); if (fail) bad++
+  await ctx.close(); const empty = R.blank.reduce((s, b) => s + b.n, 0), cutoff = Object.values(R.said ?? {}).filter(l => l.heard < l.dur * .8 - .3), wait = R.waits.reduce((s, b) => s + b.to - b.from, 0), off = (R.off ?? []).sort((a, b) => a - b), fail = !!(errs.length || gone.length || empty || !done || away.length || cutoff.length); if (fail) bad++
   console.log(`${fail ? '✗' : '✓'} ${id} ${todo.length > 1 ? `第 ${k + 1}/${todo.length} 遍 ` : ''}${Object.entries(picks).map(([a, v]) => a + ':' + v).join(' ')}  ${done ? '播完' : '没播完'}，墙钟 ${wall} 秒（片长 ${plan.total.toFixed(0)}）  空底 ${empty} 帧  等图 ${wait.toFixed(1)} 秒  比该有的慢 ${(wall - .2 - R.ask - wait - plan.total).toFixed(1)} 秒  每秒 ${(R.frames / wall).toFixed(0)} 帧（卡顿 ${R.slow}）  音画差 ${off.length ? (off[off.length * .95 | 0] * 1000).toFixed(0) : '?'} 毫秒  配音 ${lines.length - mute.length - away.length}/${lines.length}`)
-  ;[...new Set(errs)].forEach(e => console.log('   报错  ' + e.slice(0, 240))); [...new Set(gone)].forEach(e => console.log('   404   ' + e)); R.blank.slice(0, 12).forEach(b => console.log(`   空底  ${b.from}–${b.to} 秒（${b.n} 帧，进度 ${b.at}）缺 ${b.k}`)); R.waits.filter(b => b.to - b.from > .3).forEach(b => console.log(`   等图  ${b.from}–${b.to} 秒（进度 ${b.at}）`)); if (away.length) console.log('   没有放出来的配音  ' + away.map(l => l.key).join(' ')); if (mute.length) console.log(`   还没配音  ${mute.length} 句`)
+  ;[...new Set(errs)].forEach(e => console.log('   报错  ' + e.slice(0, 240))); [...new Set(gone)].forEach(e => console.log('   404   ' + e)); R.blank.slice(0, 12).forEach(b => console.log(`   空底  ${b.from}–${b.to} 秒（${b.n} 帧，进度 ${b.at}）缺 ${b.k}`)); R.waits.filter(b => b.to - b.from > .3).forEach(b => console.log(`   等图  ${b.from}–${b.to} 秒（进度 ${b.at}）`)); cutoff.forEach(l => console.log(`   漏声  ${l.key} 该响 ${l.dur.toFixed(1)} 秒，只响了 ${l.heard.toFixed(1)} 秒`)); if (away.length) console.log('   没有放出来的配音  ' + away.map(l => l.key).join(' ')); if (mute.length) console.log(`   还没配音  ${mute.length} 句`)
   for (const [t, c] of [...R.caps, ...log].sort((a, b) => a[0] - b[0])) if (!shown.has(c) || todo.length === 1) { shown.add(c); console.log(`   ${String(t).padStart(6)}  ${c}`) }
 }
 const q = todo.map((v, i) => [v, i]); if (todo.length > 1) console.log(`${id}「${film.title}」 ${todo.length} 遍走完全部分支。字幕只在第一次出现时列出`)

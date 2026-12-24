@@ -86,7 +86,10 @@ export class Playhead {
       else if (l?.file && this.t < l.at + l.dur - .12 && this.stall < 1.5) { this.stall += dt; this.debt = Math.min(1.5, this.debt + dt) } // 声音还没到，等它一下，但不死等
       else { const pay = Math.min(this.debt, dt * .4); this.debt -= pay; this.t += dt * this.rate + pay }
       for (const c of b.cues) if (c.at >= this.cued && c.at < this.t) this.sound.sfx(c.sfx, c.gain)
-      this.cued = Math.max(this.cued, this.t); const next = b.lines.find(x => x.at > this.t) ?? this.plan.beats[this.index + 1]?.lines[0]; if (next?.file) this.sound.prime(next.file)
+      this.cued = Math.max(this.cued, this.t);
+      // 预装下一句。刚跨进一句、它还没开始放时别装：备用的那个 <audio> 里正是这一句，装了就把它挤掉，这句会短念甚至没声
+      const said = b.lines.find(x => this.t >= x.at && this.t < x.at + x.dur - .02), next = said?.file && !this.sound.on(said.file) ? said : b.lines.find(x => x.at > this.t) ?? this.plan.beats[this.index + 1]?.lines[0]
+      if (next?.file) this.sound.prime(next.file)
       this.sound.setBed(true, ducked(this.talk, b.start + this.t))
       if (this.t >= b.dur && !isAsk(b.beat)) this.next()
     }
