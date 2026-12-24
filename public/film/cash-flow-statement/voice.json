@@ -1,0 +1,236 @@
+{
+ "news#0": {
+  "file": "cash-flow-statement/202d8dba4b7b22.mp3",
+  "hash": "202d8dba4b7b22",
+  "dur": 5.154,
+  "env": "297579488831350000166255244489740001344663111000355234531121000"
+ },
+ "news#1": {
+  "file": "cash-flow-statement/85e445afb88ad9.mp3",
+  "hash": "85e445afb88ad9",
+  "dur": 1.498,
+  "env": "2385840038638454600"
+ },
+ "knock#0": {
+  "file": "cash-flow-statement/34c80fa5bcfbf3.mp3",
+  "hash": "34c80fa5bcfbf3",
+  "dur": 2.921,
+  "env": "6796312649756600026543374452024458400"
+ },
+ "knock#1": {
+  "file": "cash-flow-statement/e103f8d3c04366.mp3",
+  "hash": "e103f8d3c04366",
+  "dur": 1.48,
+  "env": "6759602868104687500"
+ },
+ "drawer#0": {
+  "file": "cash-flow-statement/04565a2208523c.mp3",
+  "hash": "04565a2208523c",
+  "dur": 4.002,
+  "env": "37589697667447776800004456457764678774545875775100"
+ },
+ "drawer#1": {
+  "file": "cash-flow-statement/79b4509fa9db38.mp3",
+  "hash": "79b4509fa9db38",
+  "dur": 0.735,
+  "env": "0067558610"
+ },
+ "who#0": {
+  "file": "cash-flow-statement/d75442d3da7dfe.mp3",
+  "hash": "d75442d3da7dfe",
+  "dur": 5.74,
+  "env": "2599941372001422159323300023378617752444413333454331100022553587769300"
+ },
+ "who#1": {
+  "file": "cash-flow-statement/cdfa3ae860107d.mp3",
+  "hash": "cdfa3ae860107d",
+  "dur": 2.118,
+  "env": "002798757200253597353527300"
+ },
+ "inside.thief#0": {
+  "file": "cash-flow-statement/efa9f226ab5128.mp3",
+  "hash": "efa9f226ab5128",
+  "dur": 2.577,
+  "env": "48534458331029465000263000643720"
+ },
+ "inside.thief#1": {
+  "file": "cash-flow-statement/71e91bb01976e9.mp3",
+  "hash": "71e91bb01976e9",
+  "dur": 6.607,
+  "env": "497897253348520001794442236452001497333754330002764457000017867722002850001424300"
+ },
+ "inside.inn#0": {
+  "file": "cash-flow-statement/841cf917cac2e5.mp3",
+  "hash": "841cf917cac2e5",
+  "dur": 2.302,
+  "env": "24988652173000049200013335200"
+ },
+ "inside.inn#1": {
+  "file": "cash-flow-statement/71e91bb01976e9.mp3",
+  "hash": "71e91bb01976e9",
+  "dur": 6.607,
+  "env": "497897253348520001794442236452001497333754330002764457000017867722002850001424300"
+ },
+ "inside.store#0": {
+  "file": "cash-flow-statement/fc77786aa11e7d.mp3",
+  "hash": "fc77786aa11e7d",
+  "dur": 2.538,
+  "env": "25888312586476211830026100597500"
+ },
+ "inside.store#1": {
+  "file": "cash-flow-statement/71e91bb01976e9.mp3",
+  "hash": "71e91bb01976e9",
+  "dur": 6.607,
+  "env": "497897253348520001794442236452001497333754330002764457000017867722002850001424300"
+ },
+ "inside.bank#0": {
+  "file": "cash-flow-statement/5c63209dd85ccf.mp3",
+  "hash": "5c63209dd85ccf",
+  "dur": 3.484,
+  "env": "3697884210003575794228813224621001400053310"
+ },
+ "inside.bank#1": {
+  "file": "cash-flow-statement/71e91bb01976e9.mp3",
+  "hash": "71e91bb01976e9",
+  "dur": 6.607,
+  "env": "497897253348520001794442236452001497333754330002764457000017867722002850001424300"
+ },
+ "trade#0": {
+  "file": "cash-flow-statement/fd7ea40a80b73c.mp3",
+  "hash": "fd7ea40a80b73c",
+  "dur": 4.642,
+  "env": "597782100034327004872333545236000148363870034553325431300"
+ },
+ "trade#1": {
+  "file": "cash-flow-statement/d11025b6cd7157.mp3",
+  "hash": "d11025b6cd7157",
+  "dur": 3.897,
+  "env": "399845446224303351004575453347124000110002851300"
+ },
+ "store#0": {
+  "file": "cash-flow-statement/5169cb096fef5d.mp3",
+  "hash": "5169cb096fef5d",
+  "dur": 6.39,
+  "env": "014995858694118774348743487736510001517232630000005885002815775244354142114100"
+ },
+ "store#1": {
+  "file": "cash-flow-statement/5b894ec88981cc.mp3",
+  "hash": "5b894ec88981cc",
+  "dur": 2.719,
+  "env": "3857527982000288333530001254412200"
+ },
+ "gear#0": {
+  "file": "cash-flow-statement/2fbf61e958f712.mp3",
+  "hash": "2fbf61e958f712",
+  "dur": 3.644,
+  "env": "004598767534210003499684667243100035256355100"
+ },
+ "loan#0": {
+  "file": "cash-flow-statement/d2550c2e8b5a4a.mp3",
+  "hash": "d2550c2e8b5a4a",
+  "dur": 6.006,
+  "env": "00299762263423200029939847655468342000286334413176345400003863577502663000"
+ },
+ "sum#0": {
+  "file": "cash-flow-statement/e7eb600d7cd69a.mp3",
+  "hash": "e7eb600d7cd69a",
+  "dur": 3.235,
+  "env": "6873286203863540000019266368660059875610"
+ },
+ "noloan#0": {
+  "file": "cash-flow-statement/227376aeab416c.mp3",
+  "hash": "227376aeab416c",
+  "dur": 3.914,
+  "env": "274569854589679644455430000137745422123652352100"
+ },
+ "broke.low#0": {
+  "file": "cash-flow-statement/b9053f75e44a0d.mp3",
+  "hash": "b9053f75e44a0d",
+  "dur": 2.787,
+  "env": "01225899883222222100011121772311000"
+ },
+ "broke.low#1": {
+  "file": "cash-flow-statement/8720c507122eab.mp3",
+  "hash": "8720c507122eab",
+  "dur": 6.534,
+  "env": "24659987820017366546912379854547359741330045626483345710001882220001543453232200"
+ },
+ "broke.near#0": {
+  "file": "cash-flow-statement/946b5bcfaf9b03.mp3",
+  "hash": "946b5bcfaf9b03",
+  "dur": 1.548,
+  "env": "02725684409872422300"
+ },
+ "broke.near#1": {
+  "file": "cash-flow-statement/8720c507122eab.mp3",
+  "hash": "8720c507122eab",
+  "dur": 6.534,
+  "env": "24659987820017366546912379854547359741330045626483345710001882220001543453232200"
+ },
+ "broke.high#0": {
+  "file": "cash-flow-statement/c8673b882a6a5b.mp3",
+  "hash": "c8673b882a6a5b",
+  "dur": 1.747,
+  "env": "0058787855115654321000"
+ },
+ "broke.high#1": {
+  "file": "cash-flow-statement/8720c507122eab.mp3",
+  "hash": "8720c507122eab",
+  "dur": 6.534,
+  "env": "24659987820017366546912379854547359741330045626483345710001882220001543453232200"
+ },
+ "fact#0": {
+  "file": "cash-flow-statement/5f0878289d83c2.mp3",
+  "hash": "5f0878289d83c2",
+  "dur": 5.591,
+  "env": "899871024545414951453332300004424721000369552222424846300013234354100"
+ },
+ "collect#0": {
+  "file": "cash-flow-statement/17a58493c098f7.mp3",
+  "hash": "17a58493c098f7",
+  "dur": 2.021,
+  "env": "23754653610012533788966100"
+ },
+ "collect#1": {
+  "file": "cash-flow-statement/c2698757e6e5b1.mp3",
+  "hash": "c2698757e6e5b1",
+  "dur": 2.788,
+  "env": "38428472212620003556995400036678600"
+ },
+ "same#0": {
+  "file": "cash-flow-statement/8bea3acbcfa454.mp3",
+  "hash": "8bea3acbcfa454",
+  "dur": 2.972,
+  "env": "0792000118582665632542536756563465200"
+ },
+ "same#1": {
+  "file": "cash-flow-statement/fe4a513d133157.mp3",
+  "hash": "fe4a513d133157",
+  "dur": 2.741,
+  "env": "2643351259738858735850003234192100"
+ },
+ "pay.enough#0": {
+  "file": "cash-flow-statement/d2eea4e27f0ad9.mp3",
+  "hash": "d2eea4e27f0ad9",
+  "dur": 1.514,
+  "env": "15468688584002289200"
+ },
+ "pay.short#0": {
+  "file": "cash-flow-statement/49ed7a39985757.mp3",
+  "hash": "49ed7a39985757",
+  "dur": 2.454,
+  "env": "2655853850002786871365442295800"
+ },
+ "rice#0": {
+  "file": "cash-flow-statement/c311adb3aed62a.mp3",
+  "hash": "c311adb3aed62a",
+  "dur": 2.558,
+  "env": "29655884566526668730343545277300"
+ },
+ "rice#1": {
+  "file": "cash-flow-statement/6ec37d3d7b3895.mp3",
+  "hash": "6ec37d3d7b3895",
+  "dur": 1.722,
+  "env": "7776555300036889513600"
+ }
+}

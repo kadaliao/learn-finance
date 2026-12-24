@@ -1,0 +1,260 @@
+{
+ "open#0": {
+  "file": "accounting-equation/7593fb6db47ebd.mp3",
+  "hash": "7593fb6db47ebd",
+  "dur": 4.712,
+  "env": "4873597101676788400165896710140702202867365720586545468600"
+ },
+ "open#1": {
+  "file": "accounting-equation/796e8369de9482.mp3",
+  "hash": "796e8369de9482",
+  "dur": 3.152,
+  "env": "473641000089657533200004196841477525400"
+ },
+ "ghost#0": {
+  "file": "accounting-equation/dfad3efd00e3c3.mp3",
+  "hash": "dfad3efd00e3c3",
+  "dur": 2.174,
+  "env": "0048997210142457614415321000"
+ },
+ "ghost#1": {
+  "file": "accounting-equation/976891820a41e8.mp3",
+  "hash": "976891820a41e8",
+  "dur": 0.924,
+  "env": "0058567679000"
+ },
+ "ghost#2": {
+  "file": "accounting-equation/e4fa9069174085.mp3",
+  "hash": "e4fa9069174085",
+  "dur": 1.518,
+  "env": "25567677585468100000"
+ },
+ "rule#0": {
+  "file": "accounting-equation/241eeeccebebe8.mp3",
+  "hash": "241eeeccebebe8",
+  "dur": 6.375,
+  "env": "899597646851004576399310002455242154338234000010036717777664000136559343581100"
+ },
+ "stack#0": {
+  "file": "accounting-equation/37eab5fd3c7ba6.mp3",
+  "hash": "37eab5fd3c7ba6",
+  "dur": 3.525,
+  "env": "47659933854341002863530827565445400256425000"
+ },
+ "bet#0": {
+  "file": "accounting-equation/068f0bf51086f3.mp3",
+  "hash": "068f0bf51086f3",
+  "dur": 2.898,
+  "env": "198856544434656665530444242433663100"
+ },
+ "bet#1": {
+  "file": "accounting-equation/c5e15334bd854f.mp3",
+  "hash": "c5e15334bd854f",
+  "dur": 2.96,
+  "env": "4776426555732659867593000034375423100"
+ },
+ "swap.short#0": {
+  "file": "accounting-equation/62710ff5f52740.mp3",
+  "hash": "62710ff5f52740",
+  "dur": 1.833,
+  "env": "00633588433210024322500"
+ },
+ "swap.short#1": {
+  "file": "accounting-equation/3181e7783324e5.mp3",
+  "hash": "3181e7783324e5",
+  "dur": 6.347,
+  "env": "279669679620003896415784200087535337563400024852362100012500062340001328312100"
+ },
+ "swap.both#0": {
+  "file": "accounting-equation/d0f99c40ea5ea5.mp3",
+  "hash": "d0f99c40ea5ea5",
+  "dur": 3.047,
+  "env": "68363568944827632233433451000017447200"
+ },
+ "swap.both#1": {
+  "file": "accounting-equation/3181e7783324e5.mp3",
+  "hash": "3181e7783324e5",
+  "dur": 6.347,
+  "env": "279669679620003896415784200087535337563400024852362100012500062340001328312100"
+ },
+ "swap.still#0": {
+  "file": "accounting-equation/21ef55b633d291.mp3",
+  "hash": "21ef55b633d291",
+  "dur": 1.961,
+  "env": "2237700022688100005458500"
+ },
+ "swap.still#1": {
+  "file": "accounting-equation/3181e7783324e5.mp3",
+  "hash": "3181e7783324e5",
+  "dur": 6.347,
+  "env": "279669679620003896415784200087535337563400024852362100012500062340001328312100"
+ },
+ "dock#0": {
+  "file": "accounting-equation/ccee99f46e98f3-al0m.mp3",
+  "hash": "ccee99f46e98f3+al0m",
+  "dur": 3.822,
+  "env": "24646623385501566754000135645289550015834459300"
+ },
+ "dock#1": {
+  "file": "accounting-equation/1b1673bf22b7d1.mp3",
+  "hash": "1b1673bf22b7d1",
+  "dur": 1.664,
+  "env": "015865793088777777200"
+ },
+ "pay#0": {
+  "file": "accounting-equation/4a2d1c9ce844f1.mp3",
+  "hash": "4a2d1c9ce844f1",
+  "dur": 3.264,
+  "env": "67856629694550003466400016874534428844000"
+ },
+ "owe.none#0": {
+  "file": "accounting-equation/158f5b3428e9c7.mp3",
+  "hash": "158f5b3428e9c7",
+  "dur": 2.106,
+  "env": "886655428504756753859639500"
+ },
+ "owe.none#1": {
+  "file": "accounting-equation/acaea30d84dc46.mp3",
+  "hash": "acaea30d84dc46",
+  "dur": 2.78,
+  "env": "34686843876784731000024545324445100"
+ },
+ "owe.some#0": {
+  "file": "accounting-equation/3b700007ba387c.mp3",
+  "hash": "3b700007ba387c",
+  "dur": 1.24,
+  "env": "5648687646637300"
+ },
+ "owe.some#1": {
+  "file": "accounting-equation/442db9f1bebd68.mp3",
+  "hash": "442db9f1bebd68",
+  "dur": 2.841,
+  "env": "125588715377398541000133216206438200"
+ },
+ "owe.full#0": {
+  "file": "accounting-equation/f90d619608ab71-b4ul.mp3",
+  "hash": "f90d619608ab71+b4ul",
+  "dur": 1.502,
+  "env": "16768741069858656200"
+ },
+ "owe.full#1": {
+  "file": "accounting-equation/44bae8d15f0f5b.mp3",
+  "hash": "44bae8d15f0f5b",
+  "dur": 2.537,
+  "env": "75986664000002225521242484121000"
+ },
+ "name#0": {
+  "file": "accounting-equation/9da4fb38703927.mp3",
+  "hash": "9da4fb38703927",
+  "dur": 6.928,
+  "env": "4623594023129993100031473200009968522320004321263100031451000003542774130002221410000"
+ },
+ "name#1": {
+  "file": "accounting-equation/2ba69b9af380f1.mp3",
+  "hash": "2ba69b9af380f1",
+  "dur": 3.033,
+  "env": "57899385644001489510672000776324232100"
+ },
+ "sale#0": {
+  "file": "accounting-equation/4b98de312f586f.mp3",
+  "hash": "4b98de312f586f",
+  "dur": 2.152,
+  "env": "349528495002787603838574710"
+ },
+ "crooked#0": {
+  "file": "accounting-equation/cff32570f146e8.mp3",
+  "hash": "cff32570f146e8",
+  "dur": 2.073,
+  "env": "68887568637400576576746500"
+ },
+ "crooked#1": {
+  "file": "accounting-equation/b3f81138c334c3.mp3",
+  "hash": "b3f81138c334c3",
+  "dur": 1.814,
+  "env": "00486111000174877425600"
+ },
+ "crooked#2": {
+  "file": "accounting-equation/76bae177c16b99.mp3",
+  "hash": "76bae177c16b99",
+  "dur": 1.907,
+  "env": "865654535620003874469400"
+ },
+ "case#0": {
+  "file": "accounting-equation/dd33c6b27a4047.mp3",
+  "hash": "dd33c6b27a4047",
+  "dur": 1.504,
+  "env": "98323842000375213000"
+ },
+ "solve.thief#0": {
+  "file": "accounting-equation/5d96ed36b7ed20.mp3",
+  "hash": "5d96ed36b7ed20",
+  "dur": 2.182,
+  "env": "5894681000264423262532067100"
+ },
+ "solve.thief#1": {
+  "file": "accounting-equation/1b17d3453c7414.mp3",
+  "hash": "1b17d3453c7414",
+  "dur": 4.133,
+  "env": "000000298744783000396688301323766514000632676633200"
+ },
+ "solve.thief#2": {
+  "file": "accounting-equation/c0f08272dc4fbb.mp3",
+  "hash": "c0f08272dc4fbb",
+  "dur": 2.762,
+  "env": "22189327677521740025423780432691000"
+ },
+ "solve.sold#0": {
+  "file": "accounting-equation/544f5aa63c2188.mp3",
+  "hash": "544f5aa63c2188",
+  "dur": 2.319,
+  "env": "08986311247862350000137542420"
+ },
+ "solve.sold#1": {
+  "file": "accounting-equation/1b17d3453c7414.mp3",
+  "hash": "1b17d3453c7414",
+  "dur": 4.133,
+  "env": "000000298744783000396688301323766514000632676633200"
+ },
+ "solve.sold#2": {
+  "file": "accounting-equation/c0f08272dc4fbb.mp3",
+  "hash": "c0f08272dc4fbb",
+  "dur": 2.762,
+  "env": "22189327677521740025423780432691000"
+ },
+ "solve.azhou#0": {
+  "file": "accounting-equation/16830ab23e96d8.mp3",
+  "hash": "16830ab23e96d8",
+  "dur": 2.227,
+  "env": "4867884124100156643696613300"
+ },
+ "solve.azhou#1": {
+  "file": "accounting-equation/1b17d3453c7414.mp3",
+  "hash": "1b17d3453c7414",
+  "dur": 4.133,
+  "env": "000000298744783000396688301323766514000632676633200"
+ },
+ "solve.azhou#2": {
+  "file": "accounting-equation/c0f08272dc4fbb.mp3",
+  "hash": "c0f08272dc4fbb",
+  "dur": 2.762,
+  "env": "22189327677521740025423780432691000"
+ },
+ "guest#0": {
+  "file": "accounting-equation/a66c24116f4109.mp3",
+  "hash": "a66c24116f4109",
+  "dur": 4.175,
+  "env": "3695848948879578957700015221786167400037765655263000"
+ },
+ "guest#1": {
+  "file": "accounting-equation/762a515a0d9f8b.mp3",
+  "hash": "762a515a0d9f8b",
+  "dur": 1.371,
+  "env": "786862633431221000"
+ },
+ "guest#2": {
+  "file": "accounting-equation/38e4805c454658.mp3",
+  "hash": "38e4805c454658",
+  "dur": 1.613,
+  "env": "053100113985435657200"
+ }
+}
