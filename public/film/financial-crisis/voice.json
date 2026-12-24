@@ -1,0 +1,224 @@
+{
+ "open#0": {
+  "file": "financial-crisis/00630366fda960.mp3",
+  "hash": "00630366fda960",
+  "dur": 3.07,
+  "env": "36789635100128373210029863000573527200"
+ },
+ "open#1": {
+  "file": "financial-crisis/2f055bf97ee131.mp3",
+  "hash": "2f055bf97ee131",
+  "dur": 2.113,
+  "env": "896633100124568476365323100"
+ },
+ "fair#0": {
+  "file": "financial-crisis/7226b9634ba01e.mp3",
+  "hash": "7226b9634ba01e",
+  "dur": 4.41,
+  "env": "398658457217677864008436875700056354977104467155676900"
+ },
+ "fair#1": {
+  "file": "financial-crisis/31cf3c73c0e0c2.mp3",
+  "hash": "31cf3c73c0e0c2",
+  "dur": 3.856,
+  "env": "273882121000242246611121000689514600016645424200"
+ },
+ "fair#2": {
+  "file": "financial-crisis/b96854ee2ceec2.mp3",
+  "hash": "b96854ee2ceec2",
+  "dur": 3.678,
+  "env": "4868751000447313683720001899721451001246455100"
+ },
+ "mine#0": {
+  "file": "financial-crisis/f4860eccbe5771.mp3",
+  "hash": "f4860eccbe5771",
+  "dur": 2.999,
+  "env": "4752862354445241546799620344425633200"
+ },
+ "rope.low#0": {
+  "file": "financial-crisis/ea44ff8a1774a2.mp3",
+  "hash": "ea44ff8a1774a2",
+  "dur": 1.905,
+  "env": "479665684200761763626400"
+ },
+ "rope.low#1": {
+  "file": "financial-crisis/49dc9a6ec818c2.mp3",
+  "hash": "49dc9a6ec818c2",
+  "dur": 5.322,
+  "env": "56896586435201422333600000014165325388725542510001674124932143000"
+ },
+ "rope.high#0": {
+  "file": "financial-crisis/6a438b35d45ed6.mp3",
+  "hash": "6a438b35d45ed6",
+  "dur": 1.603,
+  "env": "158525358644232365000"
+ },
+ "rope.high#1": {
+  "file": "financial-crisis/49dc9a6ec818c2.mp3",
+  "hash": "49dc9a6ec818c2",
+  "dur": 5.322,
+  "env": "56896586435201422333600000014165325388725542510001674124932143000"
+ },
+ "warm#0": {
+  "file": "financial-crisis/57e96de047ad2d.mp3",
+  "hash": "57e96de047ad2d",
+  "dur": 5.751,
+  "env": "25887513732017253674310004954118445720004784585675312750001976346316100"
+ },
+ "warm#1": {
+  "file": "financial-crisis/064c5424b1f078.mp3",
+  "hash": "064c5424b1f078",
+  "dur": 2.62,
+  "env": "003768503559658500564740244655700"
+ },
+ "dump#0": {
+  "file": "financial-crisis/4d4936074d4de3.mp3",
+  "hash": "4d4936074d4de3",
+  "dur": 5.598,
+  "env": "002544479783865776221326000128973362920002264001045644021467414843100"
+ },
+ "told.low#0": {
+  "file": "financial-crisis/29ffea13c47470.mp3",
+  "hash": "29ffea13c47470",
+  "dur": 1.802,
+  "env": "64335823578412121332000"
+ },
+ "told.low#1": {
+  "file": "financial-crisis/5d04b67bb3c769.mp3",
+  "hash": "5d04b67bb3c769",
+  "dur": 5.327,
+  "env": "14224372100025488400111459734111274100012126535579821000597131100"
+ },
+ "told.low#2": {
+  "file": "financial-crisis/5f9f5ad798a307.mp3",
+  "hash": "5f9f5ad798a307",
+  "dur": 3.048,
+  "env": "00264883543112742961845500435967523600"
+ },
+ "told.near#0": {
+  "file": "financial-crisis/5f60a985d982da.mp3",
+  "hash": "5f60a985d982da",
+  "dur": 1.698,
+  "env": "2731000003446855831100"
+ },
+ "told.near#1": {
+  "file": "financial-crisis/5d04b67bb3c769.mp3",
+  "hash": "5d04b67bb3c769",
+  "dur": 5.327,
+  "env": "14224372100025488400111459734111274100012126535579821000597131100"
+ },
+ "told.near#2": {
+  "file": "financial-crisis/5f9f5ad798a307.mp3",
+  "hash": "5f9f5ad798a307",
+  "dur": 3.048,
+  "env": "00264883543112742961845500435967523600"
+ },
+ "told.high#0": {
+  "file": "financial-crisis/aa3c83b69d7d11.mp3",
+  "hash": "aa3c83b69d7d11",
+  "dur": 2.639,
+  "env": "755554589585313441100043143223100"
+ },
+ "told.high#1": {
+  "file": "financial-crisis/5d04b67bb3c769.mp3",
+  "hash": "5d04b67bb3c769",
+  "dur": 5.327,
+  "env": "14224372100025488400111459734111274100012126535579821000597131100"
+ },
+ "told.high#2": {
+  "file": "financial-crisis/5f9f5ad798a307.mp3",
+  "hash": "5f9f5ad798a307",
+  "dur": 3.048,
+  "env": "00264883543112742961845500435967523600"
+ },
+ "fire#0": {
+  "file": "financial-crisis/3f5cbf16a5796a.mp3",
+  "hash": "3f5cbf16a5796a",
+  "dur": 1.211,
+  "env": "0047866553596300"
+ },
+ "fire#1": {
+  "file": "financial-crisis/134a48a3a8fd4d.mp3",
+  "hash": "134a48a3a8fd4d",
+  "dur": 5.037,
+  "env": "37658875554333510056235731222110000685574000038441645998121000"
+ },
+ "rot#0": {
+  "file": "financial-crisis/7952caf16194d0.mp3",
+  "hash": "7952caf16194d0",
+  "dur": 4.422,
+  "env": "3479875211200003993000343389753422056100011533825114200"
+ },
+ "rot#1": {
+  "file": "financial-crisis/3d10ea3e67fc97.mp3",
+  "hash": "3d10ea3e67fc97",
+  "dur": 4.412,
+  "env": "247411000489959647953740133243100000068741000135234100"
+ },
+ "act#0": {
+  "file": "financial-crisis/af1590d9e87bac.mp3",
+  "hash": "af1590d9e87bac",
+  "dur": 1.673,
+  "env": "0008885756720048662000"
+ },
+ "did.cut#0": {
+  "file": "financial-crisis/550a8c89bf96aa.mp3",
+  "hash": "550a8c89bf96aa",
+  "dur": 3.201,
+  "env": "2878676496473006865698530076566468874100"
+ },
+ "did.sell#0": {
+  "file": "financial-crisis/d2938460b6555f.mp3",
+  "hash": "d2938460b6555f",
+  "dur": 1.714,
+  "env": "0017732545621975668400"
+ },
+ "did.wait#0": {
+  "file": "financial-crisis/8a4788b80d9b68.mp3",
+  "hash": "8a4788b80d9b68",
+  "dur": 2.9,
+  "env": "267567477555738454793001663654478600"
+ },
+ "fate.low#0": {
+  "file": "financial-crisis/2c3d7a1daf8724.mp3",
+  "hash": "2c3d7a1daf8724",
+  "dur": 2.103,
+  "env": "798449616344225200022353000"
+ },
+ "fate.low#1": {
+  "file": "financial-crisis/1d03a902cd3e73.mp3",
+  "hash": "1d03a902cd3e73",
+  "dur": 3.269,
+  "env": "05863463720002686964532300025955214322000"
+ },
+ "fate.high#0": {
+  "file": "financial-crisis/6d45f87dc43304.mp3",
+  "hash": "6d45f87dc43304",
+  "dur": 1.881,
+  "env": "458944200033624456542200"
+ },
+ "fate.high#1": {
+  "file": "financial-crisis/9d8557f858af2e.mp3",
+  "hash": "9d8557f858af2e",
+  "dur": 2.558,
+  "env": "57867768200033515843200564462200"
+ },
+ "dawn#0": {
+  "file": "financial-crisis/80009d3a7407c8.mp3",
+  "hash": "80009d3a7407c8",
+  "dur": 2.341,
+  "env": "479830000487296524400017563100"
+ },
+ "dawn#1": {
+  "file": "financial-crisis/a35933a2e29cee.mp3",
+  "hash": "a35933a2e29cee",
+  "dur": 5.598,
+  "env": "866796003234742532400007392016596294743362005104720008474000124122000"
+ },
+ "end#0": {
+  "file": "financial-crisis/eaf7c38cdc99ae.mp3",
+  "hash": "eaf7c38cdc99ae",
+  "dur": 3.3,
+  "env": "69849862100275331044000337326322232101000"
+ }
+}

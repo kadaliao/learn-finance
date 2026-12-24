@@ -70,7 +70,7 @@ const total = (c: FrameCtx) => SAVED + LEND + wine(c)
 const film: Film = {
   id: 'money-creation', title: '凭空三千', music: 'xing',
   logline: '钱婆婆借出去三千块，胡三上门抓贼。查遍全城，没有一个人丢钱。',
-  poster: { beat: 'storm', t: 5 },
+  poster: { beat: 'storm', t: 2.4 },
   beats: [
     {
       kind: 'shot', id: 'storm', enter: 'cut', cues: [{ at: .1, sfx: 'wood', gain: .7 }, { at: { line: 1, dt: 0 }, sfx: 'pluck', gain: .4 }],

@@ -41,16 +41,17 @@ function Above({ c, t = c.t, shut = 0, children }: { c: FrameCtx; t?: number; sh
     <Snow t={t} size={1.35} edge /></>
 }
 
-/* —— 街上的人 —— 背影，打着伞，看不见脸 */
-function Folk({ x, y, h, i, step = 0, umb = true, open = 1, hat }: { x: number; y: number; h: number; i: number; step?: number; umb?: boolean; open?: number; hat?: boolean }) {
-  const robe = ['#3f6273', '#7a5334', '#4f7561', '#7d4038', '#85724a', '#344f6b'][i % 6], k = h / 200, id = useId(), b = Math.sin(step + i) * 3
-  return <g transform={`translate(${x} ${y})`}><Shadow x={0} y={0} rx={h * .24} /><g transform={`scale(${k}) translate(0 ${-Math.abs(b)}) rotate(${b * .5})`}>
-    <linearGradient id={id}><stop offset="0" stopColor="#0d1a24" stopOpacity=".5" /><stop offset=".34" stopColor="#fff" stopOpacity=".12" /><stop offset=".62" stopColor="#fff" stopOpacity="0" /><stop offset="1" stopColor="#0d1a24" stopOpacity=".55" /></linearGradient><path d="M-15 -4C-18 -16 -14 -26 -10 -30H10C15 -26 18 -16 15 -4Z" fill="#2a1d15" /><path d="M-20 -138C-34 -122 -40 -60 -43 -12Q0 2 43 -12C40 -60 34 -122 20 -138Q0 -148 -20 -138Z" fill={robe} stroke="#241710" strokeWidth="1.8" /><path d="M-20 -138C-34 -122 -40 -60 -43 -12Q0 2 43 -12C40 -60 34 -122 20 -138Q0 -148 -20 -138Z" fill={`url(#${id})`} /><path d="M-42 -19Q0 -5 42 -19" stroke="#d9b36a" strokeWidth="2.6" fill="none" opacity=".8" />
-    <path d="M-32 -86Q0 -78 32 -86L33 -76Q0 -68 -33 -76Z" fill="#b8862f" /><path d="M-20 -72C-24 -50 -26 -34 -31 -14M-7 -72C-11 -50 -9 -32 -14 -9M6 -72C5 -50 6 -30 5 -8M17 -73C20 -48 22 -32 26 -12M-24 -124C-20 -112 -22 -100 -27 -90M22 -126C18 -112 20 -102 25 -92" stroke="#160d08" strokeWidth="1.7" fill="none" opacity=".5" />
-    {umb && <path d="M16 -132C34 -124 38 -108 30 -96L12 -104Z" fill={robe} stroke="#241710" strokeWidth="2.4" />}
-    {hat ? <><circle cx={0} cy={-152} r={15} fill="#d9a981" stroke="#241710" strokeWidth="2" /><path d="M-7 -146Q0 -142 7 -146" stroke="#241710" strokeWidth="2" fill="none" /><path d="M-40 -156Q-10 -168 0 -190Q10 -168 40 -156Q0 -146 -40 -156Z" fill="#c49a55" stroke="#4a3216" strokeWidth="2.4" /><path d="M-22 -166Q-6 -172 0 -190Q8 -176 26 -164Q4 -172 -22 -166Z" fill="#fbf7ec" /><path d="M-25 -132C-46 -118 -48 -98 -34 -90C-22 -84 -8 -90 0 -96C8 -90 22 -84 34 -90C48 -98 46 -118 25 -132C28 -116 22 -108 0 -106C-22 -108 -28 -116 -25 -132Z" fill={robe} stroke="#241710" strokeWidth="1.8" /><path d="M0 -106V-95M-30 -104Q-20 -98 -8 -99M30 -104Q20 -98 8 -99" stroke="#160d08" strokeWidth="1.8" fill="none" opacity=".6" /></>
-      : <><path d="M-7 -140h14v-12h-14Z" fill="#d9a981" /><ellipse cx={0} cy={-162} rx={15} ry={17} fill="#241a15" /><ellipse cx={0} cy={-182} rx={7} ry={6} fill="#241a15" /><path d="M-7 -177H7" stroke="#b03a2c" strokeWidth="3" /></>}
-  </g>{umb && <Umbrella x={h * .1} y={-h * .46} h={h * .72} open={open} rot={-4 + hash(i, 3) * 8} />}</g>
+/* —— 街上的人 —— 头三个是躲雪的老农、大嫂、书生，后面全是打伞的背影 */
+const SHY = [['nong', 'wait'], ['sao', 'gossip'], ['sheng', 'peer']] as const
+const TINT = [205, 150, 28, 178, 222, 14, 190, 160] // 红伞是阿满的，别人的伞转个色相
+/** 队里的一个人。fold 0..1：时间倒流，伞合上，人退走 */
+function Folk({ c, x, y, h, i, step = 0, fold = 0 }: { c: FrameCtx; x: number; y: number; h: number; i: number; step?: number; fold?: number }) {
+  const id = useId(), b = Math.abs(Math.sin(step + i * 1.7)) * h * .012
+  if (i < 3) return <Actor c={c} who={SHY[i][0]} pose={SHY[i][1] as never} x={x} y={y} h={h} />
+  const f = `url(#${id})`, me = (o: number) => <Actor c={c} who="lu" pose="back" x={x} y={y - b} h={h} face={i % 2 ? 'R' : 'L'} o={o} shadow={o === 1} />, gone = 1 - clamp(fold * 1.6 - .1)
+  return <g><filter id={id} colorInterpolationFilters="sRGB"><feColorMatrix type="hueRotate" values={String(TINT[i % 8])} /><feColorMatrix type="saturate" values=".5" /></filter>
+    {gone > 0 && <g opacity={gone}>{me(1)}<g filter={f}><Clip x={x - h} y={y - h * 1.4} w={h * 2} h={h * .4 - b}>{me(.999)}</Clip></g></g>}
+    {fold > 0 && <g opacity={clamp(fold * 6) * clamp((1 - fold) * 4)} filter={f}><Umbrella x={x} y={y - h * .72} h={h * .52} open={1 - fold} red /></g>}</g>
 }
 /** 街口望进去，一队人的背影一路排到钱庄门口。n 是看得见的人数 */
 function Street({ c, n, t = c.t, door = '钱庄', shut = 0, back, snow = 90, children }: { c: FrameCtx; n: number; t?: number; door?: string; shut?: number; /** 时间在倒流：合上伞，倒着退出去 */ back?: boolean; snow?: number; children?: ReactNode }) {
@@ -58,7 +59,7 @@ function Street({ c, n, t = c.t, door = '钱庄', shut = 0, back, snow = 90, chi
   return <><Backdrop set="market" depth={1} /><White y={566} o={.7} />
     <Prop name="tower" x={765} y={640} h={330} /><g><rect x={722} y={520} width={86} height={112} fill={shut > .5 ? '#5a3320' : '#2b140c'} stroke="#c99a4c" strokeWidth="4" />{shut > .5 && [1, 2, 3, 4].map(i => <path key={i} d={`M${722 + i * 17} 522V630`} stroke="#c99a4c" strokeWidth="2" />)}</g>
     <Tag x={765} y={478} size={38}>{door}</Tag>
-    {Array.from({ length: N }, (_, i) => i).filter(i => i < n).map(i => { const u = i / (N - 1), k = u ** 1.5; const q = clamp((n - i) / (back ? 2.2 : .7)), out = back ? 1 - clamp(q * 2) : 0, h = lerp(105, 330, k); return <g key={i} opacity={clamp(q * (back ? 4 : 1))}><Folk x={lerp(772, 470, k) + Math.sin(i * 1.7) * 14 - out * h * .8} y={lerp(652, 880, k) + out * h * .35} h={h} i={i} step={t * (back ? 1.6 : .8)} open={back ? .13 + .87 * clamp(q * 2 - 1) : 1} umb={i > 2} hat={i < 3} /></g> })}
+    {Array.from({ length: N }, (_, i) => i).filter(i => i < n).map(i => { const u = i / (N - 1), k = u ** 1.5; const q = clamp((n - i) / (back ? 2.2 : .7)), out = back ? 1 - clamp(q * 2) : 0, h = lerp(105, 330, k); return <g key={i} opacity={back ? 1 : q}><Folk c={c} x={lerp(772, 470, k) + (i % 2 ? 1 : -1) * h * .13 - out * h * .5} y={lerp(652, 880, k) + out * h * .2} h={h * (.94 + hash(i, 4) * .14)} i={i} step={t * (back ? 1.6 : .8)} fold={back ? 1 - q : 0} /></g> })}
     {children}<Snow t={t} n={snow} size={back ? 1.5 : 1} /></>
 }
 /** 上门板：k 0..1，一块一块从右边推过来，把门外的天光关掉 */
@@ -90,7 +91,7 @@ const film: Film = {
       ],
       scene: c => <Cam c={c} path={[[0, 800, 450, 1], [c.at(1) - .1, 780, 460, 1.06], [c.at(1) + 1, 790, 465, 1.08]]}>
         <Backdrop set="shop" /><White y={728} /><path d="M560 168Q760 120 830 128L1500 176L1510 200Q1180 160 840 166Q740 170 590 214Z" fill="#fbf7ec" opacity=".0" />
-        {[0, 1, 2, 3].map(i => <Folk key={i} x={590 - i * 170 - c.t * 40} y={758 + (i % 2) * 12} h={250} i={i + 1} step={c.t * 5} />)}
+        {[0, 1, 2, 3].map(i => <Folk key={i} c={c} x={600 - i * 165 - c.t * 40} y={752 + (i % 2) * 16} h={250 + (i % 2) * 26} i={i + 3} step={c.t * 5} />)}
         <Actor c={c} who="aman" pose={[[0, 'cheer'], [c.at(1, .55), 'think']]} face={[[0, 'R'], [c.at(1, .6), 'L']]} x={730} y={862} h={680} />
         <Actor c={c} who="laozhou" pose={[[0, 'abacus'], [c.at(1), 'wait']]} x={1330} y={862} h={680} /><Snow t={c.t} />
       </Cam>,
@@ -258,9 +259,9 @@ const film: Film = {
         { who: 'aman', text: '三位客官，买把伞吧？', style: 'bright street-seller call, clear and unhurried, every word distinct' },
       ],
       scene: c => { const a = c.at(1, .25), b = c.at(3) - .3; return <Cam c={c} path={[[0, 1200, 460, 1.4], [a, 1200, 460, 1.4], [a + 1.1, 420, 480, 1.5], [b, 420, 480, 1.5], [b + 1, 780, 450, 1.02]]}>
-        <Eaves /><Actor c={c} who="qianpo" pose="weigh" face="R" x={1080} y={862} h={620} /><Actor c={c} who="husan" pose={[[0, 'hype'], [c.at(1), 'panic']]} x={1370} y={866} h={620} />
-        {[0, 1, 2].map(i => <Folk key={i} x={120 + i * 150} y={792 + (i % 2) * 10} h={400 - (i % 2) * 26} i={i + 2} umb={false} hat step={Math.sin(c.t * 9 + i) * .3} />)}
-        <Actor c={c} who="aman" pose="proud" face="L" x={[[b - .2, 1750], [b + 1.1, 720, E.out]]} y={872} h={640} /><Snow t={c.t} />
+        <Eaves /><Actor c={c} who="qianpo" pose="weigh" face="R" x={1115} y={862} h={620} /><Actor c={c} who="husan" pose={[[0, 'hype'], [c.at(1), 'panic']]} x={1400} y={866} h={620} />
+        {SHY.map(([who, pose], i) => <Actor key={who} c={c} who={who} pose={pose as never} face={i === 1 ? 'L' : 'R'} x={84 + i * 164 + Math.sin(c.t * 31 + i * 2) * 1.6} y={800 + (i % 2) * 14} h={450} />)}
+        <Actor c={c} who="aman" pose="proud" face="L" x={[[b - .2, 1750], [b + 1.1, 765, E.out]]} y={872} h={640} /><Snow t={c.t} />
       </Cam> },
     },
   ],
