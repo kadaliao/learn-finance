@@ -1,0 +1,17 @@
+.order-book-svg { touch-action: pan-y; user-select: none }
+.order-book-flag { cursor: ew-resize; touch-action: none }
+.lab-stage .order-book-big { font: 400 34px var(--font-display); fill: var(--touqing); paint-order: stroke; stroke: var(--yuebai-hi); stroke-width: 5px }
+.lab-stage .order-book-drop { font-family: var(--font-display); paint-order: stroke; stroke: var(--yuebai-hi); stroke-width: 4px; pointer-events: none }
+.lab-stage .order-book-cash { font: 400 20px var(--font-display); fill: var(--touqing) }
+.lab-stage .order-book-veil text { font: 400 21px var(--font-display); fill: var(--yuebai-hi) } .order-book-veil { pointer-events: none }
+.order-book-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center }
+.order-book-pad { display: flex; flex-wrap: wrap; gap: 6px; margin-left: auto } .order-book-pad .lab-btn { padding: 8px 14px }
+.order-book-bill { display: grid; gap: 10px }
+.order-book-bill > div { display: grid; grid-template-columns: 9em 1fr 4.5em 15em; gap: 12px; align-items: center }
+.order-book-bill b { font-weight: 500 } .order-book-bill i { position: relative; height: 18px; background: linear-gradient(var(--mo-2), var(--mo-2)) 50% 0/1px 100% no-repeat, var(--yuebai-hi) } .order-book-bill u { position: absolute; top: 0; bottom: 0 }
+.order-book-bill output { font: 400 var(--fs-3)/1 var(--font-display); text-align: right } .order-book-bill small { color: var(--mo-2); font-size: var(--fs-0) }
+.order-book-note { color: var(--mo-2); font-size: var(--fs-0) }
+@container (max-width: 560px) {
+  .order-book-pad { margin: 0; display: grid; grid-template-columns: repeat(5, 1fr); width: 100% } .order-book-pad .lab-btn { padding: 8px 0 }
+  .order-book-bill > div { grid-template-columns: 8em 1fr 3.6em; gap: 4px 10px } .order-book-bill small { grid-column: 1 / -1 }
+}

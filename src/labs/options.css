@@ -1,0 +1,24 @@
+.options-goals { display: grid; grid-template-columns: repeat(5, 1fr); border: 1px solid var(--line) }
+.options-goals button { border: 0; border-right: 1px solid var(--line); background: none; padding: 8px 6px; display: grid; justify-items: center; color: var(--zheshi); min-height: 64px }
+.options-goals button:last-child { border: 0; color: var(--shiqing) }
+.options-goals svg { width: min(80px, 100%); overflow: hidden }
+.options-goals span { font-size: var(--fs-0); line-height: 1.4; color: var(--mo) }
+.options-goals .ok { color: var(--shilv) }
+.options-goals [aria-pressed=true] { background: var(--touqing); color: var(--nijin) }
+.options-goals [aria-pressed=true] span { color: var(--yuebai-hi) }
+.options-boat, .options-bead { cursor: grab; touch-action: none } .options-boat:active, .options-bead:active { cursor: grabbing }
+.options-x { cursor: pointer } .options-x:hover path { stroke: var(--zhusha) }
+.lab-stage .options-now { font: 400 22px var(--font-display); fill: var(--mo); paint-order: stroke; stroke: var(--yuebai-hi); stroke-width: 4px }
+.options-seal { animation: options-stamp .3s var(--ease) }
+.lab-stage .options-seal text { font: 400 25px var(--font-display); fill: var(--yuebai-hi) }
+@keyframes options-stamp { from { opacity: 0; transform: scale(1.6) } }
+.options-tray { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px }
+.options-tray button { border: 1px solid var(--line); border-bottom: 4px solid var(--silv); background: var(--yuebai-hi); display: grid; justify-items: center; padding: 8px 4px; min-height: 64px }
+.options-tray button:hover:not(:disabled) { border-color: var(--shiqing) } .options-tray button:active:not(:disabled) { border-bottom-width: 1px; margin-top: 3px }
+.options-tray button:disabled { opacity: .45 }
+.options-foot { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center }
+.options-foot small { flex: 1 1 240px; color: var(--mo-2); font-size: var(--fs-0) }
+@container (max-width: 520px) {
+  .options-goals { grid-template-columns: repeat(3, 1fr) } .options-goals button { border-bottom: 1px solid var(--line) }
+  .options-tray { grid-template-columns: repeat(3, 1fr) }
+}

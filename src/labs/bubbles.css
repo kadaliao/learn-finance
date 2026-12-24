@@ -1,0 +1,14 @@
+.bubbles-now { animation: bubbles-blow .55s var(--ease); transform-box: fill-box; transform-origin: 50% 100% }
+@keyframes bubbles-blow { from { transform: scale(.78) } 60% { transform: scale(1.04, .98) } }
+.bubbles-pop path { animation: bubbles-pop .7s var(--ease) both; transform-box: view-box }
+@keyframes bubbles-pop { from { opacity: 0; stroke-width: 9 } 30% { opacity: 1 } }
+.lab-stage .bubbles-price { font: 400 30px var(--font-display); fill: var(--touqing); paint-order: stroke; stroke: var(--yuebai-hi); stroke-width: 5px }
+.bubbles-acts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px }
+.bubbles-acts > button:not(.lab-btn) { border: 1px solid var(--c); border-top: 5px solid var(--c); background: var(--yuebai-hi); padding: 10px 6px; display: grid; justify-items: center; line-height: 1.5 }
+.bubbles-acts > button.on { background: color-mix(in srgb, var(--c) 16%, var(--yuebai-hi)) }
+.bubbles-acts > button:hover { background: color-mix(in srgb, var(--c) 28%, var(--yuebai-hi)) } .bubbles-acts > .lab-btn:hover { background: var(--touqing); color: var(--yuebai-hi) }
+.bubbles-acts b { font: 400 var(--fs-3)/1.4 var(--font-display); color: var(--mo) } .bubbles-acts span { font-size: var(--fs-0); color: var(--mo-2) }
+.bubbles-acts .long { --c: var(--shilv) } .bubbles-acts .flat { --c: var(--shiqing) } .bubbles-acts .short { --c: var(--zhusha) }
+.bubbles-recap h4 { font-size: var(--fs-3) } .bubbles-recap p { min-height: 1.7em }
+.bubbles-bar { cursor: pointer }
+.bubbles-foot { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center } .bubbles-foot small { flex: 1 1 260px; color: var(--mo-2); font-size: var(--fs-0) }

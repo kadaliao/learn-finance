@@ -1,0 +1,7 @@
+.greeks-3d { position: relative; height: clamp(320px, 56cqw, 480px); background: linear-gradient(var(--juan-light), color-mix(in srgb, var(--juan-light) 25%, var(--yuebai-hi)) 75%); overflow: hidden; outline-offset: -3px }
+.lab-stage .greeks-3d canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y }
+.greeks-3d > p { position: absolute; inset: 0; display: grid; place-items: center; color: var(--mo) }
+.greeks-tag { position: absolute; translate: -50% 0; font-size: var(--fs-0); color: var(--mo); pointer-events: none; white-space: nowrap }
+.greeks-tip { position: absolute; left: 12px; top: 8px; font-size: var(--fs-0); color: var(--mo); pointer-events: none }
+.greeks-acts { display: flex; flex-wrap: wrap; gap: 10px }
+.greeks-note { color: var(--mo-2); font-size: var(--fs-0) }

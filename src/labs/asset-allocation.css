@@ -1,0 +1,6 @@
+.asset-sky { transition: fill .6s }
+.lab-stage .asset-big { font: 400 24px var(--font-display); fill: var(--touqing); paint-order: stroke; stroke: var(--yuebai-hi); stroke-width: 4px }
+.asset-acts { display: flex; flex-wrap: wrap; gap: 10px }
+.asset-note summary { cursor: pointer; min-height: 40px; line-height: 40px; color: var(--shiqing) }
+.asset-note p { max-width: 60ch; color: var(--mo-2); font-size: var(--fs-0) }
+.asset-note table { border-collapse: collapse; margin-top: 10px; font-variant-numeric: tabular-nums; font-size: var(--fs-0) } .asset-note th, .asset-note td { padding: 4px 12px 4px 0; border-top: 1px solid var(--line); text-align: right; font-weight: 400 } .asset-note tr > :first-child { text-align: left }

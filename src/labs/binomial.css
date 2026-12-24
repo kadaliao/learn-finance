@@ -1,0 +1,16 @@
+.binomial-node { cursor: pointer; outline: none } .binomial-node:focus-visible circle:nth-of-type(2) { stroke: var(--zhusha); stroke-width: 4 }
+.lab-stage .binomial-v { font-family: var(--font-display) }
+.binomial-run { animation: binomial-run 2.4s linear infinite }
+@keyframes binomial-run { to { stroke-dashoffset: -64 } }
+@media (prefers-reduced-motion: reduce) { .binomial-run { animation: none } }
+.binomial-acts { display: flex; flex-wrap: wrap; gap: 10px }
+.binomial-rep { display: grid; grid-template-columns: 1fr auto; gap: 16px 36px; align-items: start; min-height: 172px }
+.binomial-rep table { border-collapse: collapse; font-variant-numeric: tabular-nums; width: 100% }
+.binomial-rep caption { text-align: left; color: var(--touqing); font: 400 var(--fs-3)/1.5 var(--font-display); padding-bottom: 6px }
+.binomial-rep th, .binomial-rep td { text-align: right; padding: 5px 8px; border-top: 1px solid var(--line); font-weight: 400 } .binomial-rep th { color: var(--mo-2); font-size: var(--fs-0) } .binomial-rep tr > :first-child { text-align: left; padding-left: 0 }
+.binomial-rep td b { font-weight: 600; color: var(--touqing) }
+.binomial-rep dl { margin: 0; display: grid; gap: 6px } .binomial-rep dl div { display: grid } .binomial-rep dt { font-size: var(--fs-0); color: var(--mo-2) }
+.binomial-rep dd { margin: 0; font: 400 var(--fs-4)/1.15 var(--font-display); color: var(--touqing); font-variant-numeric: tabular-nums } .binomial-rep dd.off { color: var(--zheshi) }
+.binomial-conv { cursor: ew-resize; touch-action: pan-y }
+.binomial-note { color: var(--mo-2); font-size: var(--fs-0) }
+@container (max-width: 560px) { .binomial-rep { grid-template-columns: 1fr } .binomial-rep dl { grid-template-columns: auto auto 1fr; gap: 20px; align-items: end } }

@@ -1,0 +1,8 @@
+.mc-acts { display: flex; flex-wrap: wrap; gap: 10px }
+.mc-note { color: var(--mo-2); font-size: var(--fs-0) }
+.lab-stage .mc-total { font: 400 26px var(--font-display) }
+.mc-valve { cursor: pointer } .mc-valve:hover circle:nth-child(2) { fill: var(--yuebai-hi) }
+.mc-fall { animation: mc-fall .35s var(--ease) } @keyframes mc-fall { from { opacity: 0 } }
+.mc-drip { animation: mc-drip 1s linear infinite } @keyframes mc-drip { to { stroke-dashoffset: -10 } }
+@media (prefers-reduced-motion: reduce) { .mc-drip { animation: none } }
+.lab-stage .mc-pop { font: 400 26px var(--font-display); fill: var(--mo); animation: mc-rise .45s var(--ease) } @keyframes mc-rise { from { opacity: 0; transform: translateY(14px) } }
