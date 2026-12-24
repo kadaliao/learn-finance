@@ -1,0 +1,272 @@
+{
+ "open#0": {
+  "file": "market-efficiency/eb6869bd87480a.mp3",
+  "hash": "eb6869bd87480a",
+  "dur": 3.003,
+  "env": "39857520034344455600466575365784895100"
+ },
+ "open#1": {
+  "file": "market-efficiency/598a49b6d60cc2.mp3",
+  "hash": "598a49b6d60cc2",
+  "dur": 2.201,
+  "env": "4284670009856324113434351100"
+ },
+ "open#2": {
+  "file": "market-efficiency/4b4cfd42c06b7e.mp3",
+  "hash": "4b4cfd42c06b7e",
+  "dur": 1.654,
+  "env": "000089866574576457500"
+ },
+ "bet#0": {
+  "file": "market-efficiency/c45d0c2aedc4f8.mp3",
+  "hash": "c45d0c2aedc4f8",
+  "dur": 6.305,
+  "env": "28469225981019845820019545778472000567710056765640003655455330004332652540000"
+ },
+ "run#0": {
+  "file": "market-efficiency/6f60337378f8a0.mp3",
+  "hash": "6f60337378f8a0",
+  "dur": 1.803,
+  "env": "03344555312296578500000"
+ },
+ "run#1": {
+  "file": "market-efficiency/1fd0b50982e1ed.mp3",
+  "hash": "1fd0b50982e1ed",
+  "dur": 3.89,
+  "env": "488323642221467100006698643483510053277854322200"
+ },
+ "run#2": {
+  "file": "market-efficiency/b0401019f47cfc.mp3",
+  "hash": "b0401019f47cfc",
+  "dur": 1.599,
+  "env": "025544426455687872000"
+ },
+ "tea.first#0": {
+  "file": "market-efficiency/d6107b716237ba.mp3",
+  "hash": "d6107b716237ba",
+  "dur": 2.002,
+  "env": "01588787712268935676672000"
+ },
+ "tea.first#1": {
+  "file": "market-efficiency/e367bf534203e7.mp3",
+  "hash": "e367bf534203e7",
+  "dur": 1.214,
+  "env": "0457895333321000"
+ },
+ "tea.first#2": {
+  "file": "market-efficiency/bf37768f3150cc.mp3",
+  "hash": "bf37768f3150cc",
+  "dur": 1.434,
+  "env": "4958637537358783000"
+ },
+ "tea.first#3": {
+  "file": "market-efficiency/587ccefa73edde.mp3",
+  "hash": "587ccefa73edde",
+  "dur": 4.539,
+  "env": "04598955985432100035774586420000145644321002311254221100"
+ },
+ "tea.mid#0": {
+  "file": "market-efficiency/d6107b716237ba.mp3",
+  "hash": "d6107b716237ba",
+  "dur": 2.002,
+  "env": "01588787712268935676672000"
+ },
+ "tea.mid#1": {
+  "file": "market-efficiency/e367bf534203e7.mp3",
+  "hash": "e367bf534203e7",
+  "dur": 1.214,
+  "env": "0457895333321000"
+ },
+ "tea.mid#2": {
+  "file": "market-efficiency/bf37768f3150cc.mp3",
+  "hash": "bf37768f3150cc",
+  "dur": 1.434,
+  "env": "4958637537358783000"
+ },
+ "tea.mid#3": {
+  "file": "market-efficiency/93d3af4d3d9c20.mp3",
+  "hash": "93d3af4d3d9c20",
+  "dur": 4.388,
+  "env": "486333423642342100026939996200014323123635321563625810"
+ },
+ "tea.full#0": {
+  "file": "market-efficiency/d6107b716237ba.mp3",
+  "hash": "d6107b716237ba",
+  "dur": 2.002,
+  "env": "01588787712268935676672000"
+ },
+ "tea.full#1": {
+  "file": "market-efficiency/e367bf534203e7.mp3",
+  "hash": "e367bf534203e7",
+  "dur": 1.214,
+  "env": "0457895333321000"
+ },
+ "tea.full#2": {
+  "file": "market-efficiency/bf37768f3150cc.mp3",
+  "hash": "bf37768f3150cc",
+  "dur": 1.434,
+  "env": "4958637537358783000"
+ },
+ "tea.full#3": {
+  "file": "market-efficiency/339b070061d2a4.mp3",
+  "hash": "339b070061d2a4",
+  "dur": 4.85,
+  "env": "027734673221033358942100000015959975000465321276721252513200"
+ },
+ "odds#0": {
+  "file": "market-efficiency/0378102776125e.mp3",
+  "hash": "0378102776125e",
+  "dur": 4.649,
+  "env": "001863367820001579876847864244510024246643333879653355100"
+ },
+ "odds#1": {
+  "file": "market-efficiency/86de79bcbab670.mp3",
+  "hash": "86de79bcbab670",
+  "dur": 3.285,
+  "env": "16599646842000475970832323863340002567200"
+ },
+ "why.low#0": {
+  "file": "market-efficiency/5ddb9d9495fbd4.mp3",
+  "hash": "5ddb9d9495fbd4",
+  "dur": 1.409,
+  "env": "189500266565886600"
+ },
+ "why.low#1": {
+  "file": "market-efficiency/21cfeef6b37cba.mp3",
+  "hash": "21cfeef6b37cba",
+  "dur": 3.602,
+  "env": "599788966885333100024651463000022223336423000"
+ },
+ "why.low#2": {
+  "file": "market-efficiency/5391b920336ff6.mp3",
+  "hash": "5391b920336ff6",
+  "dur": 3.889,
+  "env": "439988947543322200037453124337342555753342221100"
+ },
+ "why.mid#0": {
+  "file": "market-efficiency/242e89ad591038.mp3",
+  "hash": "242e89ad591038",
+  "dur": 1.814,
+  "env": "67358864220333464212100"
+ },
+ "why.mid#1": {
+  "file": "market-efficiency/310dd7b531e0a0.mp3",
+  "hash": "310dd7b531e0a0",
+  "dur": 3.605,
+  "env": "756994558832232410007621382974554833222352000"
+ },
+ "why.mid#2": {
+  "file": "market-efficiency/5391b920336ff6.mp3",
+  "hash": "5391b920336ff6",
+  "dur": 3.889,
+  "env": "439988947543322200037453124337342555753342221100"
+ },
+ "why.high#0": {
+  "file": "market-efficiency/1adeedb951f20e.mp3",
+  "hash": "1adeedb951f20e",
+  "dur": 2.588,
+  "env": "345754866676744046665623368886000"
+ },
+ "why.high#1": {
+  "file": "market-efficiency/2316c8d755816e.mp3",
+  "hash": "2316c8d755816e",
+  "dur": 3.841,
+  "env": "565244761016114368963100025104966786435421113000"
+ },
+ "why.high#2": {
+  "file": "market-efficiency/5391b920336ff6.mp3",
+  "hash": "5391b920336ff6",
+  "dur": 3.889,
+  "env": "439988947543322200037453124337342555753342221100"
+ },
+ "next#0": {
+  "file": "market-efficiency/2be9e6fc87a973.mp3",
+  "hash": "2be9e6fc87a973",
+  "dur": 1.515,
+  "env": "77786410687754574000"
+ },
+ "next#1": {
+  "file": "market-efficiency/352d48c80e5ee1.mp3",
+  "hash": "352d48c80e5ee1",
+  "dur": 4.028,
+  "env": "45483897745795321001894354200132574518634322343100"
+ },
+ "next#2": {
+  "file": "market-efficiency/0c6b5eb879fc7b.mp3",
+  "hash": "0c6b5eb879fc7b",
+  "dur": 5.542,
+  "env": "37898733100044867555452353100003887720135758767764343003233265215200"
+ },
+ "how#0": {
+  "file": "market-efficiency/6ee74bd6686966.mp3",
+  "hash": "6ee74bd6686966",
+  "dur": 2.345,
+  "env": "420067976845549317106844233100"
+ },
+ "how#1": {
+  "file": "market-efficiency/1ae84ff2c58ed4.mp3",
+  "hash": "1ae84ff2c58ed4",
+  "dur": 2.159,
+  "env": "017675551212986686776687000"
+ },
+ "after.peek#0": {
+  "file": "market-efficiency/a82e1ab1d13d64.mp3",
+  "hash": "a82e1ab1d13d64",
+  "dur": 3.209,
+  "env": "6956839624666635200003342433412486241000"
+ },
+ "after.peek#1": {
+  "file": "market-efficiency/9f79cd9c7321bb.mp3",
+  "hash": "9f79cd9c7321bb",
+  "dur": 5.152,
+  "env": "332462589331145100016311260000015754300922842310004940456982100"
+ },
+ "after.peek#2": {
+  "file": "market-efficiency/4240ce20c580a5.mp3",
+  "hash": "4240ce20c580a5",
+  "dur": 1.209,
+  "env": "6544566688677200"
+ },
+ "after.fast#0": {
+  "file": "market-efficiency/a7634ffe068b81.mp3",
+  "hash": "a7634ffe068b81",
+  "dur": 1.874,
+  "env": "156567200002164686485000"
+ },
+ "after.fast#1": {
+  "file": "market-efficiency/1935f0574b275a.mp3",
+  "hash": "1935f0574b275a",
+  "dur": 4.412,
+  "env": "994282001879421310000057458847746564001222056483143210"
+ },
+ "after.stay#0": {
+  "file": "market-efficiency/df81f8fb6dce22.mp3",
+  "hash": "df81f8fb6dce22",
+  "dur": 2.024,
+  "env": "68658479137455686667369200"
+ },
+ "after.stay#1": {
+  "file": "market-efficiency/69b3ec53fae181.mp3",
+  "hash": "69b3ec53fae181",
+  "dur": 5.304,
+  "env": "58987689666556155331000175432343664323342000019843210002414535400"
+ },
+ "end#0": {
+  "file": "market-efficiency/a733efeb9f238f.mp3",
+  "hash": "a733efeb9f238f",
+  "dur": 1.043,
+  "env": "00404649786200"
+ },
+ "end#1": {
+  "file": "market-efficiency/c0afd551dae7fc.mp3",
+  "hash": "c0afd551dae7fc",
+  "dur": 1.155,
+  "env": "893545536464300"
+ },
+ "end#2": {
+  "file": "market-efficiency/9d102a999234fe.mp3",
+  "hash": "9d102a999234fe",
+  "dur": 1.163,
+  "env": "000034444648920"
+ }
+}

@@ -219,14 +219,19 @@ const Dust = ({ c, at, x, y }: { c: FrameCtx; at: number; x: number; y: number }
 
 /** 轧空：四根绳子一根根断，断一根，伞窜一截 */
 const OTHERS = [-430, -240, 250, 440]
+/** 另外几个借了股来卖的人 */
+function Puller({ c, i, ...r }: { c: FrameCtx; i: number; x: number; y: number; tilt: number }) {
+  const q = { c, h: 210, shadow: false, ...r } as const
+  return i % 3 === 0 ? <Actor who="nong" pose="wait" face={i ? 'L' : 'R'} {...q} /> : i === 1 ? <Actor who="sao" pose="gossip" face="R" {...q} /> : <Actor who="sheng" pose="peer" face="L" {...q} />
+}
 function Squeeze({ c }: { c: FrameCtx }) {
   const at = [.36, .52, .66, .8].map(f => c.at(0, f)), p0 = c.vars.call === 'add' ? CUT2 : CUT, jump = (PEAK - p0) / OTHERS.length
   const p = track(c.t, [[0, p0], ...at.flatMap((t, i): [number, number, ((x: number) => number)?][] => [[t, p0 + jump * i], [t + .4, p0 + jump * (i + 1), E.back]])]), Y = (v: number) => 600 - (v - P0) * 5.3, uy = Y(p) + sway(c.t, 5, 2.7), k = ramp(c.t, c.at(1), c.at(1) + .4)
   return <Cam c={c} path={[[0, 800, 500, 1.12], [c.at(0, .9), 800, 450, 1], [c.at(1), 800, 450, 1], [c.dur, 800, 430, 1.05]]}><Backdrop scene="gu" pan={.2} depth={1} />
     <Air c={c} x={800} top={uy - 10} bottom={760} w={330} />
     {OTHERS.map((dx, i) => { const cut = c.t - at[i], x = 800 + dx, y = Math.min(812, 800 - (p - p0) * 5.3 * .8), q = clamp(cut / .55); return <g key={i}>
-      {cut < 0 ? <Rope a={[800, uy - 8]} b={[x, y - 118]} d={dx > 0 ? -.05 : .05} w={6} /> : <Rope a={[800, uy - 8]} b={[800 + dx * .32 + sway(c.t, 16, 1.4, i), uy + 120 + 20 * i]} d={dx > 0 ? -.2 : .2} w={6} />}
-      <Shadow x={x} y={822} rx={52} /><Prop name="sack" x={x} y={cut < 0 ? y : lerp(y, 822, E.in(q))} h={128} rot={cut < 0 ? sway(c.t, 5, 1.8, i) : (dx > 0 ? 14 : -14) * q} /><Dust c={c} at={at[i] + .5} x={x} y={822} /></g> })}
+      {cut < 0 ? <Rope a={[800, uy - 8]} b={[x, y - 104]} d={dx > 0 ? -.05 : .05} w={6} /> : <Rope a={[800, uy - 8]} b={[800 + dx * .32 + sway(c.t, 16, 1.4, i), uy + 120 + 20 * i]} d={dx > 0 ? -.2 : .2} w={6} />}
+      <Shadow x={x} y={cut < 0 ? 822 : 774} rx={52} /><Puller c={c} i={i} x={x} y={cut < 0 ? y : lerp(y, 768, E.in(q))} tilt={cut < 0 ? sway(c.t, 7, 1.8, i) : (dx > 0 ? 78 : -78) * q} /><Dust c={c} at={at[i] + .5} x={x} y={774} /></g> })}
     <Umbrella x={800} y={uy} h={245} red rot={sway(c.t, 3, 3)} />
     <BigNum v={p} x={1010} y={uy - 120} size={110 + 24 * k} anchor="start" unit="元" color={C.zhusha} />
   </Cam>
