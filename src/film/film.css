@@ -1,0 +1,72 @@
+/* 灯影播放器。画面 16:9；宽的时候字幕和操作台叠在画面底部，窄的时候（手机竖屏）放到画面下面 */
+.film { container: film / inline-size; background: #0a1d29; color: #f1e5c6; outline-offset: 3px; width: 100%; max-width: calc((100svh - 60px) * 16 / 9); margin-inline: auto; user-select: none; -webkit-user-select: none }
+.film-view { position: relative }
+.film-stage { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #3a2817 }
+.film-stage > svg { display: block; width: 100%; height: 100% }
+.film-over { position: absolute; left: 0; top: 0; width: 1600px; height: 900px; transform-origin: 0 0; pointer-events: none }
+.film-hit { cursor: pointer }
+.film-desk { position: absolute; inset: auto 0 0; pointer-events: none; padding: 5cqw 4cqw 2cqw; display: flex; justify-content: center }
+.film-desk:not(:empty) { background: linear-gradient(#0a1d2900, #0a1d29b8 72%) }
+.film-desk.ask { background: linear-gradient(#0a1d2900, #0a1d29d9 34%, #0a1d29f2); padding-top: 4.5cqw }
+.film-cap { font-size: clamp(15px, 2.35cqw, 44px); line-height: 1.4; text-align: center; margin: 0; text-shadow: 0 0 .3em #0a1d29, 0 .05em .15em #0a1d29; text-wrap: balance }
+.film-cap b { font: 400 .92em/1 var(--font-display); color: var(--who); margin-right: .7em }
+
+.film-ask { pointer-events: auto; width: min(100%, 78cqw); display: grid; gap: clamp(6px, 1.1cqw, 20px); justify-items: center; position: relative }
+.film-q { margin: 0; font: 400 clamp(17px, 2.7cqw, 50px)/1.3 var(--font-display); color: #f8edcf; text-align: center; text-wrap: balance }
+.film-opts { display: flex; flex-wrap: wrap; gap: clamp(6px, 1.2cqw, 20px); justify-content: center }
+.film button { border: 0; background: none; color: inherit; touch-action: manipulation }
+.film .film-opts button, .film .film-ok, .film .film-end button { min-height: 44px; padding: .5em 1.15em .55em; font: 400 clamp(16px, 2.1cqw, 38px)/1.25 var(--font-display); color: var(--mo); background: #ecd9ae; box-shadow: inset 0 0 0 1px #8a5a2b, inset 0 0 0 4px #ecd9ae, inset 0 0 0 5px #b98a56; transition: transform .15s var(--ease), background .15s }
+.film .film-opts button:hover, .film .film-opts button.on, .film .film-ok:hover, .film .film-end button:hover { background: #fbefcf; transform: translateY(-3px) }
+.film-opts kbd { font: 400 .72em/1 var(--font-body); color: #8a5a2b; margin-right: .6em; vertical-align: .08em }
+@media (hover: none) { .film-opts kbd { display: none } }
+.film .film-ask.done button { opacity: .38; transform: none }
+.film .film-ask.done button.on, .film .film-ask.done .film-ok { opacity: 1; background: var(--nijin) }
+.film-dial { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: clamp(10px, 2cqw, 36px); width: 100% }
+.film-dial output { font: 400 clamp(21px, 3.4cqw, 64px)/1 var(--font-display); font-variant-numeric: tabular-nums; color: var(--nijin); min-width: 5.2em; text-align: right }
+.film .film-dial input:focus-visible { outline: 0 } .film-dial input:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 3px #fbf0d2 }
+.film-dial input { appearance: none; -webkit-appearance: none; width: 100%; height: 44px; margin: 0; background: linear-gradient(#0000 18px, #06121a 18px 26px, #0000 26px); cursor: grab; background-origin: content-box }
+.film-dial input::-webkit-slider-runnable-track { height: 8px; background: linear-gradient(90deg, var(--nijin) calc(var(--p) * 100%), #35505c 0) }
+.film-dial input::-moz-range-track { height: 8px; background: linear-gradient(90deg, var(--nijin) calc(var(--p) * 100%), #35505c 0) }
+.film-dial input::-webkit-slider-thumb { -webkit-appearance: none; width: 40px; height: 40px; margin-top: -16px; border-radius: 50%; border: 0; background: url(/art/props/coin.webp) center / contain no-repeat }
+.film-dial input::-moz-range-thumb { width: 40px; height: 40px; border-radius: 50%; border: 0; background: url(/art/props/coin.webp) center / contain no-repeat }
+.film-count { position: absolute; right: -7cqw; bottom: .2cqw; font: 400 clamp(26px, 4.6cqw, 88px)/1 var(--font-display); color: var(--nijin) }
+
+.film .film-poster { position: absolute; inset: 0; width: 100%; display: grid; align-content: end; justify-items: start; gap: .8cqw; padding: 5cqw; text-align: left; background: linear-gradient(20deg, #0a1d29e6 8%, #0a1d2900 62%); cursor: pointer }
+.film-title { font: 400 clamp(26px, 6cqw, 110px)/1.15 var(--font-display); color: #fbf0d2 }
+.film-log { font-size: clamp(14px, 1.7cqw, 30px); line-height: 1.5; max-width: 30em; color: #e2d6b4 }
+.film-go { display: inline-flex; align-items: center; gap: .5em; margin-top: 1.4cqw; padding: .45em 1.2em .5em .9em; min-height: 44px; font: 400 clamp(18px, 2.3cqw, 42px)/1.2 var(--font-display); color: #fbf0d2; background: var(--zhusha) }
+.film-go small { font: 400 .62em/1 var(--font-body); opacity: .85; margin-left: .3em }
+.film-poster:hover .film-go { background: #d1452f }
+.film-end { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 3cqw; background: #0a1d29c4; padding: 3cqw }
+.film-end p { font: 400 clamp(22px, 4.6cqw, 84px)/1.2 var(--font-display); color: #fbf0d2; margin: 0 }
+.film-end div { display: flex; flex-wrap: wrap; gap: 1.4cqw; justify-content: center }
+.film .film-end button.main { background: var(--nijin); box-shadow: inset 0 0 0 1px #6d4a14, inset 0 0 0 4px var(--nijin), inset 0 0 0 5px #6d4a14 }
+.film-end button small { font: 400 .66em/1 var(--font-body); color: #6b4a22; margin-right: .7em }
+
+.film-bar { display: flex; align-items: center; gap: 2px; height: 52px; padding: 0 8px }
+.film-bar button:not(.film-mark) { min-width: 40px; height: 44px; padding: 0 6px; display: grid; place-items: center; font: 400 15px/1 var(--font-body); color: #d9cda9; opacity: .8 }
+.film-bar button:hover, .film-bar button.on { opacity: 1; color: #fbf0d2 }
+.film-bar button[aria-pressed=false][aria-label=字幕] { text-decoration: line-through; opacity: .5 }
+.film-bar time { font-size: 13px; font-variant-numeric: tabular-nums; color: #b9ad8a; padding: 0 8px; white-space: nowrap }
+.film-line { position: relative; flex: 1; height: 44px; margin: 0 14px; cursor: pointer; touch-action: none; background: linear-gradient(#0000 20px, #24404e 20px 24px, #0000 24px) }
+.film-line i { position: absolute; left: 0; top: 19px; height: 6px; background: var(--nijin) }
+.film-line b { position: absolute; top: 14px; width: 16px; height: 16px; margin-left: -8px; border-radius: 50%; background: #fbf0d2; box-shadow: 0 0 0 3px var(--nijin); pointer-events: none }
+.film .film-mark { position: absolute; top: 2px; width: 40px; height: 40px; margin-left: -20px; padding: 0; background: radial-gradient(circle, #7fc4bd 0 4px, #0a1d29 4.5px 7px, #7fc4bd 7.5px 9px, #0000 9.6px) }
+.film .film-mark.on { background: radial-gradient(circle, var(--nijin) 0 4px, #0a1d29 4.5px 7px, var(--nijin) 7.5px 9px, #0000 9.6px) }
+
+.film.full { position: fixed; inset: 0; z-index: 1000; max-width: none; margin: 0; display: grid; grid-template-rows: 1fr auto; background: #06121a }
+.film.full .film-view { place-self: center; width: min(100vw, (100dvh - 52px) * 16 / 9) }
+
+@container film (max-width: 619px) {
+  .film-desk, .film-desk.ask { position: static; background: none !important; padding: 12px 14px 4px; min-height: 172px; align-items: center }
+  .film-cap { font-size: 18px; min-height: 2.8em } .film-cap b { display: block; margin: 0 0 6px }
+  .film-ask { width: 100%; gap: 12px } .film-opts { flex-direction: column; width: 100%; gap: 8px } .film-opts button { width: 100% }
+  .film-dial { grid-template-columns: 1fr auto; } .film-dial input { grid-column: 1 / -1; grid-row: 2 } .film-dial output { text-align: left; min-width: 0; font-size: 28px }
+  .film-count { right: 0; top: -8px }
+  .film-bar time { display: none } .film-line { margin: 0 10px }
+  .film .film-poster, .film-end { bottom: auto; aspect-ratio: 16 / 9 } .film-log { display: none } .film-end { gap: 8px; padding: 8px } .film-end p { display: none } .film-end div { gap: 8px }
+  .film .film-end button { font-size: 15px; padding: .4em .9em }
+}
+@media (max-height: 460px) and (orientation: landscape) { .film { max-width: calc((100svh - 46px) * 16 / 9) } .film-bar { height: 44px } .film.full .film-view { width: min(100vw, (100dvh - 44px) * 16 / 9) } }
+/* 导出、定格时用：舞台铺满视口 */
+.film.film-still { max-width: none; position: relative }

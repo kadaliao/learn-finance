@@ -1,0 +1,178 @@
+:root {
+  --silk: color-mix(in oklab, var(--juan-light), var(--yuebai-hi) 38%);
+  --band: 56px;
+}
+html { scroll-padding-top: calc(var(--band) + 24px); background: var(--yuebai) }
+html.on-map, html.on-map body { height: 100%; overflow: hidden; overscroll-behavior: none }
+body { overflow-wrap: break-word; line-break: strict }
+h1:focus, h2:focus, li:focus, p:focus, div:focus { outline: none }
+strong { font-weight: 650; color: var(--touqing) }
+button { -webkit-tap-highlight-color: transparent }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
+.row { display: flex; flex-wrap: wrap; gap: 10px 12px; align-items: center }
+.ico { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; display: block; flex: none }
+
+/* —— 按钮 —— */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 8px 22px; border: 1px solid var(--shiqing); border-radius: 0; background: var(--shiqing); color: var(--yuebai-hi); font: 400 var(--fs-2)/1.4 var(--font-body); text-decoration: none; cursor: pointer; transition: background .18s, color .18s }
+.btn:hover { background: var(--touqing); border-color: var(--touqing) }
+.btn:active { translate: 0 1px }
+.btn:disabled { background: none; border-color: var(--line); color: var(--mo-2); cursor: default }
+.btn.quiet { background: none; color: var(--shiqing) }
+.btn.quiet:hover, .btn.quiet[aria-pressed=true] { background: color-mix(in oklab, var(--silv), transparent 45%); color: var(--touqing) }
+.btn.big { font: 400 var(--fs-3)/1.3 var(--font-display); min-height: 54px; padding: 10px 34px; letter-spacing: .06em }
+.btn.red { background: var(--zhusha); border-color: var(--zhusha) }
+.ib { display: grid; place-items: center; width: 44px; height: 44px; border: 0; padding: 0; background: none; color: inherit; cursor: pointer }
+.ib:disabled { opacity: .3; cursor: default }
+.lnk { border: 0; padding: 0; background: none; color: var(--shiqing); text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; cursor: pointer }
+.nlink { color: var(--shiqing); text-decoration-color: var(--nijin); text-decoration-thickness: 2px; text-underline-offset: 5px }
+.nlink:hover { color: var(--touqing) }
+
+/* —— 题签、印、画、钱、泉 —— */
+.label { background: var(--silk); border: 1px solid color-mix(in oklab, var(--zheshi), transparent 25%); outline: 1px solid color-mix(in oklab, var(--zheshi), transparent 45%); outline-offset: -6px; padding: 22px 13px; color: var(--touqing) }
+.label span { writing-mode: vertical-rl; font-family: var(--font-display); letter-spacing: .1em }
+.seal { display: inline-flex; flex-direction: row-reverse; box-sizing: border-box; background: var(--zhusha); color: var(--yuebai-hi); font-family: var(--font-display); line-height: 1; overflow: hidden; border-radius: 3px 5px 4px 6px / 5px 3px 6px 4px; box-shadow: inset 0 0 0 1.5px var(--zhusha), inset 0 0 0 2.6px color-mix(in oklab, var(--yuebai-hi), transparent 25%) }
+.seal i { flex: 1; font-style: normal; display: flex; flex-direction: column; align-items: center; justify-content: space-around } .seal b.ch, .seal .ch { font: inherit; color: inherit }
+.scene { position: relative; overflow: hidden; background: linear-gradient(178deg, transparent 46%, color-mix(in oklab, var(--shilv), transparent 15%) 70%, var(--zheshi) 130%), radial-gradient(90% 62% at 16% 96%, var(--shiqing) 0 58%, transparent 59%), radial-gradient(60% 46% at 58% 100%, var(--shiqing) 0 60%, transparent 61%), radial-gradient(70% 36% at 96% 100%, var(--shilv) 0 60%, transparent 61%), var(--juan) }
+.scene img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block }
+.unroll { animation: unroll .9s var(--ease) }
+@keyframes unroll { from { clip-path: inset(0 0 0 100%) } to { clip-path: inset(0) } }
+.coin { display: grid; place-items: center; width: 100%; height: 100%; min-height: 0 }
+.coin img, .coin svg { width: 100%; height: 100%; min-height: 0; object-fit: contain; display: block }
+.coin.drawn .body { fill: var(--shilv); stroke: var(--nijin); stroke-width: 2 }
+.coin.drawn .lines { fill: none; stroke: var(--nijin); stroke-width: 1.2 }
+.coin.blank .body { fill: color-mix(in oklab, var(--zheshi), transparent 91%); stroke: var(--zheshi); stroke-width: 1; stroke-dasharray: 2.6 2.4 }
+.coin.blank .lines { fill: none; stroke: var(--zheshi); stroke-width: .7; opacity: .42 }
+.spring { flex: none; overflow: visible }
+.spring .rim { fill: none; stroke: var(--zheshi); stroke-width: 1.5 }
+.spring .crack { fill: none; stroke: var(--zheshi); stroke-width: 1.3; stroke-linecap: round }
+.spring.dry .rim { stroke-dasharray: 3 2.6; opacity: .8 }
+.spring.ready .rim { stroke: var(--shiqing); stroke-width: 2 } .spring.ready .eye { fill: var(--nijin); stroke: var(--zheshi); stroke-width: .8 }
+.spring.trickle .rim { stroke: var(--shiqing) } .spring.trickle .pool { fill: var(--shiqing) }
+.spring.flowing .rim { stroke: var(--nijin); stroke-width: 2 } .spring.flowing .pool { fill: var(--shiqing) } .spring.flowing .shine { fill: none; stroke: var(--nijin); stroke-width: 1.4; stroke-linecap: round }
+
+/* —— 工具栏 —— */
+.tools { z-index: 20; display: flex; align-items: center; background: var(--touqing); color: var(--juan-light) }
+.tools a { color: inherit; text-decoration: none }
+.tools nav { display: flex }
+.tools nav a { position: relative; display: flex; align-items: center; height: var(--band); padding: 0 16px; font: 400 19px/1 var(--font-display); letter-spacing: .08em }
+.tools nav a::after { content: ''; position: absolute; left: 14px; right: 14px; bottom: 11px; height: 2px; background: var(--nijin); scale: 0 1; transition: scale .2s var(--ease) }
+.tools nav a:hover::after, .tools nav a[aria-current]::after { scale: 1 1 }
+.tools .ib { height: var(--band) } .tools .ib:hover, .tools .ib[aria-pressed=true] { color: var(--nijin) }
+.tools-end { display: flex }
+.due { display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 5px; margin-left: 6px; border-radius: 10px; background: var(--nijin); color: var(--touqing); font: 600 12px/1 var(--font-body); letter-spacing: 0 }
+.tools.band { position: sticky; top: 0; padding: 0 max(12px, calc((100vw - 1320px) / 2)) }
+.tools.band .tools-end { margin-left: auto }
+.tools .back { display: flex; align-items: center; gap: 8px; height: var(--band); padding: 0 20px 0 8px; margin-right: 8px; font-size: var(--fs-1) } .tools .back:hover { color: var(--nijin) }
+.tools.float { position: fixed; top: 20px; right: 20px; padding: 0 4px; --band: 48px }
+
+/* —— 山水底层 —— */
+.home { position: fixed; inset: 0; background: var(--juan); overflow: hidden }
+.home.away { visibility: hidden; z-index: -1 }
+.map-wait { position: absolute; inset: 0 }
+.title-label { position: absolute; top: 20px; left: 22px; padding: 20px 10px; cursor: pointer; z-index: 5 }
+.title-label span { font-size: 40px; line-height: 1.15; letter-spacing: .16em; margin-bottom: -.16em }
+.skip { position: absolute; right: 24px; bottom: 24px; z-index: 5 }
+
+.shore { position: absolute; left: 22px; bottom: 22px; display: flex; align-items: flex-end; gap: 14px; z-index: 4; pointer-events: none } .shore > * { pointer-events: auto }
+.next { display: grid; text-align: left; gap: 3px; margin: 0; padding: 14px 26px 15px 20px; border: 0; background: var(--shiqing); color: var(--yuebai-hi); cursor: pointer; transition: background .18s }
+button.next:hover { background: var(--touqing) }
+.next span { font-size: var(--fs-1); line-height: 1.4; color: var(--silv) } .next b { font: 400 var(--fs-4)/1.25 var(--font-display) }
+.staffs { display: flex; height: 80px; background: var(--silk); border: 1px solid color-mix(in oklab, var(--zheshi), transparent 25%) }
+.staffs button { position: relative; width: 42px; border: 0; padding: 0; background: linear-gradient(to top, color-mix(in oklab, var(--rc), transparent 45%) calc(var(--lv) * 100%), transparent 0); cursor: pointer; display: grid; place-items: center; color: var(--touqing) }
+.staffs button + button { border-left: 1px solid color-mix(in oklab, var(--zheshi), transparent 60%) }
+.staffs span { writing-mode: vertical-rl; font: 400 19px/1 var(--font-display); letter-spacing: .12em }
+.staffs button:hover { box-shadow: inset 0 -4px 0 var(--rc) } .staffs button[aria-pressed=true] { background: var(--rc); color: var(--yuebai-hi) }
+
+.preview-note { position: absolute; top: 24px; left: 50%; translate: -50% 0; display: flex; align-items: center; gap: 16px; padding: 4px 4px 4px 18px; background: var(--silk); color: var(--touqing); font-size: var(--fs-1); z-index: 4; white-space: nowrap }
+@media (max-width: 1240px) { .preview-note { top: auto; bottom: 124px } }
+
+.fresh { position: absolute; left: 50%; bottom: 34px; translate: -50% 0; width: min(560px, calc(100vw - 32px)); padding: 22px 60px 24px 28px; background: var(--touqing); color: var(--yuebai); z-index: 6; animation: rise .5s 2.6s var(--ease) backwards }
+.fresh h2 { color: var(--nijin); font-size: var(--fs-4) } .fresh p { font-size: var(--fs-1); margin-top: 4px } .fresh .row { margin-top: 12px }
+@keyframes rise { from { opacity: 0; transform: translateY(14px) } }
+
+/* —— 信息卡 —— */
+.card { position: absolute; top: 84px; right: 20px; max-height: calc(100dvh - 104px); width: 384px; overflow: auto; overscroll-behavior: contain; padding: 26px 26px 28px; background: var(--yuebai); border-top: 6px solid var(--rc); z-index: 6; font-size: var(--fs-1); line-height: 1.7; animation: card .34s var(--ease); scrollbar-width: thin }
+@keyframes card { from { transform: translateX(24px); opacity: 0 } }
+.card-x { position: absolute; top: 8px; right: 8px; color: inherit } .grab { display: none }
+.card h2 { font-size: 32px; padding-right: 36px; line-height: 1.25 }
+.card-river { color: var(--rc); margin-top: 4px }
+.card-gist { font: 400 var(--fs-3)/1.6 var(--font-display); margin: 12px 0 18px }
+.card-act { display: flex; flex-wrap: wrap; gap: 10px } .card-act.has-film .btn:first-child { flex-basis: 100%; min-height: 52px; font: 400 var(--fs-3)/1.3 var(--font-display) } .card-act .btn { flex: 1; padding-inline: 10px }
+.reach { position: relative; margin: 24px 0 0; padding-left: 44px }
+.reach h3, .reach li, .here { position: relative } .reach h3::before, .reach li::before, .reach .here::before { content: ''; position: absolute; left: -30px; top: 0; bottom: 0; width: 7px; background: repeating-linear-gradient(to bottom, color-mix(in oklab, var(--zheshi), transparent 45%) 0 7px, transparent 7px 12px) }
+.reach .wet::before { background: linear-gradient(90deg, var(--rc), color-mix(in oklab, var(--rc), var(--yuebai) 45%) 50%, var(--rc)) } .reach .here::before { top: -14px; bottom: -16px } .reach .here.come::before { background: linear-gradient(var(--rc), var(--rc)) 0 0/100% 34px no-repeat, repeating-linear-gradient(to bottom, color-mix(in oklab, var(--zheshi), transparent 45%) 0 7px, transparent 7px 12px) }
+.reach > h3:first-child::before { top: 6px } .reach > ul.kids:last-child li:last-child::before { bottom: calc(100% - 20px) }
+.reach h3 { font: 400 var(--fs-1)/1.5 var(--font-body); color: var(--mo-2) }
+.reach ul { list-style: none; margin: 0; padding: 0 }
+.reach li button { position: relative; display: grid; grid-template-columns: 1fr auto; gap: 0 10px; width: 100%; min-height: 44px; align-content: center; text-align: left; border: 0; background: none; padding: 7px 0; cursor: pointer }
+.reach li .spring { position: absolute; left: -38px; top: 10px; background: var(--yuebai); border-radius: 50% }
+.reach li b { font: 400 var(--fs-3)/1.4 var(--font-display); color: var(--touqing) } .reach li button:hover b { text-decoration: underline; text-decoration-color: var(--nijin); text-decoration-thickness: 2px; text-underline-offset: 5px }
+.reach li em { font-style: normal; font-size: var(--fs-0); align-self: center; color: var(--mo-2) } .reach li .flowing em { color: var(--r-zhang) }
+.reach li button > span { grid-column: 1 / -1; color: var(--mo-2); line-height: 1.65 }
+.here { margin: 14px 0 16px; padding: 12px 14px; background: var(--yuebai-hi) } .here .spring { position: absolute; left: -43px; top: 9px; background: var(--yuebai); border-radius: 50% }
+.reach .end { color: var(--mo-2) }
+.lack { margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--line) } .lack .btn { margin-top: 10px; width: 100% }
+.lack ol { margin: 12px 0 0; padding-left: 1.7em; columns: 2; column-gap: 26px } .lack li { padding: 3px 0; break-inside: avoid } .lack li .lnk { text-align: left; min-height: 28px }
+
+.tip { position: fixed; z-index: 60; width: 280px; translate: -50% calc(-100% - 10px); padding: 12px 16px; background: var(--touqing); color: var(--yuebai); font-size: var(--fs-1); line-height: 1.55; pointer-events: none; display: grid; gap: 2px }
+.tip.below { translate: -50% 10px } .tip b { font: 400 var(--fs-3)/1.4 var(--font-display); color: var(--juan-light) }
+.tip small { display: flex; gap: 6px; align-items: center; font-size: var(--fs-0); color: var(--silv); margin-top: 2px } .tip .spring .rim { stroke: var(--juan-light) }
+.tip.hover { left: 0; top: 0; translate: none; opacity: 0; width: max-content; max-width: 280px }
+
+/* —— 开场 —— */
+.opening { position: absolute; inset: 0; z-index: 10; display: flex; flex-direction: column; justify-content: space-between; align-items: flex-end; padding: 7vh 6vw 6vh; background: linear-gradient(270deg, color-mix(in oklab, var(--juan), transparent 8%) 0, color-mix(in oklab, var(--juan), transparent 40%) 34%, transparent 62%) }
+.verse { writing-mode: vertical-rl; font-family: var(--font-display); color: var(--touqing); height: 66vh; max-height: 640px }
+.verse h1 { font-size: clamp(42px, 7.6vh, 76px); line-height: 1.3; letter-spacing: .08em; margin-left: .55em }
+.verse p { font-size: clamp(20px, 3vh, 29px); line-height: 2; letter-spacing: .1em; color: var(--mo); padding-top: 2.2em }
+.gate { display: flex; gap: 14px; align-items: center } .gate .big { font-size: 34px; min-height: 72px; padding: 10px 44px 10px 52px; letter-spacing: .24em; background: var(--touqing); border-color: var(--touqing) } .gate .big:hover { background: var(--shiqing) }
+.gate .quiet { min-height: 72px; color: var(--touqing); border-color: var(--touqing) }
+
+/* —— 弹出 —— */
+.dlg { border: 0; padding: 0; margin: auto; max-width: min(560px, calc(100vw - 24px)); width: 100%; max-height: calc(100dvh - 32px); background: var(--yuebai); color: var(--mo); overscroll-behavior: contain }
+.dlg::backdrop { background: color-mix(in oklab, var(--touqing), transparent 38%) }
+.dlg[open] { animation: rise .26s var(--ease) }
+.dlg-head { display: flex; justify-content: space-between; align-items: center }
+.settings { padding: 18px 16px 26px 28px; font-size: var(--fs-1) } .settings h2 { font-size: var(--fs-4) } .settings > :not(.dlg-head) { margin-right: 12px }
+.toggle { display: flex; align-items: center; justify-content: space-between; gap: 18px; width: calc(100% - 12px); padding: 12px 0; border: 0; border-bottom: 1px solid var(--line); background: none; text-align: left; line-height: 1.5; cursor: pointer }
+.toggle b { font-weight: 500; font-size: var(--fs-2); display: block } .toggle small { color: var(--mo-2); font-size: var(--fs-0) }
+.toggle i { flex: none; width: 50px; height: 28px; border: 1px solid var(--mo-2); border-radius: 14px; position: relative; transition: background .2s } .toggle i::after { content: ''; position: absolute; left: 3px; top: 3px; width: 20px; height: 20px; border-radius: 50%; background: var(--mo-2); transition: translate .22s var(--ease), background .2s }
+.toggle[aria-checked=true] i { background: var(--shiqing); border-color: var(--shiqing) } .toggle[aria-checked=true] i::after { translate: 22px 0; background: var(--nijin) }
+.tally { margin: 18px 0 16px; color: var(--mo-2) } .danger p { margin-bottom: 12px }
+.search { margin-top: 12vh; max-width: min(640px, calc(100vw - 24px)); overflow: hidden }
+.search[open] { display: flex; flex-direction: column; max-height: 76dvh }
+.search-in { display: flex; align-items: center; gap: 12px; padding: 8px 8px 8px 20px; border-bottom: 2px solid var(--shiqing) } .search-in input { flex: 1; min-width: 0; border: 0; background: none; height: 48px; font-size: var(--fs-3); outline: none }
+.search ul { list-style: none; margin: 0; padding: 0; overflow: auto }
+.search li { display: grid; grid-template-columns: 24px auto 1fr; gap: 0 12px; align-items: center; padding: 10px 20px; cursor: pointer; font-size: var(--fs-1); line-height: 1.5 } .search li[aria-selected=true] { background: color-mix(in oklab, var(--silv), transparent 45%) }
+.search li b { font: 400 var(--fs-3)/1.4 var(--font-display); color: var(--touqing) } .search li i { font-style: normal } .search li span { grid-column: 2 / -1; color: var(--mo-2) }
+.search-none { padding: 22px; font-size: var(--fs-1) }
+.grand { max-width: min(980px, calc(100vw - 24px)) } .grand .scene { aspect-ratio: 3 } .grand > div:last-child { padding: 28px 36px 34px } .grand h2 { font-size: var(--fs-6) } .grand p { margin: 8px 0 20px; max-width: 36em }
+
+.plain { max-width: 640px; margin: 0 auto; padding: 14vh 24px } .plain h1 { font-size: var(--fs-6); margin-bottom: 16px }
+.ls-wait { min-height: 80vh }
+main { position: relative }
+@keyframes drawer { from { transform: translateY(40%); opacity: 0 } }
+
+@media (max-width: 760px) {
+  :root { --band: 50px }
+  .wide-only { display: none }
+  .tools nav a { padding: 0 6px; font-size: 17px; letter-spacing: 0 } .tools nav a::after { left: 6px; right: 6px; bottom: 9px }
+  .tools nav .due { position: absolute; top: 3px; right: -4px; margin: 0; min-width: 16px; height: 16px; padding: 0 3px; font-size: 11px }
+  /* 地图上的工具栏收成一排小签 */
+  .tools.float { align-items: stretch } .tools.float nav a { writing-mode: vertical-rl; height: 62px; width: 38px; padding: 0; justify-content: center; letter-spacing: .12em } .tools.float nav a::after { display: none } .tools.float nav .due { top: 2px; right: 1px; writing-mode: horizontal-tb } .tools.float .ib { height: 62px; width: 40px }
+  .tools .ib { width: 40px }
+  .tools .back span { display: none } .tools .back { padding: 0 6px; margin: 0 } .tools.band { padding: 0 }
+  .tools.float { top: 12px; right: 12px; padding: 0 } .title-label { top: 12px; left: 12px; padding: 15px 7px } .title-label span { font-size: 28px } .title-label.label { outline-offset: -4px }
+  .shore { left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); flex-direction: column; align-items: stretch; gap: 8px }
+  .staffs { height: 62px } .staffs button { flex: 1; width: auto } .staffs span { font-size: 17px }
+  .next { padding: 10px 16px 11px } .next b { font-size: 24px }
+  .preview-note { white-space: normal; width: calc(100vw - 24px); bottom: 170px; font-size: 14px; line-height: 1.5 } .preview-note .btn { flex: none; padding: 8px 14px; font-size: 15px }
+  .card { top: auto; right: 0; left: 0; bottom: 0; width: auto; max-height: none; height: 54dvh; padding: 0 20px calc(24px + env(safe-area-inset-bottom)); transition: height .3s var(--ease); animation-name: drawer }
+  .card.tall { height: 88dvh } .card h2 { font-size: 28px }
+  .grab { display: block; position: sticky; top: 0; z-index: 2; width: calc(100% + 40px); margin: 0 -20px; height: 34px; border: 0; background: var(--yuebai); touch-action: none; cursor: grab } .grab::after { content: ''; display: block; width: 48px; height: 4px; margin: auto; background: var(--mo-2); opacity: .5 }
+  .card-x { z-index: 3; top: 26px }
+  .fresh { bottom: 16px; padding: 18px 50px 20px 20px }
+  .opening { padding: 24px 22px calc(28px + env(safe-area-inset-bottom)); background: linear-gradient(to top, transparent 22%, color-mix(in oklab, var(--juan), transparent 22%) 62%) }
+  .verse { height: 62dvh } .verse h1 { font-size: 42px; margin-left: .3em } .verse p { font-size: 19px; line-height: 1.8; letter-spacing: .06em; padding-top: 1.4em }
+  .gate { width: 100% } .gate .big { flex: 1; min-height: 60px; font-size: 28px; padding: 8px 12px 8px 20px } .gate .quiet { min-height: 60px; padding: 8px 14px; background: color-mix(in oklab, var(--juan), transparent 30%) }
+  .search { margin-top: 12px } .grand > div:last-child { padding: 20px } .grand h2 { font-size: var(--fs-5) }
+}

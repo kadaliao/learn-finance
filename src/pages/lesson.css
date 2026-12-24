@@ -1,0 +1,71 @@
+.lesson { padding-bottom: 96px; --col: 700px }
+/* 画卷与题签 */
+.banner { position: relative; border-bottom: 10px solid var(--touqing); --edge: max(5vw, calc((100vw - 1240px) / 2 + 28px)) } .banner { --bh: clamp(300px, 34vw, 560px) } .banner.short { --bh: clamp(260px, 21vw, 380px) } .banner .scene { height: var(--bh) }
+.ls-label { position: absolute; top: 0; right: var(--edge); padding: 34px 16px 30px }
+.ls-label h1 { font-size: min(calc((var(--bh) - 92px) / (var(--n) * 1.32)), 58px); line-height: 1.24; text-wrap: initial } .ls-label h1 span { display: block; white-space: nowrap; letter-spacing: .1em }
+.banner .ls-seal { position: absolute; left: calc(100% - var(--edge) + 14px); top: 20px }
+
+.ls-grid { max-width: 1240px; margin: 0 auto; padding: 0 28px; display: grid; grid-template-columns: 232px minmax(0, 1fr); column-gap: 56px }
+.ls-main { min-width: 0; padding-top: 52px } .ls-main > * { max-width: var(--col) }
+.ls-hook { font-size: 19px; line-height: 2 }
+.ls-main > .ls-essence, .ls-empty .ls-essence { max-width: 940px; font: 400 clamp(32px, 4.200vw, 58px)/1.42 var(--font-display); color: var(--touqing); margin: 60px 0 76px; text-wrap: balance } .ls-essence strong { font-weight: 400; color: inherit; background: linear-gradient(var(--nijin), var(--nijin)) 0 96%/100% 3px no-repeat }
+.lesson h2 { font-size: 32px; margin: 0 0 18px; scroll-margin-top: calc(var(--band) + 24px) }
+
+/* 小河 */
+.ls-nav { position: sticky; top: calc(var(--band) + 28px); align-self: start; margin-top: 52px; display: grid; grid-template-columns: 40px 1fr; max-height: calc(100vh - var(--band) - 56px); overflow: auto; scrollbar-width: none }
+.ls-nav svg { overflow: visible } .ls-nav path { fill: none; stroke-linecap: round }
+.ls-nav .bed { stroke: color-mix(in oklab, var(--zheshi), transparent 68%); stroke-width: 7 } .ls-nav .full { stroke: var(--rc); stroke-width: 7 } .ls-nav .glint { stroke: var(--nijin); stroke-width: 1.6; stroke-dasharray: 16 12; animation: run 2.4s linear infinite }
+@keyframes run { to { stroke-dashoffset: -28 } }
+.ls-nav circle { fill: var(--yuebai); stroke: var(--zheshi); stroke-width: 1.500; transition: r .2s } .ls-nav circle.on { fill: var(--rc); stroke: var(--nijin); stroke-width: 2 }
+.ls-nav ul { list-style: none; margin: 0; padding: 0 } .ls-nav li { display: flex; align-items: center }
+.ls-nav button { border: 0; background: none; text-align: left; padding: 6px 0 6px 10px; min-height: 44px; font-size: var(--fs-1); line-height: 1.45; color: var(--mo-2); cursor: pointer } .ls-nav button:hover { color: var(--shiqing) } .ls-nav button[aria-current] { color: var(--touqing); font-weight: 600 }
+.ls-bar { display: none }
+
+/* 正文 */
+.ls-main > .prose { margin-top: 88px } .prose { font-size: var(--fs-2); line-height: 1.95 } .prose > * + * { margin-top: 1.15em } .prose h2 { margin-top: 2.2em; margin-bottom: .2em } .prose > h2:first-child { margin-top: 0 }
+.ls-list { padding-left: 1.4em; margin-bottom: 0 } .ls-list li + li { margin-top: .5em } .ls-list li::marker { color: var(--rc) }
+.prose .formula { margin: 1.8em 0; padding: 26px 28px 22px; background: var(--yuebai-hi); border-block: 1px solid var(--line) } .tex-d { overflow-x: auto; overflow-y: hidden; padding: 4px 0; font-size: 1.16em; scrollbar-width: thin } .tex-d .katex-display { margin: 0 }
+.formula dl { margin: 18px 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 6px 26px; font-size: var(--fs-1); line-height: 1.6 } .formula dl > div { display: flex; gap: 12px } .formula dt { min-width: 2.4em; text-align: right; color: var(--rc) } .formula dd { margin: 0 }
+figcaption { margin-top: 12px; font-size: var(--fs-1); color: var(--mo-2); line-height: 1.65 }
+.ls-table { margin-inline: 0; margin-bottom: 0 } .ls-table > div { overflow-x: auto } .ls-table table { border-collapse: collapse; width: 100%; font-size: var(--fs-1); line-height: 1.6; font-variant-numeric: tabular-nums } .ls-table th { text-align: left; font-weight: 600; color: var(--touqing); border-bottom: 2px solid var(--rc); padding: 8px 14px 8px 0; vertical-align: bottom } .ls-table td { border-bottom: 1px solid var(--line); padding: 10px 14px 10px 0; vertical-align: top } .ls-table td.num { white-space: nowrap }
+.ls-note { padding: 20px 26px 22px; background: color-mix(in oklab, var(--silv), transparent 58%); font-size: 16px; line-height: 1.85 } .ls-note h3 { font-size: var(--fs-3); margin-bottom: 4px }
+.katex { font-size: 1.06em }
+
+.lesson .ls-main > section { margin-top: 88px }
+.lesson .ls-main > .ls-up { margin-top: 0; max-width: 940px } .ls-main > .ls-lab { max-width: 940px }
+.lab-wait { height: 420px; background: var(--yuebai-hi) }
+.eg-q { margin-bottom: 20px } .ls-eg ol { list-style: none; counter-reset: s; margin: 0 0 20px; padding: 0 } .ls-eg li { counter-increment: s; position: relative; padding: 12px 0 14px 54px; border-top: 1px solid var(--line); animation: seep .5s var(--ease) } .ls-eg li::before { content: counter(s); position: absolute; left: 4px; top: 7px; font: 400 32px/1.3 var(--font-display); color: var(--rc) }
+@keyframes seep { from { clip-path: inset(0 0 100% 0) } to { clip-path: inset(0) } }
+.eg-a { padding: 16px 22px; background: var(--touqing); color: var(--yuebai); animation: seep .5s var(--ease) } .eg-a strong { color: var(--nijin) } .eg-a .nlink { color: var(--juan-light) }
+.ls-myth > div { padding: 18px 0 20px; border-top: 1px solid var(--line) } .ls-myth .myth { font: 400 var(--fs-4)/1.5 var(--font-display); color: var(--zheshi); margin-bottom: 6px } .ls-myth .myth::before { content: '「' } .ls-myth .myth::after { content: '」' }
+.ls-main > .ls-story { max-width: 940px; display: grid; grid-template-columns: minmax(120px, 200px) minmax(0, 1fr); gap: 32px; padding: 40px 44px 44px; background: var(--silk) } .when { font: 400 34px/1.25 var(--font-display); color: var(--zheshi) } .ls-story h2 { font-size: var(--fs-4) } .ls-story div p { font-size: 16px; line-height: 1.95 }
+.ls-main > .ls-keep { max-width: 860px } .ls-keep ul { list-style: none; padding: 0; margin: 0 } .ls-keep li { font: 400 clamp(21px, 2vw, 26px)/1.6 var(--font-display); color: var(--touqing); padding: 14px 0 14px 40px; position: relative } .ls-keep li::before { content: ''; position: absolute; left: 4px; top: 26px; width: 16px; height: 16px; border-radius: 50%; background: var(--rc); box-shadow: inset 0 0 0 2px var(--nijin) } .ls-keep li:not(:last-child)::after { content: ''; position: absolute; left: 11px; top: 42px; bottom: -26px; width: 2px; background: var(--rc) } .ls-keep strong { font-weight: 400 }
+.ls-trial { margin-top: 56px; display: flex; flex-wrap: wrap; gap: 14px 24px; align-items: center }
+.ls-down { grid-column: 1 / -1; margin-top: 104px } .ls-down > h2 { text-align: center; font-size: var(--fs-4) } .ls-down > p { text-align: center }
+.ls-empty { max-width: 940px; margin: 0 auto; padding: 0 28px } .ls-empty h2 { margin-top: 64px } .ls-empty .btn { margin-top: 48px }
+
+/* 小水系 */
+.waters { position: relative } .w-svg { position: absolute; inset: 0; pointer-events: none; overflow: visible }
+.thread { fill: none; stroke: var(--nijin); stroke-width: 1.6; stroke-linecap: round; stroke-dasharray: 34 26; opacity: .85; animation: thread 3.4s linear infinite }
+@keyframes thread { to { stroke-dashoffset: -60 } } .dry .thread { stroke: var(--zheshi); stroke-dasharray: 3 9; stroke-width: 1.3; opacity: .55; animation: none }
+.w-cols { position: relative; display: grid; justify-content: center }
+.w-text { display: grid; gap: 6px; color: var(--mo); text-decoration: none; line-height: 1.7; font-size: var(--fs-1) } .w-text b { display: flex; align-items: center; gap: 8px; font: 400 var(--fs-3)/1.35 var(--font-display); color: var(--touqing) } .w-text:hover b { text-decoration: underline; text-decoration-color: var(--nijin); text-decoration-thickness: 2px; text-underline-offset: 6px } .w-text small { color: var(--zheshi); font-size: var(--fs-0) }
+.wide .w-text { width: min(68%, 280px); margin: 0 auto; padding: 26px 0 22px }
+.w-self { position: relative; display: grid; place-items: center }
+.w-list { list-style: none; margin: 0; padding: 0; position: relative } .w-list li { position: relative; padding: 14px 0 14px 52px }
+.w-list li::before { content: ''; position: absolute; left: 10px; top: 0; bottom: 0; width: 9px; background: var(--rc) } .w-list li.dry::before { background: repeating-linear-gradient(to bottom, color-mix(in oklab, var(--zheshi), transparent 45%) 0 7px, transparent 7px 12px) } .in .w-list li:first-child::before { top: 44px } .out .w-list li:last-child::before { bottom: calc(100% - 20px) }
+.w-branch { position: absolute; left: 0; top: 4px; width: 46px; height: 46px } .w-branch path { fill: none; stroke: var(--rc); stroke-width: 7; vector-effect: non-scaling-stroke } .dry .w-branch path { stroke: var(--zheshi); stroke-width: 2.4; stroke-dasharray: 5 5; opacity: .7 } .w-list .w-text { padding-left: 6px }
+.slim .w-self { place-items: start; padding-left: 0 } .slim .seal { margin-left: -2px }
+
+@media (max-width: 1060px) {
+  .ls-grid { display: block } .ls-main { margin: 0 auto; max-width: 760px } .ls-main > * { max-width: none } .ls-nav { display: none }
+  .ls-bar { display: block; position: sticky; top: var(--band); height: 4px; margin: 0 -28px; background: var(--rc); transform-origin: left; transform: scaleX(0); z-index: 5 }
+}
+@media (max-width: 760px) {
+  .banner { --bh: 340px } .banner.short { --bh: 250px } .ls-label { right: 20px; padding: 26px 11px 22px } .ls-label h1 { font-size: min(calc((var(--bh) - 70px) / (var(--n) * 1.32)), 42px) } .banner .ls-seal { display: none }
+  .ls-grid, .ls-empty { padding: 0 20px } .ls-bar { margin: 0 -20px } .ls-main { padding-top: 32px }
+  .ls-hook { font-size: var(--fs-2) } .ls-main > .ls-essence, .ls-empty .ls-essence { font-size: 31px; margin: 40px 0 56px } .lesson h2 { font-size: 27px }
+  .ls-main > .prose, .lesson .ls-main > section { margin-top: 64px } .prose .formula { margin-inline: -20px; padding: 20px }
+  .ls-main > .ls-story { grid-template-columns: 1fr; gap: 6px; margin-inline: -20px; padding: 28px 20px 32px } .ls-myth .myth { font-size: 23px } .ls-trial .btn { width: 100% } .ls-down { margin-top: 72px }
+}
+.ls-myth .myth { text-indent: -.5em }
