@@ -102,7 +102,7 @@ export const NODES: KNode[] = [
   n('yan', 'binomial', '二叉树定价', ['put-call-parity', 'probability'], '不用猜涨跌，也能给期权定价。', true),
   n('yan', 'bsm', '布莱克–斯科尔斯模型', ['binomial', 'volatility'], '把二叉树切到无限细。'),
   n('yan', 'greeks', '希腊字母与对冲', ['bsm'], '期权价格对每样东西有多敏感。', true),
-  n('yan', 'var', '风险价值与压力测试', ['diversification'], '最坏的那 1% 里，会亏多少。'),
+  n('yan', 'var', '风险价值与压力测试', ['diversification'], '一百天里有九十九天，亏损不会超过哪条线。'),
   // 势海
   n('hai', 'inflation', '通货膨胀', ['real-rate'], '钱变多，还是东西变少。'),
   n('hai', 'bank', '银行怎么赚钱', ['balance-sheet'], '借短、贷长，赚中间的差，也担中间的险。'),

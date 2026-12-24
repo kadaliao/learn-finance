@@ -21,6 +21,7 @@ function inline(where: string, s: string) {
   else for (const m of s.matchAll(/\$([^$]+)\$/g)) tex(where, m[1])
   if ((s.match(/\*\*/g) ?? []).length % 2) errs.push(`${where}: ** 不成对：${s.slice(0, 40)}`)
   for (const m of s.matchAll(/\[\[([^\]|]+)(\|[^\]]+)?\]\]/g)) if (!NODE_BY_ID[m[1]]) errs.push(`${where}: 链接 [[${m[1]}]] 不存在`)
+  if (/[“”‘’]/.test(s)) errs.push(`${where}: 弯引号请改成「」：${s.slice(0, 40)}`)
   if (/undefined|NaN|Infinity|\[object/.test(s)) errs.push(`${where}: 文本里有 undefined/NaN：${s.slice(0, 60)}`)
 }
 function question(node: string, q: Question) {
@@ -48,6 +49,7 @@ function question(node: string, q: Question) {
     } catch (e) { errs.push(`${w}: seed ${s} 抛错 ${(e as Error).message}`) } if (errs.length > 60) break }
     if (seen.size < 12) errs.push(`${w}: 数字变化太少（150 次只有 ${seen.size} 种题面）`) }
 }
+const judge: Record<string, boolean[]> = {}
 async function lesson(id: string) {
   const n = NODE_BY_ID[id], file = new URL(`../src/content/lessons/${n.river}/${id}.ts`, import.meta.url)
   if (!existsSync(file)) { errs.push(`${id}: 文件不存在`); return }
@@ -68,10 +70,11 @@ async function lesson(id: string) {
   if (new Set(L.questions.map(q => q.id)).size !== L.questions.length || L.questions.some(q => !q.id.startsWith(id + '-'))) errs.push(`${id}: 题目 id 重复或前缀不对`)
   if (new Set(L.questions.map(q => q.type)).size < 3) errs.push(`${id}: 题型至少 3 种`)
   ;([1, 2, 3] as const).forEach(l => L.questions.some(q => q.level === l) || errs.push(`${id}: 缺少 level ${l} 的题`))
-  L.questions.forEach(q => question(id, q)); return L.questions.length
+  L.questions.forEach(q => { question(id, q); if (q.type === 'judge') (judge[n.river] ??= []).push(q.answer) }); return L.questions.length
 }
 const ids = args.length ? NODES.filter(n => args.includes(n.id) || args.includes(n.river)).map(n => n.id) : NODES.map(n => n.id)
 let q = 0; for (const id of ids) q += (await lesson(id)) ?? 0
+for (const [r, xs] of Object.entries(judge)) { const t = xs.filter(Boolean).length; if (xs.length >= 5 && Math.min(t, xs.length - t) / xs.length < 0.3) warns.push(`${r}: 判断题 ${t} 对 ${xs.length - t} 错，太偏，会被蒙中`) }
 if (args.includes('--graph')) { for (const r of RIVERS) console.log(r.name, NODES.filter(n => n.river === r.id).map(n => `${n.id}@${depth(n.id)}`).join(' ')); console.log('末梢', NODES.filter(n => !CHILDREN[n.id].length).map(n => n.id).join(' ')) }
 warns.forEach(w => console.log('提醒', w)); errs.slice(0, 80).forEach(e => console.log('错误', e))
 console.log(`${ids.length} 眼泉，${q} 道题，${errs.length} 个错误，${warns.length} 条提醒`); process.exitCode = errs.length ? 1 : 0
