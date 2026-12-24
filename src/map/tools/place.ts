@@ -8,7 +8,7 @@ export const Z0 = 9, DZ = 10.4, HALF = 104
 export const zOf = (d: number) => Z0 + d * DZ
 /** 海湾：中央从南岸探进来的一道海口，势海的泉沿着它两岸 */
 export const SHORE = 131
-export function inletHalf(z: number) { return z < 101 ? 0 : 3 + (z - 101) * 0.95 + Math.max(0, z - 116) * 0.8 }
+export function inletHalf(z: number) { return z < 108 ? 0 : 3 + (z - 108) * 1.15 + Math.max(0, z - 118) * 0.9 }
 
 const idx = Object.fromEntries(NODES.map((n, i) => [n.id, i]))
 const riverIdx = Object.fromEntries(RIVERS.map((r, i) => [r.id, i])) as Record<RiverId, number>

@@ -1,5 +1,5 @@
 // 独立调试页 /map.html。参数全走 URL：
-//   ?p=0|30|70|100 进度   &sel=<id> 选中   &river=<水系>   &route=a,b,c   &intro=hold|fly   &flow=<id> 先干后通，按 G 或等 1.2 秒播「通水」   &ui=0 隐藏调试条
+//   ?p=0|30|70|100 进度   &sel=<id> 选中   &river=<水系>   &route=a,b,c   &intro=hold|fly   &flow=<id> 先干后通，再在控制台 __dev.go('<id>') 播「通水」   &ui=0 隐藏调试条
 import { StrictMode, useMemo, useState, useEffect } from 'react'
 import { createRoot } from 'react-dom/client'
 import '@free-fonts/zhuque-fangsong/zhuque-fangsong.css'

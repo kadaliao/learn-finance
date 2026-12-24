@@ -27,6 +27,8 @@ function land(x: number, z: number) {
 }
 
 // ---------- 河道寻路 ----------
+// 几个分寸：回头（往北流）的代价、横穿别的河的代价、贴着海湾走的代价、河湾幅度。用环境变量可以试别的，DRY=1 只算不写
+const E = (k: string, d: number) => +(process.env[k] ?? d), BACK = E('BACK', 5), CROSS = E('CROSS', 12), COAST = E('COAST', 1.4), COASTW = E('COASTW', 12), MEANDER = E('MEANDER', 7)
 interface Link { from: string; to: string }
 const SEA = '~sea'
 const links: Link[] = [...EDGES, ...NODES.filter(n => !CHILDREN[n.id].length).map(n => ({ from: n.id, to: SEA }))]
@@ -46,7 +48,9 @@ const occ: Set<number>[] = Array.from({ length: NCELL }, () => new Set()) // 每
 const linkUse = new Map<string, Set<number>>()
 const lk = (a: number, b: number) => a < b ? a + ',' + b : b + ',' + a
 const uniform = (set: Iterable<number>, e: number) => { let s = true, t = true; for (const o of set) if (o !== e) { if (links[o].from !== links[e].from) s = false; if (links[o].to !== links[e].to) t = false } return s || t }
-const feasible = (set: Set<number>, e: number) => { for (const o of set) if (Math.max(alt[links[o].to], alt[links[e].to]) > Math.min(alt[links[o].from], alt[links[e].from]) - .8) return false; return true }
+/** 两股水在这里相交，海拔区间差多少才对得上。0 是正好，差得小就让上面那条架高一点过去 */
+const GAP = E('GAP', 3), gapOf = (set: Set<number>, e: number) => { let g = 0; for (const o of set) g = Math.max(g, Math.max(alt[links[o].to], alt[links[e].to]) - Math.min(alt[links[o].from], alt[links[e].from]) + .8); return g }
+const crossCost = (g: number) => g <= 0 ? CROSS : g < GAP ? CROSS + 10 + g * 14 : 500
 const paths: number[][] = []
 const DIRS = [[1, 0, 1], [-1, 0, 1], [0, 1, 1], [0, -1, 1], [1, 1, 1.414], [1, -1, 1.414], [-1, 1, 1.414], [-1, -1, 1.414]]
 class Heap {
@@ -68,13 +72,13 @@ function route(e: number) {
       if (sea[v] && t >= 0) continue
       const nn = NODES[nearId[v]].id; let c = wander[v]
       if (nn !== from && nn !== to) { const d = nearNode[v]; if (d < 6.5) c += (6.5 - d) * (d < 3.6 ? 60 : 2.6) }
-      if (t >= 0 && shoreD[v] < 9) c += (9 - shoreD[v]) * .7
-      if (dy < 0) c += 1.6; if (dy === 0) c += .35
+      if (t >= 0 && shoreD[v] < COASTW) c += (COASTW - shoreD[v]) * COAST
+      if (dy < 0) c += BACK; if (dy === 0) c += .35
       const lu = linkUse.get(lk(u, v)); let share = false
       if (lu?.size) { if (uniform(lu, e)) share = true; else c += 70 }
       if (dx && dy) { const x = linkUse.get(lk(id(ui + dx, uj), id(ui, uj + dy))); if (x?.size) c += uniform(x, e) ? 6 : 400 }
       const o = occ[v]
-      if (o.size && v !== t) { if (!share) c += uniform(o, e) ? .3 : feasible(o, e) ? 17 : 500 }
+      if (o.size && v !== t) { if (!share) c += uniform(o, e) ? .3 : crossCost(gapOf(o, e)) }
       else if (!o.size) { let near = 0; for (let q = 0; q < 4; q++) { const w = id(i + DIRS[q][0] * 2, j + DIRS[q][1] * 2); if (occ[w]?.size && !uniform(occ[w], e)) near++ } c += near * .8 }
       if (share) c *= .3
       const nd = D[u] + c * dl; if (nd < D[v]) { D[v] = nd; prev[v] = u; h.push(v, nd) }
@@ -105,7 +109,7 @@ for (let it = 0; it < 46; it++) for (let v = 0; v < VX.length; v++) {
 // 河湾：整张河网按同一个噪声场错动，拓扑不变
 for (let v = 0; v < VX.length; v++) {
   if (fixed[v]) continue; let d = 1e9; for (const p of placed) d = Math.min(d, Math.hypot(VX[v] - p.x, VZ[v] - p.z))
-  const k = smooth(2.2, 7, d) * 11, x = VX[v], z = VZ[v]; VX[v] += (noise(x * .15, z * .15 + 60) - .5) * k; VZ[v] += (noise(x * .15 + 90, z * .15) - .5) * k * .7
+  const k = smooth(2.2, 7, d) * MEANDER, x = VX[v], z = VZ[v]; VX[v] += (noise(x * .15, z * .15 + 60) - .5) * k; VZ[v] += (noise(x * .15 + 90, z * .15) - .5) * k * .7
 }
 
 for (let it = 0; it < 9; it++) { const px = [...VX], pz = [...VZ]; for (let v = 0; v < VX.length; v++) { if (fixed[v] || seaEnd.has(v)) continue; let x = 0, z = 0; for (const u of nb[v]) { x += px[u]; z += pz[u] } VX[v] = lerp(px[v], x / nb[v].size, .5); VZ[v] = lerp(pz[v], z / nb[v].size, .5) } }
@@ -116,7 +120,9 @@ const key = new Map<string, number>(), A: number[] = [], cnt: number[] = [], kv:
 const cls = (v: number, e: number) => { const s = occ[cellBack[v]]; if (springCells.has(cellBack[v]) || !mixed(s)) return ''; const g = new Set([e]); for (let k = 0; k < 3; k++) for (const o of s) for (const q of [...g]) if (links[o].from === links[q].from || links[o].to === links[q].to) g.add(o); return ':' + Math.min(...g) }
 const K = (v: number, e: number) => { const s = v + cls(v, e); let k = key.get(s); if (k === undefined) { k = A.length; key.set(s, k); A.push(0); cnt.push(0); kv.push(v) } return k }
 const kp = vp.map((p, e) => p.map(v => K(v, e)))
-kp.forEach((p, e) => p.forEach((k, i) => { A[k] += lerp(alt[links[e].from], alt[links[e].to], i / (p.length - 1)); cnt[k]++ }))
+// 入海的细流一路守着高处，到岸边才跌下去；要是匀着降，会在干流底下冲出深沟
+kp.forEach((p, e) => p.forEach((k, i) => { const t = i / (p.length - 1), a = alt[links[e].from]
+  if (links[e].to === SEA) { const L = Math.max(0, shoreD[cellBack[vp[e][i]]]); A[k] += Math.min(lerp(a, 0, t ** 5), .2 + L * .5 + L * L * .05) } else A[k] += lerp(a, alt[links[e].to], t); cnt[k]++ }))
 for (let k = 0; k < A.length; k++) A[k] /= cnt[k]
 const fixAlt = new Map<number, number>(); const nodeAt = new Map(NODES.map(n => [V(cellOf(n.id)), alt[n.id]]))
 kv.forEach((v, k) => { if (nodeAt.has(v)) fixAlt.set(k, nodeAt.get(v)!); else if (seaEnd.has(v)) fixAlt.set(k, -.1) }); for (const [k, a] of fixAlt) A[k] = a
@@ -152,6 +158,11 @@ occ.forEach((s, c) => {
   const L = Math.hypot(best.dx, best.dz) || 1; cross.push([+VX[v].toFixed(2), +VZ[v].toFixed(2), +(best.dx / L).toFixed(3), +(best.dz / L).toFixed(3), best.e])
 })
 console.log('河段', chains.length, '交叉', cross.length, '全长', chains.reduce((s, c) => s + c.pts.length / 3, 0))
+
+// 回环度：河上两点之间走的路是直线距离的几倍，越大越像 U 形弯
+{ const rows = vp.map((p, e) => { let u = 0, at = 0; for (let i = 0; i < p.length; i++) { let s = 0; for (let j = i + 1; j < p.length; j++) { s += Math.hypot(VX[p[j]] - VX[p[j - 1]], VZ[p[j]] - VZ[p[j - 1]]); if (s > 60) break; const c = s / (Math.hypot(VX[p[j]] - VX[p[i]], VZ[p[j]] - VZ[p[i]]) + 3); if (s > 10 && c > u) { u = c; at = p[(i + j) >> 1] } } } return { u, n: `${links[e].from}→${links[e].to} (${VX[at].toFixed(0)},${VZ[at].toFixed(0)}) ${u.toFixed(2)}` } }).sort((a, b) => b.u - a.u)
+  console.log('回环合计', rows.reduce((s, r) => s + Math.max(0, r.u - 1.2), 0).toFixed(2), '最弯：', rows.slice(0, 5).map(r => r.n).join('，')) }
+if (process.env.DRY) process.exit()
 
 // ---------- 地形高度 ----------
 const samp: number[] = []; chains.forEach(c => { for (let i = 0; i + 5 < c.pts.length; i += 3) for (let k = 0; k < 2; k++) samp.push(lerp(c.pts[i], c.pts[i + 3], k / 2), lerp(c.pts[i + 1], c.pts[i + 4], k / 2), lerp(c.pts[i + 2], c.pts[i + 5], k / 2)) })

@@ -9,7 +9,7 @@ precision highp float;
 uniform vec3 cameraPosition;uniform sampler2D uMast,uSilk;uniform vec4 uRect;uniform vec2 uRes;uniform vec3 uFog;uniform float uTime,uDim,uDpr;
 ${NOISE}
 vec3 mast(vec2 xz){return texture(uMast,(xz-uRect.xy)*uRect.zw).rgb;}
-vec3 silk(){vec2 p=gl_FragCoord.xy/uDpr,q=gl_FragCoord.xy/uRes;float w=texture(uSilk,p/512.).r;float b=vn(q*vec2(3.1,2.3)+2.)*.6+vn(q*vec2(7.,5.))*.4;
+vec3 silk(){vec2 p=gl_FragCoord.xy/uDpr,q=gl_FragCoord.xy/uRes;float w=texture(uSilk,p/512.).r;float b=.5+.2*sin(q.x*5.3+1.4*sin(q.y*4.1+.7))+.13*sin(q.y*7.+q.x*3.+2.);
  vec3 c=mix(vec3(.735,.535,.272),vec3(.832,.636,.36),clamp(b*.75+q.y*.28,0.,1.));c*=.86+.27*w;vec2 e=abs(q-.5)*2.;c*=1.-.17*pow(max(e.x,e.y),5.);return c;}
 vec3 weave(vec3 c){float w=texture(uSilk,gl_FragCoord.xy/uDpr/512.).r;return c*(.9+.2*w);}
 vec3 veil(vec3 c,float d,float hl){float f=uFog.z*smoothstep(uFog.x,uFog.y,d);float k=uDim*(1.-hl);vec3 s=silk();float l=dot(c,vec3(.3,.59,.11));c=mix(c,mix(vec3(l)*vec3(1.05,.95,.78),s,.5),k*.55);return mix(c,s,clamp(f+k*.34,0.,.96));}
@@ -27,16 +27,17 @@ o=vec4(max(m/W,x),smoothstep(.12,.62,h/W),clamp(g,0.,1.),1.);}` })
 export const SKY = { v: FULL, f: /* glsl */`${COMMON}in vec2 vUv;out vec4 o;void main(){o=vec4(silk(),1.);}` }
 
 export const TERRAIN = {
-  v: /* glsl */`precision highp float;uniform mat4 projectionMatrix,viewMatrix;in vec3 position;in vec3 aN;in float aD;out vec3 vP,vN;out float vD,vDist;
-void main(){vP=position;vN=aN;vD=aD;vec4 v=viewMatrix*vec4(position,1.);vDist=length(v.xyz);gl_Position=projectionMatrix*v;}`,
+  v: /* glsl */`precision highp float;uniform mat4 projectionMatrix,viewMatrix;in vec3 position;in vec3 aN;in float aD;out vec3 vP,vN;out float vD,vDist;out vec4 vNs;${NOISE}
+// 大块的浓淡变化很缓，在顶点上算好，像素里只管笔触
+void main(){vP=position;vNs=vec4(fbm(position.xz*.055+3.),fbm(position.xz*.17+40.),vn(position.xz*.07+9.),vn(position.xz*.5));vN=aN;vD=aD;vec4 v=viewMatrix*vec4(position,1.);vDist=length(v.xyz);gl_Position=projectionMatrix*v;}`,
   f: /* glsl */`${COMMON}
-in vec3 vP,vN;in float vD,vDist;out vec4 o;uniform sampler2D uCun;uniform vec4 uBounds;
+in vec3 vP,vN;in float vD,vDist;in vec4 vNs;out vec4 o;uniform sampler2D uCun;uniform vec4 uBounds;
 void main(){
  vec3 N=normalize(vN),V=normalize(cameraPosition-vP);vec3 M=mast(vP.xz);
- float n1=fbm(vP.xz*.055+3.),n2=fbm(vP.xz*.17+40.);
+ float n1=vNs.x,n2=vNs.y;
  // 从画里缝出来的皴，顺着坡面往下铺；两层错开，近看再叠一层细笔
  vec2 u=vec2(vP.x+n1*5.,-vP.z*.86+vP.y*1.05)/23.;float t1=texture(uCun,u).r,t2=texture(uCun,u*.57+vec2(.37,.61)).r;
- float c=mix(t1,t2,smoothstep(.42,.58,vn(vP.xz*.07+9.)));c=mix(c,t2,smoothstep(120.,320.,vDist)*.5);float fine=smoothstep(95.,35.,vDist);c+=(texture(uCun,u*3.3+.17).r-.5)*.62*fine;
+ float c=mix(t1,t2,smoothstep(.42,.58,vNs.z));c=mix(c,t2,smoothstep(120.,320.,vDist)*.5);float fine=smoothstep(95.,35.,vDist);if(fine>0.)c+=(texture(uCun,u*3.3+.17).r-.5)*.62*fine;
  float slope=1.-N.y,D=vD+(n2-.5)*3.4+(c-.5)*3.;
  // 设色按离水远近：坡脚赭石，坡上石绿，丘顶石青，正是青绿山水的上色次序
  float foot=smoothstep(2.5,.5,D),crest=smoothstep(5.8,11.,D+(n1-.5)*6.)*smoothstep(.02,.16,slope)*smoothstep(2.,9.,vP.y);
@@ -47,19 +48,19 @@ void main(){
  vec3 col=mix(dry,lush,M.r);
  col*=1.+(c-.5)*mix(.72,.8,M.r);col=mix(col,mix(vec3(.26,.19,.12),vec3(.07,.18,.19),M.r),smoothstep(.30,.10,c)*.42);
  // 侧锋：坡面转过去的地方收一道墨金
- float nv=dot(N,V),rw=fwidth(nv)+.03;float ink=smoothstep(.27,.10,nv);col=mix(col,vec3(.16,.19,.15),ink*.5);float gl=smoothstep(rw*1.6,0.,abs(nv-.20))*smoothstep(.3,.5,vn(vP.xz*.5));col=mix(col,vec3(.92,.72,.36),gl*mix(.35,.9,M.r));
+ float nv=dot(N,V),rw=fwidth(nv)+.03;float ink=smoothstep(.27,.10,nv);col=mix(col,vec3(.16,.19,.15),ink*.5);float gl=smoothstep(rw*1.6,0.,abs(nv-.20))*smoothstep(.3,.5,vNs.w)*smoothstep(1.6,3.4,vD);col=mix(col,vec3(.92,.72,.36),gl*mix(.35,.9,M.r));
  // 岸
  float sh=smoothstep(1.5,.15,vP.y);col=mix(col,vec3(.76,.56,.31),sh*.7);col=mix(col,vec3(.30,.27,.18),smoothstep(.2,.02,abs(vP.y-.16))*.55);
  // 青绿漫开的那道金边
  col=mix(col,vec3(1.,.86,.52),M.b*(.4+.6*smoothstep(.45,.65,c)));
  // 画幅边缘：没画完的地方就是绢
  vec2 e=min(vP.xz-uBounds.xy,uBounds.zw-vP.xz);float ed=min(e.x,e.y)+(n1-.5)*16.;
- col=weave(col);col=veil(col,vDist,M.g);col=mix(silk(),col,smoothstep(0.,16.,ed));o=vec4(col,1.);}` }
+ col=weave(col);col=veil(col,vDist,M.g);col=mix(silk(),col,smoothstep(0.,30.,ed));o=vec4(col,1.);}` }
 
 export const SEA = {
   v: /* glsl */`precision highp float;uniform mat4 projectionMatrix,viewMatrix;in vec3 position;out vec3 vP;void main(){vP=position;gl_Position=projectionMatrix*viewMatrix*vec4(position,1.);}`,
   f: /* glsl */`${COMMON}
-in vec3 vP;out vec4 o;uniform sampler2D uH;uniform vec4 uBounds;uniform vec2 uHR;
+in vec3 vP;out vec4 o;uniform sampler2D uH;uniform vec4 uBounds,uHRect;uniform vec2 uHR;
 // 网巾水纹：相邻两行的波峰对着波谷，咬成一张网
 vec2 net(vec2 p){p+=(vec2(vn(p*.7+uTime*.05),vn(p*.7+30.-uTime*.04))-.5)*.9;float r=p.y*1.9,a=0.,b=0.;float i=floor(r);float fw=fwidth(r)*1.1+.03;
  for(int k=-1;k<=1;k++){float j=i+float(k);float y=j+.5+.46*sin(p.x*3.1+j*3.14159+uTime*.32);float d=r-y;float th=.05+.05*vn(vec2(p.x*1.7,j*3.));a=max(a,smoothstep(fw+th,th*.4,abs(d)));b=max(b,smoothstep(.55,0.,d)*step(0.,d));}return vec2(a,b);}
@@ -67,7 +68,7 @@ void main(){float vDist=length(vP-cameraPosition);float L=log2(max(vDist,20.)/19
  vec2 A=net(q/exp2(l0)),B=net(q/exp2(l0+1.));vec2 k=mix(A,B,f);
  float n=fbm(vP.xz*.03+uTime*.006);vec3 c=mix(vec3(.43,.52,.41),vec3(.55,.585,.42),smoothstep(.35,.65,n));
  c=mix(c,vec3(.36,.475,.40),k.y*.42);c=mix(c,vec3(.25,.39,.35),k.x*.5*(.6+.6*n));
- float h=texture(uH,(vP.xz-uRect.xy)*uRect.zw).r*uHR.y+uHR.x; // 近岸几道水线
+ float h=texture(uH,(vP.xz-uHRect.xy)*uHRect.zw).r*uHR.y+uHR.x; // 近岸几道水线
  float s=smoothstep(-5.,-.1,h);c=mix(c,vec3(.68,.62,.40),s*.38);float rp=fract(h*.62+uTime*.05+vn(vP.xz*.3)*.8);c=mix(c,vec3(.93,.83,.58),smoothstep(.09,.0,abs(rp-.5))*s*.55);
  c=mix(c,vec3(.95,.86,.6),smoothstep(.62,.8,vn(vP.xz*vec2(.35,1.4)+vec2(uTime*.12,0.)))*k.x*.35);
  vec2 e=min(vP.xz-uBounds.xy,uBounds.zw-vP.xz);float ed=min(e.x,e.y)+(vn(vP.xz*.05)-.5)*26.;
@@ -83,36 +84,41 @@ void main(){int c=int(aInfo.y+.5);vA=texelFetch(uChain,ivec2(c,0),0);vB=texelFet
  float ext=uGrow>.5?(w+max(px*.85,.10))/w:1.;ext+=vB.x*(uGrow>.5?.9:0.);
  vec3 p=position+aSide*w*ext;vV=aInfo.x*ext;vS=aInfo.w;vL=vB.z;vXZ=position.xz;gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);gl_Position.z-=uBias*gl_Position.w;}`,
   f: /* glsl */`${COMMON}
-in float vS,vV,vDist,vW,vL;in vec2 vXZ;flat in vec4 vA,vB;out vec4 o;uniform float uGrow;
+in float vS,vV,vDist,vW,vL;in vec2 vXZ;flat in vec4 vA,vB;out vec4 o;uniform float uGrow,uPx;
+// 顺流的浪：一弯弯月牙，弓背朝下游，前沿利、尾巴散，停住一帧也看得出往哪边流
+float wave(float P,float v,float t){float ph=(vS+.30*P*v*v-t)/P,i=floor(ph),f=ph-i;return pow(f,3.2)*smoothstep(1.,.90,f)*(.55+.45*h21(vec2(i,vB.z)));}
 void main(){float a=abs(vV),fw=1./max(vW,.5);
  float wet=1.-smoothstep(vA.z-2.2,vA.z,vS);float lv=mix(vA.x,vA.y,wet);float head=vA.w*exp(-pow((vS-vA.z+1.2)*.55,2.));
  float hl=vB.x,seaTail=vB.y;float t=uTime*(2.4+vB.w);
  vec3 c;float al=1.;
  if(uGrow>.5){ // 岸
-  float edge=1.-smoothstep(1.,1.+2.4*fw,a);vec3 ink=mix(vec3(.36,.24,.13),mix(vec3(.42,.33,.17),vec3(.20,.27,.22),smoothstep(3.,8.,vW)),smoothstep(.1,.6,lv));
-  float br=.55+.45*smoothstep(.3,.6,vn(vec2(vS*.9,sign(vV)*7.)));al=edge*mix(.62*br,mix(.8,.5*br+.12,smoothstep(5.,14.,vW)),lv);c=ink;
-  float halo=hl*smoothstep(2.1,.95,a);c=mix(c,vec3(1.,.83,.45),halo*.9);al=max(al,halo*.62);
+  float edge=1.-smoothstep(1.,1.+2.4*fw,a);vec3 ink=mix(vec3(.36,.24,.13),mix(vec3(.05,.20,.27),vec3(.10,.25,.27),smoothstep(3.,8.,vW)),smoothstep(.1,.6,lv));
+  float br=.55+.45*smoothstep(.3,.6,vn(vec2(vS*.9,sign(vV)*7.)));al=edge*mix(.62*br,mix(.85,.5*br+.2,smoothstep(5.,14.,vW)),lv);c=ink;
+  float halo=hl*smoothstep(2.1,.95,a);halo*=smoothstep(1.,1.25,a);c=mix(c,vec3(1.,.86,.50),halo*.9);al=max(al,halo*.6);
  }else{
   float edge=1.-smoothstep(1.-fw*.9,1.+fw*.4,a);
   // 干河床：浅赭的沙，几粒卵石，干裂的短线
   float peb=smoothstep(.70,.78,vn(vec2(vS*3.1,vV*2.4+9.)));vec3 bed=mix(vec3(.80,.62,.38),vec3(.70,.50,.29),vn(vec2(vS*.6,vV*1.5)));bed=mix(bed,vec3(.42,.30,.19),peb*.6);
   float dash=smoothstep(.48,.6,vn(vec2(vS*1.1,3.)))*smoothstep(.34,.12,a);bed=mix(bed,vec3(.40,.28,.17),dash*.55);
-  vec3 damp=mix(bed,vec3(.40,.37,.27),smoothstep(.02,.4,lv)*.85);
+  vec3 damp=mix(bed,vec3(.33,.42,.41),smoothstep(.02,.4,lv)*.85);
   // 水：暖白的几缕，夹着灰青，顺流而下
   float wd=mix(.36,1.,smoothstep(.3,.95,lv)),big=smoothstep(4.,13.,vW);float v=vV/wd+(vn(vec2(vS*.55,sign(vV)*5.))-.5)*mix(.12,.34,big);float wob=(vn(vec2(vS*.23-t*.3,1.))-.5);
   float st=0.;for(int i=0;i<3;i++){float k=float(i)-1.;float cc=k*.62+wob*.5*(1.-abs(k)*.5);float run=.42+.58*smoothstep(.25,.62,vn(vec2(vS*.55-t,k*9.+4.)));st+=exp(-pow((v-cc)/(.17+fw*.5),2.))*run;}
   float th=0.;for(int i=0;i<7;i++){float k=float(i)/3.-1.;float cc=k*.7+wob*.8*(1.-k*k)+(vn(vec2(vS*.42-t*.5,k*13.))-.5)*.42;float run=smoothstep(.36,.72,vn(vec2(vS*.2-t*.5,k*21.+4.)));th+=exp(-pow((v-cc)/(.028+fw*.5),2.))*run*.85;}
   st=mix(st,th,big);
-  vec3 wat=mix(vec3(.45,.575,.50),vec3(.60,.665,.53),vn(vec2(vS*.3-t*.4,v*2.)));wat=mix(wat,vec3(.33,.48,.45),big*smoothstep(.55,1.,abs(v))*.45);
-  wat=mix(wat,vec3(.985,.915,.735),clamp(st,0.,1.));wat=mix(wat,vec3(.93,.72,.35),smoothstep(.62,.95,abs(v))*mix(.55,.25,big));
-  float glint=smoothstep(.74,.9,vn(vec2(vS*1.3-t*1.5,v*3.+20.)));wat=mix(wat,vec3(1.,.96,.8),glint*.75);
-  wat=mix(wat,vec3(.99,.90,.68),smoothstep(5.,1.6,vW)*.6); // 远看收成一根暖白的线
+  // 石青为骨，岸边深、河心透出石绿；白只给浪和高光
+  float av=abs(v);vec3 wat=mix(vec3(.17,.50,.63),vec3(.055,.29,.47),smoothstep(.15,1.,av));wat=mix(wat,vec3(.20,.56,.58),(vn(vec2(vS*.3-t*.4,v*2.))-.35)*.7);
+  wat=mix(wat,vec3(.62,.80,.78),clamp(st,0.,1.)*mix(.10,.42,big));
+  float Pw=log2(max(vDist*uPx*17.,1.5)),p0=floor(Pw),pf=smoothstep(.25,.75,Pw-p0);float cr=mix(wave(exp2(p0),v,t),wave(exp2(p0+1.),v,t),pf);
+  wat=mix(wat,vec3(.97,.965,.88),clamp(cr*1.25,0.,1.)*smoothstep(1.,.62,av)*mix(.95,.62,big));
+  float foam=smoothstep(.12,.0,abs(av-.86))*smoothstep(.45,.7,vn(vec2(vS*1.1-t*.35,sign(v)*11.)));wat=mix(wat,vec3(.93,.94,.86),foam*big*.6);
+  float glint=smoothstep(.78,.92,vn(vec2(vS*1.3-t*1.5,v*3.+20.)));wat=mix(wat,vec3(1.,.96,.8),glint*.6*smoothstep(2.,5.,vW));
   float wa=smoothstep(.04,.3,lv)*(1.-smoothstep(1.-fw,1.+fw*.6,abs(v)));
   float seep=smoothstep(.3,.1,lv)*step(.03,lv);wa*=mix(1.,smoothstep(.35,.62,vn(vec2(vS*.8-t*.5,2.)))*.85,seep);
   c=mix(damp,wat,wa);
   // 选中时，还没通的上游也让一串光点顺着河床走，指出水从哪里来
   float dry=1.-smoothstep(.05,.5,lv);float pu=fract((vS-t*1.9)/5.2);c=mix(c,vec3(1.,.9,.6),hl*dry*smoothstep(.5,.96,pu)*smoothstep(1.,.96,pu)*smoothstep(1.,.2,a));
-  c=mix(c,vec3(1.,.95,.78),hl*.28);c=mix(c,vec3(1.,.97,.86),clamp(head*1.5,0.,1.));al=edge;
+  c=mix(c,vec3(.45,.80,.86),hl*wa*.16);c=mix(c,vec3(1.,.95,.78),hl*(1.-wa)*.28);c=mix(c,vec3(1.,.97,.86),clamp(head*1.5,0.,1.));al=edge;
  }
  float tail=1.-seaTail*smoothstep(vL-6.5,vL-.8,vS);al*=tail;if(seaTail>.5)al*=mix(.55,1.,smoothstep(0.,.5,lv));
  float show=mix(1.,hl,uDim);al*=mix(.34,1.,show);if(al<.01)discard;
@@ -129,7 +135,7 @@ in vec3 vL,vK;in float vDist,vH;flat in vec4 vSt;flat in vec2 vMk;out vec4 o;
 void main(){float r=length(vL.xz);vec3 c;float lv=vSt.x;
  if(vK.x>.5){ // 池面
   float q=r/1.12;vec3 dry=mix(vec3(.58,.42,.25),vec3(.36,.25,.15),smoothstep(.95,.2,q));float cr=abs(vn(vL.xz*4.)-.5);dry=mix(dry,vec3(.22,.15,.09),smoothstep(.05,.0,cr)*.75);
-  float rp=sin(q*17.-uTime*(1.3+vSt.w*7.)+vn(vL.xz*2.)*2.);vec3 w=mix(vec3(.80,.86,.70),vec3(.40,.58,.52),smoothstep(.0,.85,q));w=mix(w,vec3(.17,.36,.38),smoothstep(.6,1.,q)*.7);
+  float rp=sin(q*17.-uTime*(1.3+vSt.w*7.)+vn(vL.xz*2.)*2.);vec3 w=mix(vec3(.66,.84,.80),vec3(.17,.50,.62),smoothstep(.0,.8,q));w=mix(w,vec3(.055,.27,.43),smoothstep(.6,1.,q)*.7);
   w=mix(w,vec3(1.,.96,.80),smoothstep(.8,1.,rp)*(.4+.5*vSt.w)*smoothstep(1.05,.7,q));
   w=mix(w,vec3(1.,.93,.70),smoothstep(.5,.0,q)*.45*lv);
   float seep=vSt.y*(.70+.30*sin(uTime*1.7));vec3 damp=mix(dry,vec3(.25,.29,.23),vSt.y*smoothstep(1.,.35,q));

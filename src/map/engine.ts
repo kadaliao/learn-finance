@@ -1,7 +1,7 @@
 import * as T from 'three'
 import { NODES, NODE_BY_ID, CHILDREN, EDGES, ancestors, type RiverId } from '../content/graph.ts'
 import type { Water } from '../state/store.ts'
-import { ATLAS_W, ATLAS_H, CROSSINGS, DEPTH, GRID, INDEX, N, STRIDE, buildChains, buildWorld, cardData, cellUv, linkOf, links, plantCards, routes, springs, type Card, type ChainGeo, type World } from './world.ts'
+import { ATLAS_W, ATLAS_H, CROSSINGS, DEPTH, GRID, INDEX, INNER, N, STRIDE, WIDE, buildChains, buildWorld, cardData, cellUv, linkOf, links, plantCards, routes, springs, type Card, type ChainGeo, type World } from './world.ts'
 import { CARD, MAST, RIVER, SEA, SKY, SPLASH, SPRING, TERRAIN } from './shaders.ts'
 import { Labels, neighbor } from './labels.ts'
 import { clamp, lerp, mulberry, smooth } from './math.ts'
@@ -59,8 +59,8 @@ export class Engine {
     const mf = MAST(N), mm = this.mat(mf, { uA: { value: this.uA }, uB: { value: this.uB } }); mm.depthTest = mm.depthWrite = false
     this.mastScene.add(this.quad(mm)); springs.forEach((s, i) => this.uA[i].set(s.x, s.z, 0, 0))
 
-    const bounds = new T.Vector4(GRID.x0 + 4, GRID.z0 + 2, GRID.x0 + GRID.w - 5, 162)
-    const sky = this.quad(this.mat(SKY)); sky.renderOrder = -10; (sky.material as T.Material).depthWrite = false; this.scene.add(sky)
+    const bounds = new T.Vector4(-WIDE + 3, GRID.z0 + 2, WIDE - 3, 162)
+    const sky = this.quad(this.mat(SKY)); sky.renderOrder = 2.5; /* 放在山和海之后画，被挡住的就不必上色 */ (sky.material as T.Material).depthWrite = false; this.scene.add(sky)
     this.scene.add(this.terrain(bounds), this.sea(bounds))
     // 河
     this.cd = new Float32Array(this.chains.length * 8); this.hlC = new Float32Array(this.chains.length); this.hlCt = new Float32Array(this.chains.length)
@@ -101,22 +101,23 @@ export class Engine {
     const t = this.keep(new T.CanvasTexture(c)); t.wrapS = t.wrapT = T.RepeatWrapping; t.colorSpace = T.NoColorSpace; return t
   }
   private terrain(bounds: T.Vector4) {
-    const st = this.low ? .9 : .5, nx = Math.floor((GRID.w - 3) / st) + 1, nz = Math.floor((GRID.h - 3) / st) + 1, w = this.world
+    const st = this.low ? .9 : .55, xs: number[] = [], w = this.world; for (let x = -WIDE; x < -INNER - 2; x += 2.4) xs.push(x); for (let x = -INNER - 1; x < INNER + 1; x += st) xs.push(x); for (let x = INNER + 1; x <= WIDE; x += 2.4) xs.push(x)
+    const nx = xs.length, nz = Math.floor((GRID.h - 3) / st) + 1
     const p = new Float32Array(nx * nz * 3), n = new Float32Array(nx * nz * 3), d = new Float32Array(nx * nz), ix: number[] = []
-    for (let j = 0, k = 0; j < nz; j++) for (let i = 0; i < nx; i++, k++) { const x = GRID.x0 + 1 + i * st, z = GRID.z0 + 1 + j * st; p[k * 3] = x; p[k * 3 + 1] = w.height(x, z); p[k * 3 + 2] = z; d[k] = w.dist(x, z) }
+    for (let j = 0, k = 0; j < nz; j++) for (let i = 0; i < nx; i++, k++) { const x = xs[i], z = GRID.z0 + 1 + j * st; p[k * 3] = x; p[k * 3 + 1] = w.height(x, z); p[k * 3 + 2] = z; d[k] = w.dist(x, z) }
     for (let j = 0, k = 0; j < nz; j++) for (let i = 0; i < nx; i++, k++) {
-      const l = p[(k - (i ? 1 : 0)) * 3 + 1], r = p[(k + (i < nx - 1 ? 1 : 0)) * 3 + 1], u = p[(k - (j ? nx : 0)) * 3 + 1], b = p[(k + (j < nz - 1 ? nx : 0)) * 3 + 1], L = Math.hypot(l - r, 2 * st, u - b)
-      n[k * 3] = (l - r) / L; n[k * 3 + 1] = 2 * st / L; n[k * 3 + 2] = (u - b) / L
+      const a = i ? 1 : 0, c = i < nx - 1 ? 1 : 0, e = j ? nx : 0, f = j < nz - 1 ? nx : 0, gx = (p[(k - a) * 3 + 1] - p[(k + c) * 3 + 1]) / (xs[i + c] - xs[i - a]), gz = (p[(k - e) * 3 + 1] - p[(k + f) * 3 + 1]) / (st * ((e ? 1 : 0) + (f ? 1 : 0))), L = Math.hypot(gx, 1, gz)
+      n[k * 3] = gx / L; n[k * 3 + 1] = 1 / L; n[k * 3 + 2] = gz / L
       if (i < nx - 1 && j < nz - 1 && Math.max(p[k * 3 + 1], p[(k + 1) * 3 + 1], p[(k + nx) * 3 + 1], p[(k + nx + 1) * 3 + 1]) > -.6) ix.push(k, k + nx, k + 1, k + 1, k + nx, k + nx + 1)
     }
     const g = this.keep(new T.BufferGeometry()); g.setAttribute('position', new T.BufferAttribute(p, 3)); g.setAttribute('aN', new T.BufferAttribute(n, 3)); g.setAttribute('aD', new T.BufferAttribute(d, 1)); g.setIndex(new T.BufferAttribute(new Uint32Array(ix), 1))
     const m = new T.Mesh(g, this.mat(TERRAIN, { uCun: { value: null }, uBounds: { value: bounds } })); m.frustumCulled = false; m.renderOrder = 1; return m
   }
   private sea(bounds: T.Vector4) {
-    const h = new Uint8Array(GRID.w * GRID.h * 4); this.world.raw.forEach((v, i) => { h[i * 4] = clamp((v + 12) / 16) * 255; h[i * 4 + 3] = 255 })
-    const t = this.keep(new T.DataTexture(h, GRID.w, GRID.h, T.RGBAFormat)); t.minFilter = t.magFilter = T.LinearFilter; t.needsUpdate = true
-    const x0 = -230, x1 = 230, z0 = 60, z1 = 320, g = this.keep(new T.BufferGeometry()); g.setAttribute('position', new T.BufferAttribute(new Float32Array([x0, 0, z0, x0, 0, z1, x1, 0, z0, x1, 0, z1]), 3)); g.setIndex([0, 1, 2, 2, 1, 3])
-    void bounds; const m = new T.Mesh(g, this.mat(SEA, { uH: { value: t }, uHR: { value: new T.Vector2(-12, 16) }, uBounds: { value: new T.Vector4(-215, 0, 215, 300) } })); m.frustumCulled = false; m.renderOrder = 2; return m
+    const q = 1.5, hw = Math.ceil(2 * WIDE / q) + 1, hh = Math.ceil((GRID.h - 1) / q) + 1, h = new Uint8Array(hw * hh * 4); for (let j = 0; j < hh; j++) for (let i = 0; i < hw; i++) { const k = (j * hw + i) * 4; h[k] = clamp((this.world.height(-WIDE + i * q, GRID.z0 + j * q) + 12) / 16) * 255; h[k + 3] = 255 }
+    const t = this.keep(new T.DataTexture(h, hw, hh, T.RGBAFormat)); t.minFilter = t.magFilter = T.LinearFilter; t.needsUpdate = true
+    const x0 = -WIDE, x1 = WIDE, z0 = 50, z1 = 420, g = this.keep(new T.BufferGeometry()); g.setAttribute('position', new T.BufferAttribute(new Float32Array([x0, 0, z0, x0, 0, z1, x1, 0, z0, x1, 0, z1]), 3)); g.setIndex([0, 1, 2, 2, 1, 3])
+    const m = new T.Mesh(g, this.mat(SEA, { uH: { value: t }, uHR: { value: new T.Vector2(-12, 16) }, uHRect: { value: new T.Vector4(-WIDE, GRID.z0, 1 / (hw * q), 1 / (hh * q)) }, uBounds: { value: new T.Vector4(bounds.x, -100, bounds.z, 405) } })); m.frustumCulled = false; m.renderOrder = 2; return m
   }
   private buildRivers() {
     const pos: number[] = [], side: number[] = [], info: number[] = [], ix: number[] = [], bix: number[] = []
@@ -154,6 +155,8 @@ export class Engine {
       const [a, c] = await Promise.all([img(this.low ? 'atlas-m.webp' : 'atlas.webp'), img('cun.webp')]); if (this.dead) return
       set('uMap', tex(a)); set('uCun', tex(c, true)); this.cardMesh.visible = true
     } catch { /* 图没到：只有地形、河和泉，照样能用 */ }
+    // 水花平时藏着，头一回通水才编译着色器会卡一下：趁还盖着绢，先画一帧
+    this.splash.visible = true; this.r.render(this.scene, this.cam); this.splash.visible = false; this.camMoved = true
     this.ready = true; this.host.dispatchEvent(new Event('wm-ready')); this.kick()
   }
 
@@ -267,10 +270,13 @@ export class Engine {
 
   // ---------- 镜头 ----------
   private pitchOf(d: number) { return clamp(lerp(23, 28, smooth(40, 260, d)) * D2R + this.pitchU, 15 * D2R, 58 * D2R) }
-  private home(): Pose { const a = this.W / this.H, dist = clamp(118 / (TV * a), 150, a < 1 ? 235 : DMAX - 20); return { x: 0, z: a < 1 ? 64 : 62, dist, yaw: 0, pitch: this.pitchOf(dist) } }
-  private sx() { return this.W < 760 ? .5 : .38 } private sy() { return this.W < 760 ? .36 : .62 }
+  private home(): Pose { const a = this.W / this.H, dist = clamp(118 / (TV * a), 150, a < 1 ? 270 : DMAX - 20); return { x: 0, z: a < 1 ? 64 : 62, dist, yaw: 0, pitch: this.pitchOf(dist) } }
+  /** 界面占掉的地方（见 app.css）：桌面右侧信息卡 384+20，手机底部抽屉 54%，顶上是工具栏 */
+  private free() { const n = this.W <= 760, card = this.selected >= 0; return { l: 4, t: n ? 82 : 86, r: !n && card ? this.W - 412 : this.W - 4, b: n && card ? this.H * .46 - 4 : this.H - 4 } }
+  /** 选中的泉落在没被挡住的那块正中；题签在泉的上方，所以再往下让一点 */
+  private sx() { return this.W <= 760 ? .5 : (this.W - 412) / 2 / this.W } private sy() { return this.W <= 760 ? .39 : .6 }
   /** 选中时的远近：直接上下游要一起进画 */
-  private near(i: number) { const s = springs[i], id = NODES[i].id; let m = 0; for (const o of [...NODE_BY_ID[id].prereqs, ...CHILDREN[id]]) { const p = springs[INDEX[o]]; m = Math.max(m, Math.min(60, Math.hypot(p.x - s.x, (p.z - s.z) * .8))) } return clamp(m * 2.3 + 26, 58, this.W < 760 ? 120 : 118) }
+  private near(i: number) { const s = springs[i], id = NODES[i].id; let m = 0; for (const o of [...NODE_BY_ID[id].prereqs, ...CHILDREN[id]]) { const p = springs[INDEX[o]]; m = Math.max(m, Math.min(60, Math.hypot(p.x - s.x, (p.z - s.z) * .8))) } return clamp(m * 2.3 + 26, 58, this.W < 760 ? 120 : 138) }
   private basis(p: Pose) { const sy = Math.sin(p.yaw), cy = Math.cos(p.yaw), sp = Math.sin(p.pitch), cp = Math.cos(p.pitch); return { r: [cy, 0, -sy], u: [-sy * sp, cp, -cy * sp], f: [-sy * cp, -sp, -cy * cp] } }
   /** 求一个机位，让某点落在画面的 (sx,sy) 处 */
   private frameAt(P: [number, number, number], sx: number, sy: number, dist: number, yaw = this.goal.yaw): Pose {
@@ -285,11 +291,11 @@ export class Engine {
     this.vel.x = this.vel.z = 0; b = this.bound(b); this.yawU = b.yaw; if (this.reduced) { this.cur = { ...b }; this.goal = { ...b }; this.camMoved = true; return }
     const far = Math.hypot(b.x - this.cur.x, b.z - this.cur.z) / Math.max(this.cur.dist, b.dist); this.flight = { a: { ...this.cur }, b, t: 0, dur: dur * clamp(.75 + far * .7, .7, 1.5), hop: clamp(far - .35, 0, .8) * .35 }
   }
-  private bound(p: Pose) { const hw = p.dist * TV * this.W / this.H, free = this.selected >= 0 || !!this.route || !!this.river, lx = free ? 112 + hw * .45 : Math.max(4, 118 - hw * .8), hz = p.dist * TV; if (free) { p.dist = clamp(p.dist, DMIN, DMAX); p.x = clamp(p.x, -lx, lx); p.z = clamp(p.z, -12 - hz * .3, 142 + hz * .3); p.yaw = clamp(p.yaw, -.6, .6); return p } p.dist = clamp(p.dist, DMIN, DMAX); p.x = clamp(p.x, -lx, lx); p.z = clamp(p.z, Math.min(60, 2 + hz * .55), Math.max(76, 146 - hz * .55)); p.yaw = clamp(p.yaw, -.6, .6); return p }
+  private bound(p: Pose) { const hw = p.dist * TV * this.W / this.H, free = this.selected >= 0 || !!this.route || !!this.river, lx = free ? 112 + hw * .45 : Math.max(4, 130 - hw * .9), hz = p.dist * TV; if (free) { p.dist = clamp(p.dist, DMIN, DMAX); p.x = clamp(p.x, -lx, lx); p.z = clamp(p.z, -12 - hz * .3, 142 + hz * .3); p.yaw = clamp(p.yaw, -.6, .6); return p } p.dist = clamp(p.dist, DMIN, DMAX); p.x = clamp(p.x, -lx, lx); p.z = clamp(p.z, Math.min(60, 2 + hz * .55), Math.max(76, 146 - hz * .55)); p.yaw = clamp(p.yaw, -.6, .6); return p }
   private flyPath() {
     // 从海口沿「资产配置 ← 经济周期 ← … ← 货币」一路逆流
     const via = ['asset-allocation', 'business-cycle', 'central-bank', 'inflation', 'real-rate', 'interest', 'money'].map(x => springs[INDEX[x]]), p = [new T.Vector3(3, 6, 214), new T.Vector3(2, 5.5, 176), new T.Vector3(1, 6.5, 146), new T.Vector3(0, 9, 122)]
-    for (let k = 0; k < via.length; k++) { const a = via[k], b = via[Math.min(k + 1, via.length - 1)]; for (const q of [0, .5]) { const x = lerp(a.x, b.x, q), z = lerp(a.z, b.z, q) + 4; p.push(new T.Vector3(x, Math.max(this.world.height(x, z), this.world.broad(x, z - 8)) + 8.5, z)) } }
+    for (let k = 0; k < via.length; k++) { const a = via[k], b = via[Math.min(k + 1, via.length - 1)]; for (const q of [0, .5]) { const x = lerp(a.x, b.x, q), z = lerp(a.z, b.z, q) + 4; p.push(new T.Vector3(x, Math.max(this.world.height(x, z), this.world.broad(x, z - 8)) + 8.5 + Math.max(0, k - 3) * 2.6, z)) } }
     // 走几遍平滑，免得镜头左右急摆
     for (let it = 0; it < 5; it++) for (let i = 2; i < p.length - 1; i++) { p[i].x = lerp(p[i].x, (p[i - 1].x + p[i + 1].x) / 2, .5); p[i].z = lerp(p[i].z, (p[i - 1].z + p[i + 1].z) / 2, .3); p[i].y = Math.max(p[i].y, (p[i - 1].y + p[i + 1].y) / 2) }
     return new T.CatmullRomCurve3(p, false, 'centripetal')
@@ -304,7 +310,7 @@ export class Engine {
       f.path.getPointAt(clamp(e), va); f.path.getPointAt(clamp(e + .115), vb); const over = clamp((e + .115 - 1) / .115); vb.y += -3.2 + over * 1; vb.z -= over * 26; vb.y = lerp(vb.y, va.y - 1.5, .35)
       if (f.t < .9) { const s = easeIO(f.t / .9); vb.lerp(this.vc.set(2, 21, 100), 1 - s); va.lerp(vd.set(4, 8.5, 226), (1 - s)) }
       if (f.t > T1 - .5) { const s = easeIO(clamp((f.t - T1 + .5) / (T2 - T1 + .5))); this.poseCam(this.home(), vc, vd); va.lerp(vc, s); vb.lerp(vd, s) }
-      fogA = lerp(50, 290, smooth(T1 - .5, T2, f.t)); fogB = lerp(230, 720, smooth(T1 - .5, T2, f.t)); near = 11
+      fogA = lerp(50, 290, smooth(T1 - .5, T2, f.t)); fogB = lerp(230, 720, smooth(T1 - .5, T2, f.t)); near = lerp(11, 26, smooth(3.3, 4.5, f.t)) * lerp(1, 1.6, smooth(T1 - .4, T2, f.t))
       if (f.t >= T2) { this.endFly(false); return this.moveCamera(0) }
     } else {
       const g = this.goal, p = this.cur
@@ -313,7 +319,7 @@ export class Engine {
         if (!this.ptr.size) { g.x += this.vel.x * dt; g.z += this.vel.z * dt; const q = Math.exp(-dt * 4.2); this.vel.x *= q; this.vel.z *= q; if (Math.abs(this.vel.x) + Math.abs(this.vel.z) < .02) this.vel.x = this.vel.z = 0 }
         this.bound(g); const k = this.reduced ? 1 : 1 - Math.exp(-dt * 13); for (const n of ['x', 'z', 'yaw'] as const) p[n] = Math.abs(g[n] - p[n]) < 1e-4 ? g[n] : lerp(p[n], g[n], k); p.dist = Math.abs(g.dist / p.dist - 1) < 1e-4 ? g.dist : Math.exp(lerp(Math.log(p.dist), Math.log(g.dist), k))
       }
-      p.pitch = this.pitchOf(p.dist); this.poseCam(p, va, vb); fogA = p.dist * .98; fogB = p.dist * 2.35
+      p.pitch = this.pitchOf(p.dist); this.poseCam(p, va, vb); fogA = p.dist * .98; fogB = p.dist * 2.35; near = Math.max(7, p.dist * .22) /* 贴着镜头的山淡掉，别挡住要看的泉 */
     }
     c.position.copy(va); c.up.set(0, 1, 0); c.lookAt(vb); c.near = this.fly || this.intro === 'hold' ? 1 : Math.max(2, this.cur.dist * .12); c.far = 1000; c.updateProjectionMatrix(); c.updateMatrixWorld()
     this.u.uFog.value.set(fogA, fogB, this.fly || this.intro === 'hold' ? .86 : .6); this.u.uNear.value = near; const low = this.intro === 'hold' ? 1 : this.fly ? 1 - smooth(4.6, 6.8, this.fly.t) : 0; this.u.uMinS.value = lerp(5.6, 1.7, low)
@@ -341,8 +347,9 @@ export class Engine {
     r.render(this.scene, this.cam); this.stats.calls = r.info.render.calls; this.stats.tris = r.info.render.triangles; this.camMoved = false
     this.adapt(raw)
   }
-  private labelT = 1
-  private drawLabels(dt: number) { this.showLabels = clamp(this.showLabels + (this.intro === 'done' ? dt * 2 : -dt * 5)); this.labelT = Math.max(0, this.labelT - dt); const px = this.u.uPx.value; this.labels.update(this.project, this.W, this.H, this.cur.dist, this.clock, this.intro === 'done' ? 1 : this.showLabels > .5 && this.intro !== 'hold' && !this.fly ? 1 : 0, d => Math.max(6, 1.5 / (d * px)) + 6) }
+  private labelT = 1; private slow = 0
+  private drawLabels(dt: number) { this.showLabels = clamp(this.showLabels + (this.intro === 'done' ? dt * 2 : -dt * 5)); this.labelT = Math.max(0, this.labelT - dt); const px = this.u.uPx.value; const n = this.W <= 760, H = this.H, ob = [n ? [0, 0, 64, 122] : [0, 0, 98, 172]]; if (this.selected < 0) ob.push(n ? [0, H - 160, this.W, H] : [0, H - 112, 590, H])
+    this.labels.update(this.project, this.W, this.H, this.free(), ob, this.cur.dist, this.clock, this.intro === 'done' ? 1 : this.showLabels > .5 && this.intro !== 'hold' && !this.fly ? 1 : 0, d => Math.max(6, 1.5 / (d * px)) + 6) }
   private sortCards(q: number) {
     const m = this.cardMesh.material as T.RawShaderMaterial, e = this.cam.matrixWorld.elements; let dirty = this.camMoved
     for (let i = 0; i < this.fade.length; i++) if (this.fade[i] !== this.fadeT[i]) { this.fade[i] = Math.abs(this.fade[i] - this.fadeT[i]) < .005 ? this.fadeT[i] : lerp(this.fade[i], this.fadeT[i], q); dirty = true }
@@ -358,7 +365,8 @@ export class Engine {
       const g = c.a + t * .75, R = c.r + t * 2.6; s[a] = c.o.x + Math.cos(g) * R + t * 1.4; s[a + 1] = c.o.y + 1.5 + t * 3.1; s[a + 2] = c.o.z + Math.sin(g) * R * .5; const up = Math.sin(t * 8.5 + c.a * 3) > 0, uv = cellUv(up ? 'crane0' : 'crane1'); for (let k = 0; k < 4; k++) s[a + 4 + k] = uv[k]; const dir = -Math.sin(g) * R + 1.4 > 0 ? 1 : -1; s[a + 3] = 2.9 * dir; s[a + 9] = smooth(0, .3, t) * smooth(4.6, 3.4, t); return true })
   }
   private adapt(ms: number) { // 连续掉帧就降分辨率，不降画面内容
-    if (ms > 200 || document.hidden) return; this.fpsT += ms; if (++this.fpsN < 75) return; const avg = this.fpsT / this.fpsN; this.fpsN = this.fpsT = 0; if (avg > 23 && this.dpr > 1) { this.dpr = Math.max(1, this.dpr * .82); this.resize() }
+    if (ms > 200 || document.hidden || this.tweens.length || this.flight || this.intro !== 'done' || this.ptr.size) return; // 换分辨率本身要卡一下，只在闲着时换
+    this.fpsT += ms; if (++this.fpsN < 75) return; const avg = this.fpsT / this.fpsN; this.fpsN = this.fpsT = 0; if (avg > 18.6 && this.dpr > 1.1) { if (++this.slow > 1) { this.slow = 0; this.dpr = Math.max(1.1, this.dpr * .86); this.resize() } } else this.slow = 0
   }
   resize() {
     const W = this.host.clientWidth, H = this.host.clientHeight; if (!W || !H) return; const was = this.W / this.H; this.W = W; this.H = H
