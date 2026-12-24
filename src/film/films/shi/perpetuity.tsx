@@ -1,5 +1,5 @@
 import { useId, type ReactNode } from 'react'
-import { Actor, Arrow, Backdrop, BigNum, C, Cam, E, Fade, Formula, Prop, Seal, Shadow, Slip, T, Tag, clamp, fmt, hash, lerp, pulse, ramp, sway, type Film, type FrameCtx, type Line } from '../../kit/index.ts'
+import { Actor, Arrow, Backdrop, BigNum, C, Cam, E, Fade, Formula, Prop, Seal, Shadow, Slip, Splash, T, Tag, clamp, fmt, hash, lerp, pulse, ramp, sway, type Film, type FrameCtx, type Line } from '../../kit/index.ts'
 
 // 全片的数（单位：万元）：一年一万，利率 5%。井里的水每年自己涨 5%，每年舀走一瓢
 const CASH = 1, R = .05, G = .02, WELL = CASH / R, GROW = CASH / (R - G) // 20 万；33.33 万
@@ -27,6 +27,39 @@ function Well({ c, v, x = WX, w = WW, marks = [], children, spill = 0 }: { c: Fr
 const Ladle = ({ x, y, big = 1, full = 1, rot = 0 }: { x: number; y: number; big?: number; full?: number; rot?: number }) => <g transform={`translate(${x} ${y}) rotate(${rot})`}><path d="M10 -30L120 -330" stroke="#6e4420" strokeWidth="13" strokeLinecap="round" /><g transform={`scale(${big})`}><path d="M-62 -36H62Q58 34 0 36Q-58 34 -62 -36Z" fill="#a5713a" stroke={C.zhe} strokeWidth="6" />{full > 0 && <ellipse cx="0" cy="-36" rx="56" ry="13" fill="#7cc3c4" />}{full <= 0 && <ellipse cx="0" cy="-36" rx="56" ry="13" fill="#5a3a1e" />}</g></g>
 /** 后院：上面一溜是天和墙，下面是剖开的地 */
 const Yard = ({ children }: { children?: ReactNode }) => <g><Backdrop set="shop" soft={1} dim={.1} />{children}</g>
+
+/** 近景里的井口：斜着看下去的一圈石头。low 是水面离井沿多远 */
+function Mouth({ c, x, y, rx, low }: { c: FrameCtx; x: number; y: number; rx: number; low: number }) {
+  const id = useId(), ry = rx * .3, n = 22, P = (a: number, k: number) => `${(x + Math.cos(a) * rx * k).toFixed(1)} ${(y + Math.sin(a) * ry * k).toFixed(1)}`
+  return <g><path d={`M${x - rx * 1.24} ${y}V${y + 500}H${x + rx * 1.24}V${y}Z`} fill="#8b7a61" stroke="#4a3a28" strokeWidth="6" />
+    {Array.from({ length: 12 }, (_, i) => { const r = i >> 2, k = i % 4, w = rx * .62; return <rect key={i} x={x - rx * 1.24 + k * w + 4} y={y + ry * .95 + r * 92} width={w - 8} height="84" rx="12" fill={(i + r) % 2 ? '#94836a' : '#a69579'} stroke="#4a3a28" strokeWidth="4" /> })}
+    {Array.from({ length: n }, (_, i) => { const a = i / n * Math.PI * 2, b = (i + 1) / n * Math.PI * 2; return <path key={i} d={`M${P(a, 1)}L${P(b, 1)}L${P(b, 1.26)}L${P(a, 1.26)}Z`} fill={i % 2 ? '#b3a284' : '#a08f73'} stroke="#4a3a28" strokeWidth="5" strokeLinejoin="round" /> })}
+    <clipPath id={id}><ellipse cx={x} cy={y} rx={rx} ry={ry} /></clipPath><g clipPath={`url(#${id})`}><rect x={x - rx} y={y - ry} width={rx * 2} height={ry * 2} fill="#1b2a2e" /><ellipse cx={x} cy={y + low} rx={rx} ry={ry} fill="#2f7f8f" stroke="#bfe3dc" strokeWidth="6" />
+      {[.3, .62].map((k, i) => <ellipse key={k} cx={x + sway(c.t, 4, 3, i)} cy={y + low} rx={rx * k} ry={ry * k} fill="none" stroke="#8fcfd0" strokeWidth="4" opacity=".6" />)}</g></g>
+}
+/** 舀干了：从井底往上看，井口一圈天，阿满探头往下瞧 */
+function NearDry({ c, from }: { c: FrameCtx; from: number }) {
+  const id = useId(), X = 800, Y = 385, R0 = 335
+  return <Cam c={c} path={[[from, 800, 440, 1], [from + 2.6, 800, 415, 1.09, E.lin]]}><rect x="-200" y="-200" width="2000" height="1300" fill="#10181a" />
+    {[3, 2, 1, 0].map(r => Array.from({ length: 20 }, (_, i) => { const a = (i + r % 2 / 2) / 20 * Math.PI * 2, b = a + Math.PI / 10 - .018, i0 = R0 * 1.3 ** r, i1 = i0 * 1.28, q = (g: number, k: number) => `${(X + Math.cos(g) * k).toFixed(1)} ${(Y + Math.sin(g) * k).toFixed(1)}`; return <path key={r + '-' + i} d={`M${q(a, i0)}A${i0} ${i0} 0 0 1 ${q(b, i0)}L${q(b, i1)}A${i1} ${i1} 0 0 0 ${q(a, i1)}Z`} fill={['#9a896c', '#6f624d', '#483f33', '#2a2722'][r]} stroke="#1a1510" strokeWidth="5" /> }))}
+    <clipPath id={id}><circle cx={X} cy={Y} r={R0} /></clipPath><g clipPath={`url(#${id})`}><Backdrop set="shop" soft={1} /><Actor c={c} who="aman" pose="regret" face="L" x={905} y={1690} h={1560} tilt={-5} shadow={false} /></g>
+    <circle cx={X} cy={Y} r={R0} fill="none" stroke="#1a1510" strokeWidth="8" /></Cam>
+}
+/** 一动没动：阿满扑在井沿上欢呼，水面还在老地方 */
+const NearHold = ({ c, from }: { c: FrameCtx; from: number }) => <Cam c={c} path={[[from, 800, 450, 1], [from + 2.4, 830, 430, 1.07, E.lin]]}><Backdrop set="shop" soft={1} />
+  <Actor c={c} who="aman" pose="cheer" face="L" x={1010} y={1330} h={1180} shadow={false} /><Mouth c={c} x={560} y={690} rx={400} low={62} /></Cam>
+/** 漫出来了：先看脸，镜头往下一落，看见一双泡在水里的鞋 */
+function NearOver({ c, from }: { c: FrameCtx; from: number }) {
+  const id = useId(), G0 = 690, look = c.at(0, .3), hop = 26 * pulse(c.t, look + .1, .34) + 22 * pulse(c.t, look + .7, .34), girl = (o = 1) => <Actor c={{ ...c }} who="aman" pose="shock" face="L" x={960} y={G0 - hop} h={620} shadow={false} o={o} />
+  const wave = (y: number, a: number) => 'M-200 ' + y + Array.from({ length: 41 }, (_, i) => `L${-200 + i * 50} ${(y + Math.sin(i * .9 + c.t * 4 + a) * 5).toFixed(1)}`).join('')
+  return <Cam c={c} path={[[from, 930, 200, 2.1], [look, 930, 200, 2.16], [look + .35, 900, 552, 1.75, E.out]]}><Backdrop set="shop" soft={1} />
+    <path d="M-200 612H1800V1200H-200Z" fill="#6b5236" /><path d="M-200 612H1800" stroke="#7d9a52" strokeWidth="16" /><path d={`${wave(636, 0)}V1200H-200Z`} fill="#2f7f8f" /><path d={wave(636, 0)} fill="none" stroke="#bfe3dc" strokeWidth="5" />
+    <Mouth c={c} x={490} y={500} rx={190} low={0} /><path d="M300 500A190 57 0 0 0 680 500L734 522Q742 610 738 692H242Q238 610 246 522Z" fill="#6fb7bd" opacity=".82" />{[0, 1, 2, 3, 4, 5].map(i => <path key={i} d={`M${312 + i * 72} ${556 + 24 * Math.sin((i + .5) / 6 * Math.PI) + (i % 5 ? 14 : 0)}l${(i - 2.5) * 5} ${70 + 18 * Math.sin(c.t * 9 + i * 2)}`} stroke="#dff3ee" strokeWidth="5" strokeLinecap="round" opacity=".8" />)}
+    {girl()}<linearGradient id={id + 'g'} gradientUnits="userSpaceOnUse" x1="0" x2="0" y1={G0 - 68 - hop} y2={G0 - 20 - hop}><stop stopColor="#17404c" stopOpacity=".3" /><stop offset="1" stopColor="#17404c" stopOpacity=".72" /></linearGradient><mask id={id} style={{ maskType: 'alpha' }}>{girl()}</mask><g mask={`url(#${id})`}><path d={`${wave(G0 - 62 - hop, 2)}V1200H-200Z`} fill={`url(#${id}g)`} /></g>
+    <path d={`${wave(G0 - 6, 1)}V1200H-200Z`} fill="#3f929e" opacity=".72" /><path d={wave(G0 - 6, 1)} fill="none" stroke="#dff3ee" strokeWidth="4" opacity=".8" />
+    {[-62, -18, 26, 58].map((d, i) => { const q = (c.t * 1.7 + i * .29) % 1; return <path key={d} d={`M${960 + d} ${G0 - 34 - hop + q * 30}v9`} stroke="#dff3ee" strokeWidth="6" strokeLinecap="round" opacity={1 - q} /> })}
+    {[look + .42, look + 1.02].map(a => <g key={a}><Splash x={890} y={G0 + 2} p={(c.t - a) / .5} r={80} /><Splash x={1015} y={G0 + 2} p={(c.t - a) / .5} r={80} /></g>)}</Cam>
+}
 
 const pitch = (first: Line): Line[] => [first, { who: 'qianpo', text: '到底值多少，看看我这口井。水一年自己涨半成，我一年舀走一万。', style: 'leading the way, unhurried' }]
 const film: Film = {
@@ -78,6 +111,9 @@ const film: Film = {
         over: [{ who: 'aman', text: '漫出来了！我的鞋！', style: 'yelping' }, { who: 'qianpo', text: '涨得比舀得多。用不着这么大的井。', style: 'dry' }],
       }, fallback: [] },
       scene: c => { const w = +c.vars.well, die = dryAt(w), band = String(c.vars['well.band']), y = Math.min(ramp(c.t, .4, 3.4, E.lin) * 100, die === Infinity ? 100 : die), v = level(w, y), spill = band === 'over' ? clamp((v - FULL) / 1.2) : 0 , go = c.t < 3.4 && c.t > .4 && !(y >= die)
+        // 阿满喊的那一句切到近景，钱婆婆开口再切回来
+        const cut = c.at(0) + (band === 'hold' ? .25 : -.55)
+        if (c.t >= cut && c.t < c.at(1) + (band === 'over' ? .55 : -.05)) return band === 'dry' ? <NearDry c={c} from={cut} /> : band === 'over' ? <NearOver c={c} from={cut} /> : <NearHold c={c} from={cut} />
         return <g><Yard><Well c={c} v={y >= die ? 0 : v} spill={spill} marks={[{ v: w, text: '开头', color: '#ffe0a0' }]} />
           <Ladle x={WX + 70} y={go ? lerp(110, lvY(v) + 20, Math.abs(Math.sin(c.t * 9))) : y >= die ? BOTY - 10 : 110} full={y >= die ? 0 : 1} rot={y >= die ? 14 : 0} />
           <Actor c={c} who="aman" pose={[[0, 'think'], [c.at(0) - .1, band === 'hold' ? 'cheer' : 'shock']]} face="L" x={930} y={286 - (band === 'over' ? 40 * pulse(c.t, c.at(0), .5) : 0)} h={262} /><Actor c={c} who="qianpo" pose={[[0, 'stern'], [c.at(1), 'invite']]} x={1290} y={286} h={250} /></Yard>
@@ -91,8 +127,8 @@ const film: Film = {
         { who: 'husan', text: '别走！往后每年，再多给百分之二！', style: 'panicking, bargaining' },
       ],
       scene: c => { const f = c.at(0, .35)
-        if (c.t > c.at(1) - .15) return <Cam c={c} path={[[c.at(1) - .15, 700, 430, 1.16], [c.at(2) - .1, 700, 430, 1.16], [c.at(2) + .4, 960, 430, 1.2, E.out]]}><Backdrop set="shop" /><Actor c={c} who="aman" pose={[[0, 'point'], [c.at(2, .4), 'think']]} x={450} y={850} h={680} /><Actor c={c} who="husan" pose={[[0, 'smug'], [c.at(1, .5), 'panic'], [c.at(2, .3), 'whisper']]} x={1130} y={850} h={680} />
-          <Fade c={c} from={c.at(1)}><Tag x={800} y={210} size={46}>值 20 万，要 30 万</Tag><Tag x={800} y={300} size={50} color={C.zhusha}>贵了 10 万</Tag></Fade><Fade c={c} from={c.at(2, .5)}><Tag x={800} y={400} size={50} color={C.shilv}>每年多给 2%</Tag></Fade></Cam>
+        if (c.t > c.at(1) - .15) return <Cam c={c} path={[[c.at(1) - .15, 700, 430, 1.16], [c.at(2) - .1, 700, 430, 1.16], [c.at(2) + .35, 1100, 335, 1.75, E.out]]}><Backdrop set="shop" /><Actor c={c} who="aman" pose={[[0, 'point'], [c.at(2, .4), 'think']]} x={450} y={850} h={680} /><Actor c={c} who="husan" pose={[[0, 'smug'], [c.at(1, .5), 'panic'], [c.at(2, .36), 'whisper']]} x={1130} y={850} h={680} />
+          <Fade c={c} from={c.at(1)} to={c.at(2)}><Tag x={800} y={210} size={46}>值 20 万，要 30 万</Tag><Tag x={800} y={300} size={50} color={C.zhusha}>贵了 10 万</Tag></Fade><Fade c={c} from={c.at(2, .5)}><Tag x={800} y={425} size={36} color={C.shilv}>每年多给 2%</Tag></Fade></Cam>
         return <Cam c={c} path={[[0, 800, 450, 1]]}><Yard><Well c={c} v={WELL} x={400} w={300} marks={[{ v: WELL, text: '20 万', color: '#ffe0a0' }]} /></Yard>
         <g opacity={ramp(c.t, f - .4, f)}><rect x="640" y="330" width="600" height="230" fill="#f0e0b8" stroke={C.zhe} strokeWidth="5" /></g>
         {<Formula c={c} x={940} y={445} size={78} at={f} tex={String.raw`\frac{\k{c}{1}}{\k{r}{5\%}}=\k{v}{20}`} parts={{ c: { at: f, color: C.zhusha }, r: { at: f + .3, color: C.shiqing }, v: { at: c.at(0, .85), color: C.zhusha } }} />}
