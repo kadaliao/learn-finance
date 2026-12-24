@@ -1,0 +1,13 @@
+.efficient-frontier-grid { stroke: var(--line); opacity: .7 } .efficient-frontier-axis { stroke: var(--mo-2) }
+.efficient-frontier-gold { fill: none; stroke: var(--nijin); stroke-width: 4.5; stroke-linecap: round; stroke-linejoin: round }
+.efficient-frontier-under { fill: none; stroke: var(--zheshi); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round }
+.efficient-frontier-low { fill: none; stroke: var(--zheshi); stroke-width: 1.5; stroke-dasharray: 3 5 }
+.efficient-frontier-cml { stroke: var(--touqing); stroke-width: 2.5 }
+.efficient-frontier-gmv { fill: var(--yuebai-hi); stroke: var(--touqing); stroke-width: 2.5 }
+.efficient-frontier-tan { fill: var(--zhusha); stroke: var(--yuebai-hi); stroke-width: 2 }
+.efficient-frontier-probe { fill: none; stroke: var(--mo); stroke-width: 2.5 }
+.efficient-frontier-stone { stroke: var(--mo); stroke-width: 1.5 } .efficient-frontier-shine { fill: none; stroke: var(--yuebai-hi); stroke-width: 2; stroke-linecap: round; opacity: .75 }
+.efficient-frontier-mix { display: grid; gap: 6px }
+.efficient-frontier-bar { display: flex; height: 18px; background: var(--line) }
+.efficient-frontier-legend { display: flex; flex-wrap: wrap; gap: 4px 20px; color: var(--mo-2); font-size: var(--fs-0) }
+.efficient-frontier-legend i { display: inline-block; width: 11px; height: 11px; margin-right: 6px }

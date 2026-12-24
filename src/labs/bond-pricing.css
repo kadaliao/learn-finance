@@ -1,0 +1,9 @@
+.bond-pricing-ground { fill: var(--silv) } .bond-pricing-level { stroke: var(--mo-2); stroke-dasharray: 2 6; opacity: .7 }
+.bond-pricing-rock { fill: var(--shiqing); stroke: var(--nijin); stroke-width: 1.5 } .bond-pricing-vein { fill: none; stroke: var(--nijin); opacity: .7 }
+.bond-pricing-plank { stroke: var(--zheshi); stroke-width: 10; stroke-linecap: round } .bond-pricing-pin { fill: var(--nijin); stroke: var(--mo) }
+.bond-pricing-stone { fill: var(--shilv); stroke: var(--mo); stroke-width: 1.5 } .bond-pricing-shine { fill: none; stroke: var(--yuebai-hi); stroke-width: 2; opacity: .7; stroke-linecap: round }
+.bond-pricing-coin { fill: var(--nijin); stroke: var(--zheshi); stroke-width: 2 } .bond-pricing-rim { fill: none; stroke: var(--zheshi) } .bond-pricing-hole { fill: var(--yuebai-hi); stroke: var(--zheshi); stroke-width: 1.5 }
+.bond-pricing-jar { fill: var(--yuebai); stroke: var(--line) } .bond-pricing-water { fill: var(--shiqing); opacity: .8 } .bond-pricing-water.on { fill: var(--nijin); opacity: 1 } .bond-pricing-water.big { fill: var(--touqing); opacity: .9 }
+.bond-pricing-curve { fill: none; stroke: var(--nijin); stroke-width: 2; pointer-events: none } .bond-pricing-tick { fill: var(--nijin); stroke: var(--zheshi) }
+.bond-pricing-one { font-size: var(--fs-1); color: var(--mo-2); max-width: 60ch }
+.lab-stage text.bond-pricing-note { fill: var(--mo) }

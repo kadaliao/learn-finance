@@ -1,0 +1,9 @@
+.capm-pair { display: grid; grid-template-columns: 1fr; gap: 16px } @container (min-width: 640px) { .capm-pair { grid-template-columns: 1fr 1fr } }
+.capm-pair > * { min-width: 0 }
+.capm-grid { stroke: var(--line); opacity: .7 } .capm-axis { stroke: var(--mo-2); opacity: .5 }
+.capm-rope-edge { fill: none; stroke: var(--zheshi); stroke-width: 6 } .capm-rope { fill: none; stroke: var(--nijin); stroke-width: 3.5 }
+.capm-post { fill: var(--yuebai-hi); stroke: var(--touqing); stroke-width: 2.5 }
+.capm-alpha { stroke: var(--r-zhang); stroke-width: 5 } .capm-alpha.neg { stroke: var(--zhusha) }
+.capm-cap { fill: var(--nijin); stroke: var(--mo); stroke-width: 1 } .capm-lamp { stroke: var(--mo); stroke-width: 1 } .capm-lamp.on { stroke: var(--nijin); stroke-width: 3 }
+.capm-rib { fill: none; stroke: var(--yuebai-hi); opacity: .6 }
+.capm-noise { stroke: var(--mo-2); opacity: .25 } .capm-dot { stroke: var(--yuebai-hi); stroke-width: 1 }

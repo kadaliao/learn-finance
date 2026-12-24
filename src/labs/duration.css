@@ -1,0 +1,6 @@
+.duration-ruler { stroke: var(--mo-2) } .duration-rock { fill: var(--shilv); stroke: var(--nijin); stroke-width: 1.5 }
+.duration-string { stroke: var(--mo) } .duration-weight { fill: var(--shiqing); stroke: var(--mo) } .duration-weight.big { fill: var(--touqing); stroke: var(--nijin); stroke-width: 1.5 }
+.lab-stage text.duration-num { fill: var(--yuebai-hi); font-size: 14px }
+.duration-pole { fill: none; stroke: var(--zheshi); stroke-width: 9; stroke-linecap: round } .duration-pole.even { stroke: var(--nijin) } .duration-end { fill: var(--mo) }
+.duration-mark { fill: var(--nijin); stroke: var(--zheshi) }
+.duration-vein { fill: none; stroke: var(--nijin); opacity: .7 }

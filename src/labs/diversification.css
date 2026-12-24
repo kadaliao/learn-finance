@@ -1,0 +1,9 @@
+.diversification-water { fill: var(--shiqing); opacity: .42 }
+.diversification-bed { fill: var(--zheshi) }
+.diversification-curve { fill: none; stroke: var(--shiqing); stroke-width: 3 }
+.diversification-grid { stroke: var(--mo); stroke-width: 1; opacity: .12 }
+.diversification-hull { fill: var(--mo) } .diversification-sail { fill: var(--nijin); stroke: var(--mo) }
+.lab-stage text.diversification-onrock { fill: var(--yuebai-hi) } .lab-stage text.diversification-onwater { fill: var(--touqing) }
+.diversification-pole { stroke: var(--mo-2); stroke-width: 1 }
+.diversification-range { fill: var(--silv) } .diversification-range.gold { fill: var(--nijin); opacity: .55 }
+.diversification-buoy { fill: var(--shiqing); stroke: var(--yuebai-hi); stroke-width: 2 } .diversification-buoy.gold { fill: var(--nijin); stroke: var(--zheshi) }

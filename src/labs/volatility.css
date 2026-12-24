@@ -1,0 +1,10 @@
+.volatility-grid { stroke: var(--line); stroke-width: 1; opacity: .6 }
+.volatility-mid { stroke: var(--mo-2); stroke-width: 1; opacity: .6 }
+.volatility-band { fill: none; stroke: var(--nijin); stroke-width: 3 }
+.volatility-band.next { stroke-width: 2; stroke-dasharray: 2 6 }
+.volatility-bell { fill: none; stroke: var(--touqing); stroke-width: 1.5 }
+.volatility-gate { stroke: var(--touqing); stroke-width: 4 }
+.volatility-one { fill: none; stroke: var(--touqing); stroke-width: 2.2; stroke-linejoin: round }
+.volatility-head { fill: var(--nijin); stroke: var(--touqing); stroke-width: 2 }
+.volatility-drop { fill: var(--nijin); stroke: var(--touqing); stroke-width: 1 }
+.volatility-drop.out { fill: var(--zheshi) }

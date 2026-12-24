@@ -1,0 +1,12 @@
+.securitization-loan { fill: var(--shiqing) } .securitization-loan.bad { fill: var(--zhusha); opacity: .9 }
+.securitization-rock { fill: url(#securitization-g); stroke: var(--nijin); stroke-width: 1.2 } .securitization-basin { fill: var(--juan-light) }
+.securitization-water { fill: var(--shiqing) } .securitization-shine { stroke: var(--yuebai-hi); stroke-width: 2; opacity: .8 }
+.securitization-fall { fill: none; stroke: var(--shiqing); stroke-width: 12 } .securitization-foam { fill: none; stroke: var(--silv); stroke-width: 3; stroke-dasharray: 9 13 } 
+.lab-stage text.securitization-name { fill: var(--yuebai-hi); font-size: 15px } .lab-stage text.securitization-sub { fill: var(--yuebai-hi) } .lab-stage text.securitization-lost { fill: var(--zhusha); font-size: 14px }
+.securitization-zone { opacity: .16 } .securitization-zone.senior, .securitization-bin.senior { fill: var(--zhusha) } .securitization-zone.senior { opacity: .07 }
+.securitization-zone.mezz, .securitization-bin.mezz { fill: var(--zheshi) } .securitization-zone.equity, .securitization-bin.equity { fill: var(--shilv) }
+.securitization-axis { stroke: var(--mo-2) } .securitization-now { stroke: var(--touqing); stroke-width: 2.5; stroke-dasharray: 5 3 }
+.securitization-table { border-collapse: collapse; width: 100%; max-width: 560px } .securitization-table th { text-align: left; font-weight: 400; color: var(--mo-2); font-size: var(--fs-0) }
+.securitization-table th, .securitization-table td { padding: 6px 12px 6px 0; border-bottom: 1px solid var(--line) } .securitization-table .hurt { color: var(--zhusha) }
+.securitization-table i { display: inline-block; width: 11px; height: 11px; margin-right: 8px; background: var(--shilv) } .securitization-table i.mezz { background: var(--zheshi) } .securitization-table i.senior { background: var(--zhusha) }
+.lab-stage text.securitization-lost.wet { fill: var(--yuebai-hi) }
