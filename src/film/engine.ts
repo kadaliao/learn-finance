@@ -1,7 +1,8 @@
 // 时间轴：把一部片子、一组选择、一份配音清单摊成可以定位到任意一帧的计划。全是纯函数，浏览器和 node 脚本共用。
+import { placeCue } from './mix.ts'
 import type { Ask, Beat, Cue, Film, FrameCtx, Line, Sfx, VariantLines, Vars, VoiceManifest } from './types.ts'
 
-export const GAP = .28, LEAD = .35, PAD = .6, ASK_TAIL = .25, ASK_HOLD = 3, PICKED = 1.1
+export const GAP = .2, LEAD = .28, PAD = .45, ASK_TAIL = .25, ASK_HOLD = 3, PICKED = 1.1
 export const ENTER_DUR = { cut: 0, fade: .45, scroll: 1.05, ink: 1.1, fan: 1 } as const
 
 /** 没有配音时按字数估时长 */
@@ -64,7 +65,7 @@ export function buildPlan(film: Film, picks: Vars = {}, voice: VoiceManifest = {
     })
     const dur = isAsk(beat) ? t + ASK_TAIL : Math.max(beat.min ?? 0, lines.length ? t + (beat.pad ?? PAD) : beat.min ?? 4)
     const raw: Cue[] = typeof beat.cues === 'function' ? beat.cues(vars) : beat.cues ?? []
-    const cues = raw.map(c => ({ at: typeof c.at === 'number' ? c.at : (lp[c.at.line]?.at ?? 0) + (lp[c.at.line]?.dur ?? 0) * (c.at.f ?? 0) + (c.at.dt ?? 0), sfx: c.sfx, gain: c.gain ?? .6 }))
+    const cues = raw.map(c => ({ sfx: c.sfx, ...placeCue(typeof c.at === 'number' ? c.at : (lp[c.at.line]?.at ?? 0) + (lp[c.at.line]?.dur ?? 0) * (c.at.f ?? 0) + (c.at.dt ?? 0), c.gain ?? .6, lp) }))
     const out = { beat, index, start: T, dur, lines: lp, cues }
     T += dur; return out
   })

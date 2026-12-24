@@ -9,6 +9,12 @@ for (const [path, load] of Object.entries(mods)) { const name = path.split('/').
 
 export const FILM_IDS = Object.keys(byId)
 export const hasFilm = (id: string) => id in byId
+/** 封面静态图（scripts/film-poster.mjs 生成）。列表、占位用它，不必为了一张封面把影片模块、画布和人物大图都拉下来 */
+export const posterUrl = (id: string) => `${import.meta.env.BASE_URL}film/${id}/poster.webp`
+export interface Card { title: string; logline: string; sec: number }
+let cards: Promise<Record<string, Card>> | undefined
+/** 所有影片的片名、一句话、时长，一个小文件。也由 film-poster.mjs 生成 */
+export const loadCards = () => cards ??= fetch(`${import.meta.env.BASE_URL}film/cards.json`).then(r => r.ok ? r.json() : {}).catch(() => ({}))
 const cache = new Map<string, Promise<Film>>()
 export function loadFilm(id: string): Promise<Film> {
   let p = cache.get(id)

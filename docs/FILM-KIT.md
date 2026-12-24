@@ -12,13 +12,14 @@ export FILM_URL=http://localhost:<你的 dev 端口>   # 可选。指向自己�
 1. **读课文** `src/content/lessons/<river>/<id>.ts`，定下全片只用的那几个数，写成文件顶部的常量和函数。画面和台词都从它们来。
 2. **写台词**，建 `src/film/films/<river>/<id>.tsx`，每拍先放 `<Backdrop>` 加人物。文件放进去就自动注册，不用改别处。
 3. `node scripts/film-check.ts <id> --fast`：契约、分支、字数、念法。先把「错」清空。
-4. `node scripts/voice.ts <id>`：配音，约 40 句 2–4 分钟。**先配音再细调画面**：真实时长跟估算能差四成。只重录改过的句子。
+4. `node scripts/voice.ts <id>`：配音，约 40 句 2–4 分钟。每句录完自动听写一遍，念成外语或差太远的会自己重录；最后还标着「留着，要人听」的，改台词或写 `read`。**先配音再细调画面**：真实时长跟估算能差四成。只重录改过的句子。
 5. `node scripts/film-check.ts <id> --board` 看全片，`--strip <拍>` 看一拍的 12 个连续帧，`--frame <拍> --t 80%` 看大图。图在 `.shots/film/`，用 Read 看。**至少改三轮。**
 6. `--vars guess:9000,line:wait` 接在上面任何一条后面，看别的分支。每条分支都要看。
 7. `node scripts/film-check.ts <id>`：全查，含「字被切、被盖、叠在一起」（约 10 秒）。提醒逐条处理，处理不了的说明理由。
-8. `node scripts/voice.ts <id> --listen 10`：听写抽查，重点看数字。念错就写 `read`；念得怪用 `--redo <拍id#行号>`。
+8. `node scripts/voice.ts <id> --listen 10`：听写抽查，重点看数字（数字念错半句，自动核对不一定拦得住）。早先录的用 `--check` 补核对。念错就写 `read`；念得怪用 `--redo <拍id#行号>`。
 9. 浏览器打开 `/film.html?id=<id>`，从头播到尾，每个互动点亲手点。
 10. 要 mp4：`node scripts/film-render.mjs <id>` → `dist-video/<id>.mp4`。编剧不用跑，最后统一渲。
+11. 封面：`node scripts/film-poster.mjs` 把缺的和改过的一次做完（`public/film/<id>/poster.webp` 和片名清单 `public/film/cards.json`）。也是最后统一跑。取自影片的 `poster: { beat, t }`。
 
 ## 最短的一部
 
@@ -52,18 +53,19 @@ export default film
 ## 骨架
 
 - **一拍** = `shot`（演）或 `choose` / `dial` / `guess`（停下来等人）。每拍有 `id`（字母数字）、`lines`、`scene(c)`。
-- 可选：`enter` 转场 `cut` `fade`（默认）`scroll` 手卷横移 `ink` 墨晕 `fan` 开扇；`pad` 说完多停几秒（默认 .6）；`lead` 开口前空几秒；`cues` 音效；`min` 最短秒数。
+- 可选：`enter` 转场 `cut` `fade`（默认）`scroll` 手卷横移 `ink` 墨晕 `fan` 开扇；`pad` 说完多停几秒（默认 .45，没有动作要演完就别加）；`lead` 开口前空几秒；`cues` 音效；`min` 最短秒数。
 - **scene 是纯函数**：同一个 `c` 永远画出同一帧。不许 `Math.random`、`useState` 动画、计时器；要随机用 `hash(i)`。
 - `c.t` 本镜秒数，`c.dur` 总长，`c.vars.<互动点id>` 选了什么（互动点里是正在拨的实时值；`choose` 没选时是 `''`）。
 - **卡台词用 `c.at(i, f)`**：第 i 句念到 f 成（0..1）是第几秒。不要写死「第 3.4 秒」，配音一换就错位。`c.said(i)`、`c.since(i)`、`c.who` 也有。
 - **动画**：`ramp(c.t, 起, 止, E.out)` 得 0→1；`track(c.t, [[秒, 值, 缓动?], …])` 走关键帧。缓动 `E.lin in out io back drop`。`sway` 晃，`pulse` 闪一下。
 - **分支台词**：`lines: { by: '互动点id', cases: {…}, fallback: [] }`。choose 的键是选项 id；guess 自动有 `low / near / high`；dial 要自己写 `bands`。
-- **音效** `cues: [{ at: 1.2, sfx: 'coin' }, { at: { line: 0, f: .6 }, sfx: 'gong', gain: .4 }]`。有 coin coins page stamp drum pluck sweep gong water wood whoosh drop。
-- **垫乐** `music`：`yuan` 舒缓，`xing` 有脚步，`you` 幽暗。
+- **音效** `cues: [{ at: 1.2, sfx: 'coin' }, { at: { line: 0, f: .6 }, sfx: 'gong', gain: .4 }]`。有 coin coins page stamp drum pluck sweep gong water wood whoosh drop。撞上句首句尾会自动挪开一点，压在话里会自动轻一些；`water`（5 秒）和 `sweep`、`gong` 自带淡入淡出。一镜一两个就够。
+- **垫乐** `music`：`yuan` 舒缓，`xing` 有脚步，`you` 幽暗。有人说话时自动压低，说完慢慢抬回，不用管音量。规矩在 `src/film/mix.ts`，网页和 mp4 用同一份。
+- **量声音**：`node scripts/film-mix.ts <id>` 列出每句比垫乐响多少（要 ≥18 LU）、哪里空了超过 1.5 秒。互动点后面的空白是等人，正常。
 
 ### 台词
 `{ who, text, read?, style?, rest? }`。`text` 是字幕，**不能有数字、字母、% 和运算符**，有就在 `read` 里写念法：`text: '年利 8%'`, `read: '年利百分之八'`。
-`style` 是一小段英文语气，接在角色基调后面，写情绪（`sinking feeling`），别写 `slow`、`whisper`、`conspiratorial`，会拖到两倍长。`rest` 是说完多停几秒，`-.2` 是抢话。
+`style` 是一小段英文语气，接在角色基调后面，写情绪（`sinking feeling`），别写 `slow`、`whisper`、`conspiratorial`，会拖到两倍长。各人语速在 `cast.ts` 的 `pace`（每秒几个字），录慢了会自动加快，不用在 `style` 里催。`rest` 是说完多停几秒，`-.2` 是抢话。
 多音字、生僻词先换个说法，换不了再用 `read` 写同音字。
 
 ## 人物
@@ -73,11 +75,11 @@ export default film
 
 | 人 | 天生朝向 | 姿势（手在哪） |
 |---|---|---|
-| aman 阿满 | 右 | `proud` 撑伞叉腰（握伞柄）　`think` 托腮看一枚钱（捏钱的手）　`shock` 摊手（前伸的手）　`cheer` 振臂（举高的拳） |
-| laozhou 老周 | 左 | `write` 执笔持账本（笔）　`abacus` 拨算盘（算盘）　`sigh` 拢袖（袖口） |
-| azhou 阿舟 | 右 | `look` 远望扶桨（桨）　`carry` 抱一摞伞（伞）　`muse` 抱臂（臂弯） |
-| qianpo 钱婆婆 | 左 | `weigh` 提秤（秤）　`invite` 伸手请（掌心） |
-| husan 胡三 | 左 | `hype` 举扇嚷嚷（扇）　`panic` 抱头掉帽（头顶） |
+| aman 阿满 | 右 | `proud` 撑伞叉腰（握伞柄）　`think` 托腮看一枚钱（捏钱的手）　`shock` 摊手（前伸的手）　`cheer` 振臂（举高的拳）　`point` 叉腰指点（指尖）　`work` 低头糊伞（伞骨）　`doubt` 抱臂皱眉（臂弯）　`regret` 低头绞围裙（手） |
+| laozhou 老周 | 左 | `write` 执笔持账本（笔）　`abacus` 拨算盘（算盘）　`sigh` 拢袖（袖口）　`laugh` 捋须大笑（胡子）　`wait` 竖一指「且慢」（指尖） |
+| azhou 阿舟 | 右 | `look` 远望扶桨（桨）　`carry` 抱一摞伞（伞）　`muse` 抱臂（臂弯）　`hail` 挥臂招呼（举高的手）　`oops` 挠头苦笑（摊开的手） |
+| qianpo 钱婆婆 | 左 | `weigh` 提秤（秤）　`invite` 伸手请（掌心）　`stern` 拢袖冷眼（袖口）　`giggle` 掩口偷笑（捏的钱） |
+| husan 胡三 | 左 | `hype` 举扇嚷嚷（扇）　`panic` 抱头掉帽（头顶）　`smug` 抱臂斜眼（臂弯）　`whisper` 弯腰凑近（扇）　`broke` 拎空钱袋（钱袋） |
 
 - 面对面站：左边的人朝右，右边的人朝左。朝向不对写 `face="L"`。
 - 往手里塞东西：`const [hx, hy] = spot('qianpo', 'invite', 'hand', { x, y, h })`，和 Actor 用同一组 x y h；翻了面也要传 `face`。`'head'` 是脸，推镜头用。

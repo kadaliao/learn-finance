@@ -1,5 +1,6 @@
 // 放映机：掌握「演到第几拍第几秒」，以台词音频为主时钟。不含任何界面。
-import { PICKED, allLines, buildPlan, captionAt, isAsk, locate, type Plan } from './engine.ts'
+import { PICKED, allLines, buildPlan, isAsk, locate, type Plan } from './engine.ts'
+import { ASK_SFX, ducked, talkOf, type Talk } from './mix.ts'
 import { FilmSound, isWarm, warm } from './sound.ts'
 import type { Ask, Film, Vars, VoiceManifest } from './types.ts'
 
@@ -7,14 +8,15 @@ export class Playhead {
   plan: Plan; index = 0; t = 0; picks: Vars = {}; live?: number | string; picked = -1
   playing = false; started = false; ended = false; rate = 1; readonly sound = new FilmSound()
   private voice: VoiceManifest = {}; private subs = new Set<() => void>(); private raf = 0; private last = 0; private stall = 0; private v = 0
+  private talk: Talk = []; private waited = 0
   readonly film: Film; private onEnd?: () => void
-  constructor(film: Film, onEnd?: () => void) { this.film = film; this.onEnd = onEnd; this.plan = buildPlan(film) }
+  constructor(film: Film, onEnd?: () => void) { this.film = film; this.onEnd = onEnd; this.plan = buildPlan(film); this.talk = talkOf(this.plan) }
 
   subscribe = (f: () => void) => { this.subs.add(f); return () => { this.subs.delete(f) } }
   version = () => this.v
   private emit() { this.v++; this.subs.forEach(f => f()) }
   setVoice(v: VoiceManifest) { this.voice = v; this.replan(); this.warmAround() }
-  private replan() { this.plan = buildPlan(this.film, this.picks, this.voice); this.emit() }
+  private replan() { this.plan = buildPlan(this.film, this.picks, this.voice); this.talk = talkOf(this.plan); this.emit() }
   get beat() { return this.plan.beats[this.index] }
   get ask(): Ask | undefined { return isAsk(this.beat.beat) ? this.beat.beat : undefined }
   /** 停在互动点上，等人动手 */
@@ -39,7 +41,7 @@ export class Playhead {
   /** 定下来。画面给一下反馈，再接着演 */
   pick(v: number | string) {
     const a = this.ask; if (!a || this.picked >= 0) return
-    this.picks = { ...this.picks, [a.id]: v }; this.live = v; this.picked = 0; this.replan(); this.sound.unlock(this.film.music ?? 'yuan'); this.sound.sfx('pluck', .7); this.warmAround(); if (!this.playing) this.play()
+    this.picks = { ...this.picks, [a.id]: v }; this.live = v; this.picked = 0; this.replan(); this.sound.unlock(this.film.music ?? 'yuan'); this.sound.sfx('pluck', ASK_SFX.pick); this.warmAround(); if (!this.playing) this.play()
   }
   /** 互动点上画面该用的值：正在拨的 > 上次选的 > 起点（选择题还没选是空） */
   get shown(): number | string | undefined { const a = this.ask; return !a ? undefined : this.live ?? this.picks[a.id] ?? (a.kind === 'choose' ? '' : a.start) }
@@ -57,16 +59,16 @@ export class Playhead {
     const dt = Math.min(.1, Math.max(0, (now - this.last) / 1000)); this.last = now
     const before = this.t, b = this.beat
     if (this.waiting) {
-      if (this.t === before && this.picked < 0 && this.live === undefined && this.picks[this.ask!.id] === undefined && this.t < b.dur + .001) this.sound.sfx('drop', .5)
-      this.t += dt; this.sound.setBed(true, false)
+      if (this.t === before && this.picked < 0 && this.live === undefined && this.picks[this.ask!.id] === undefined && this.t < b.dur + .001) this.sound.sfx('drop', ASK_SFX.stop)
+      this.t += dt; this.waited += dt; this.sound.setBed(true, this.waited < .3)
       if (this.picked >= 0 && (this.picked += dt) > PICKED) this.next()
     } else {
-      const heard = this.syncSound(), l = b.lines.find(x => this.t >= x.at && this.t < x.at + x.dur - .02)
+      this.waited = 0; const heard = this.syncSound(), l = b.lines.find(x => this.t >= x.at && this.t < x.at + x.dur - .02)
       if (heard !== undefined) { this.stall = 0; this.t = heard > this.t - .5 ? Math.max(this.t, heard) : this.t }
       else if (l?.file && this.t < l.at + l.dur - .12 && this.stall < 1.5) this.stall += dt // 声音还没到，等它一下，但不死等
       else this.t += dt * this.rate
       for (const c of b.cues) if (c.at >= before && c.at < this.t) this.sound.sfx(c.sfx, c.gain)
-      this.sound.setBed(true, !!captionAt(b, this.t))
+      this.sound.setBed(true, ducked(this.talk, b.start + this.t))
       if (this.t >= b.dur && !isAsk(b.beat)) this.next()
     }
     this.emit()

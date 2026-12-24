@@ -71,5 +71,13 @@
 }
 }
 @media (max-height: 460px) and (orientation: landscape) { .film .film-opts button, .film .film-ok { font-size: 15px; padding: .3em .9em; min-height: 42px } .film-ask { width: 92cqw; gap: 6px } .film-desk.ask { padding: 14px 2cqw 6px } .film-q { font-size: 16px } .film-dial output { font-size: 20px } .film { max-width: calc((100svh - 46px) * 16 / 9) } .film-bar { height: 44px } .film.full .film-view { width: min(100vw, (100dvh - 44px) * 16 / 9) } }
+/* 竖屏第一次看：提示横过来；锁不了横屏时把整个播放器转 90 度 */
+.film-turn { display: flex; align-items: center; gap: 8px; margin: 0; padding: 0 6px 0 14px; min-height: 48px; font-size: 15px; color: #d9cda9; background: #12303f } .film-turn span { flex: 1 }
+.film .film-turn button { min-width: 44px; min-height: 44px; display: grid; place-items: center } .film .film-turn .go { min-height: 34px; padding: 0 14px; font: 400 16px/1 var(--font-display); color: var(--mo); background: #ecd9ae }
+@media (orientation: portrait) {
+  .film.full.turn { inset: 0 auto auto 100vw; width: 100dvh; height: 100vw; transform: rotate(90deg); transform-origin: 0 0; touch-action: none }
+  .film.full.turn .film-view { width: min(100dvh, (100vw - 44px) * 16 / 9) } .turn .film-bar { height: 44px } .turn .film-dial input { touch-action: none }
+  .turn .film-opts button, .turn .film-ok { font-size: 15px !important; padding: .3em .9em !important; min-height: 42px !important } .turn .film-ask { width: 92cqw; gap: 6px } .turn .film-desk.ask { padding: 14px 2cqw 6px } .turn .film-q { font-size: 16px } .turn .film-dial output { font-size: 20px }
+}
 /* 导出、定格时用：舞台铺满视口 */
 .film.film-still { max-width: none; position: relative }

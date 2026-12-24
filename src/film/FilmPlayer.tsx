@@ -12,13 +12,15 @@ export interface FilmPlayerProps {
   /** 片尾「去试水」。不给就跳 #/n/<id>/trial */ onTrial?(): void
 }
 const RATES = [.75, 1, 1.25, 1.5]
-const pref = { get(): { cc?: boolean; mute?: boolean; rate?: number } { try { return JSON.parse(localStorage.getItem('quanmai-film') ?? '{}') } catch { return {} } }, set(p: object) { try { localStorage.setItem('quanmai-film', JSON.stringify({ ...pref.get(), ...p })) } catch { /* 隐私模式 */ } } }
+const pref = { get(): { cc?: boolean; mute?: boolean; rate?: number; turn?: boolean } { try { return JSON.parse(localStorage.getItem('quanmai-film') ?? '{}') } catch { return {} } }, set(p: object) { try { localStorage.setItem('quanmai-film', JSON.stringify({ ...pref.get(), ...p })) } catch { /* 隐私模式 */ } } }
+/** 竖着拿的手机：画面只有巴掌宽，小字看不清 */
+const upright = () => matchMedia('(orientation: portrait) and (pointer: coarse)').matches
 const mm = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`
 const useReduced = () => useSyncExternalStore(f => { const m = matchMedia('(prefers-reduced-motion: reduce)'); m.addEventListener('change', f); return () => m.removeEventListener('change', f) }, () => matchMedia('(prefers-reduced-motion: reduce)').matches)
 
 export default function FilmPlayer({ film, onEnd, autoPlay, onJump, onTrial }: FilmPlayerProps) {
   const root = useRef<HTMLDivElement>(null), end = useRef(onEnd); end.current = onEnd
-  const [ph, setPh] = useState<Playhead>(), [cc, setCc] = useState(() => pref.get().cc ?? true), [mute, setMute] = useState(() => pref.get().mute ?? false), [full, setFull] = useState(false)
+  const [ph, setPh] = useState<Playhead>(), [cc, setCc] = useState(() => pref.get().cc ?? true), [mute, setMute] = useState(() => pref.get().mute ?? false), [full, setFull] = useState(false), [turn, setTurn] = useState(false), [hint, setHint] = useState(() => !pref.get().turn && upright() && innerWidth < 620)
   const reduced = useReduced()
   useEffect(() => {
     const p = new Playhead(film, () => end.current?.()); p.rate = pref.get().rate ?? 1; p.sound.setMuted(pref.get().mute ?? false); setPh(p)
@@ -33,9 +35,14 @@ export default function FilmPlayer({ film, onEnd, autoPlay, onJump, onTrial }: F
   useEffect(() => { const f = () => { if (!document.fullscreenElement) setFull(false) }; document.addEventListener('fullscreenchange', f); return () => document.removeEventListener('fullscreenchange', f) }, [])
   const toggleFull = useCallback(() => setFull(on => {
     const el = root.current as (HTMLDivElement & { requestFullscreen?: () => Promise<void> }) | null
-    if (on) { if (document.fullscreenElement) void document.exitFullscreen() } else el?.requestFullscreen?.().catch(() => {}) // iPhone 没有这个接口，就靠 .full 铺满视口
-    return !on
+    if (on) { if (document.fullscreenElement) void document.exitFullscreen(); setTurn(false); return false }
+    // 竖着拿的手机：能锁横屏就锁；锁不了（iPhone 没有这些接口）就把画面自己转 90 度铺满。手机真横过来时样式里会自动转正。
+    // 这时全屏的是整个页面：浏览器不许给全屏的那个元素加旋转
+    const lie = upright(), lock = () => (screen.orientation as ScreenOrientation & { lock?: (o: string) => Promise<void> } | undefined)?.lock?.('landscape')
+    void (async () => { try { await (lie ? document.documentElement : el)?.requestFullscreen?.() } catch { /* 靠 .full 铺满视口 */ } if (!lie) return; try { const l = lock(); if (!l) throw 0; await l } catch { setTurn(true) } })()
+    return true
   }), [])
+  const seen = !!ph && hint; useEffect(() => { if (seen) pref.set({ turn: true }) }, [seen])
   if (!ph) return <div className="film"><div className="film-view"><div className="film-stage" /></div></div>
 
   const key = (e: KeyboardEvent) => {
@@ -54,8 +61,9 @@ export default function FilmPlayer({ film, onEnd, autoPlay, onJump, onTrial }: F
     else return
     e.preventDefault(); e.stopPropagation()
   }
-  return <div ref={root} className={`film${full ? ' full' : ''}`} tabIndex={0} role="group" aria-label={`影片：${film.title}`} onKeyDown={key}>
+  return <div ref={root} className={`film${full ? ' full' : ''}${full && turn ? ' turn' : ''}`} tabIndex={0} role="group" aria-label={`影片：${film.title}`} onKeyDown={key}>
     <Screen ph={ph} cc={cc} reduced={reduced} onStart={() => { ph.play(); root.current?.focus({ preventScroll: true }) }} onJump={onJump} onTrial={onTrial} />
+    {hint && !full && <p className="film-turn"><Icon n="turn" /><span>横过来看更清楚</span><button className="go" onClick={() => { setHint(false); toggleFull() }}>横屏铺满</button><button aria-label="关掉提示" onClick={() => setHint(false)}><Icon n="close" /></button></p>}
     <Bar ph={ph} cc={cc} setCc={setCc} mute={mute} setMute={setMute} full={full} toggleFull={toggleFull} />
   </div>
 }
@@ -101,7 +109,7 @@ export function AskPanel({ ph, ask, count }: { ph: Pick<Playhead, 'shown' | 'pic
 function Bar({ ph, cc, setCc, mute, setMute, full, toggleFull }: { ph: Playhead; cc: boolean; setCc(f: (x: boolean) => boolean): void; mute: boolean; setMute(f: (x: boolean) => boolean): void; full: boolean; toggleFull(): void }) {
   useTick(ph)
   const line = useRef<HTMLDivElement>(null), drag = useRef(false), was = useRef(false), total = ph.plan.total, p = ph.started ? ph.time / total : 0
-  const go = (e: PointerEvent) => { const r = line.current!.getBoundingClientRect(); ph.seek(Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * total) }
+  const go = (e: PointerEvent) => { const r = line.current!.getBoundingClientRect(), lie = r.height > r.width; ph.seek(Math.max(0, Math.min(1, lie ? (e.clientY - r.top) / r.height : (e.clientX - r.left) / r.width)) * total) }
   const asks = useMemo(() => ph.plan.beats.filter(b => isAsk(b.beat)), [ph.plan])
   return <div className="film-bar">
     <button onClick={() => ph.toggle()} aria-label={ph.playing ? '停' : '放'}><Icon n={ph.playing ? 'pause' : 'play'} /></button>
@@ -119,5 +127,5 @@ function Bar({ ph, cc, setCc, mute, setMute, full, toggleFull }: { ph: Playhead;
     <button aria-label={full ? '退出全屏' : '全屏'} onClick={toggleFull}><Icon n={full ? 'small' : 'full'} /></button>
   </div>
 }
-const PATHS = { play: 'M7 4.5v15l12.5-7.5z', pause: 'M7 5h3.6v14H7zM13.6 5h3.6v14h-3.6z', sound: 'M4 9.5v5h3.5L12 19V5L7.5 9.5zM15 9q2.4 3 0 6M17.6 6.4q4.6 5.6 0 11.2', mute: 'M4 9.5v5h3.5L12 19V5L7.5 9.5zM15.5 9.5l5 5m0-5l-5 5', full: 'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5', small: 'M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5' }
+const PATHS = { play: 'M7 4.5v15l12.5-7.5z', pause: 'M7 5h3.6v14H7zM13.6 5h3.6v14h-3.6z', sound: 'M4 9.5v5h3.5L12 19V5L7.5 9.5zM15 9q2.4 3 0 6M17.6 6.4q4.6 5.6 0 11.2', mute: 'M4 9.5v5h3.5L12 19V5L7.5 9.5zM15.5 9.5l5 5m0-5l-5 5', full: 'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5', turn: 'M8 3h8v12H8zM4 12v6q0 3 3 3h4m0 0l-2.4-2.4M11 21l-2.4 2.4', close: 'M6 6l12 12M18 6L6 18', small: 'M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5' }
 const Icon = ({ n }: { n: keyof typeof PATHS }) => <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden fill={n === 'play' || n === 'pause' ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" strokeLinecap="round"><path d={PATHS[n]} /></svg>

@@ -30,7 +30,7 @@ const film: Film = {
   beats: [
     {
       kind: 'shot', id: 'coin', enter: 'cut', lead: 1.5, pad: .35, cues: [{ at: .95, sfx: 'coin', gain: .9 }],
-      lines: [{ who: 'aman', text: '咦，旧伞里掉出一枚钱。写的是……货泉？', style: 'curious, reading slowly at the end' }],
+      lines: [{ who: 'aman', text: '咦，旧伞里掉出一枚钱。写的是……货泉？', style: 'curious, natural pace' }],
       scene: c => {
         const y = track(c.t, [[0, -260], [.95, 390, E.in], [1.2, 330, E.out], [1.45, 390, E.in]]), spin = c.t < 1.45 ? Math.cos(c.t * 11) : 1, z = c.t > c.at(0, .9)
         return <Cam c={c} path={[[0, 800, 450, 1], [1.5, 800, 450, 1], [c.dur, 860, 410, 1.26]]}>
@@ -55,7 +55,7 @@ const film: Film = {
       </Cam> },
     },
     {
-      kind: 'shot', id: 'water', enter: 'ink', pad: .7, cues: [{ at: .3, sfx: 'water', gain: .8 }, { at: { line: 0, dt: 1.4 }, sfx: 'sweep', gain: .4 }],
+      kind: 'shot', id: 'water', enter: 'ink', pad: .5, cues: [{ at: .3, sfx: 'water', gain: .8 }, { at: { line: 0, dt: 1.4 }, sfx: 'sweep', gain: .4 }],
       lines: [{ who: 'narrator', text: '因为它跟水一个脾气：从高处来，往低处去。流到哪儿，哪儿就活了。' }],
       scene: c => { const river = COVER.map(([x, y]) => onScene('cover', x, y)), p = ramp(c.t, .9, c.dur - 1.6, E.io)
         return <Cam c={c} path={[[0, 215, 210, 2.3], [1.2, 215, 230, 2.2], [c.dur - 1.4, 760, 520, 1.45], [c.dur, 800, 450, 1]]}>

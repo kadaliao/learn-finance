@@ -3,6 +3,7 @@
 //   ?id=compound&beat=3&t=2.5    定格到某一拍（beat 可以是序号或 id）第几秒；t 可写成 50%
 //   &vars=ask1:580,ask2:up       指定选择
 //   ?id=compound&board=1         故事板；&beat=3&n=12 是某一拍的连续帧
+//   ?id=compound&poster=1        封面那一帧，不带字幕（film-poster.mjs 用）
 //   ?id=compound&render=1        导出用：window.__film.seek(秒) 逐帧定格
 import { StrictMode, useEffect, useState, type CSSProperties, type ReactNode } from 'react'
 import { createRoot } from 'react-dom/client'
@@ -12,7 +13,8 @@ import '@fontsource-variable/noto-sans-sc'
 import '../styles/tokens.css'
 import FilmPlayer, { AskPanel } from './FilmPlayer.tsx'
 import { CAST } from './cast.ts'
-import { ASK_HOLD, PICKED, buildPlan, captionAt, isAsk, type Plan } from './engine.ts'
+import { ASK_HOLD, buildPlan, captionAt, isAsk, type Plan } from './engine.ts'
+import { trackOf } from './mix.ts'
 import { FILM_IDS, loadFilm } from './registry.ts'
 import { Stage } from './Stage.tsx'
 import { auditText } from './audit.ts'
@@ -60,17 +62,15 @@ async function main() {
       return out }
     root.render(<Still plan={plan} index={0} t={0} />); await tick(); await settle(); document.body.dataset.ready = '1'; return
   }
+  if (q.has('poster')) {
+    const i = Math.max(0, film.beats.findIndex(b => b.id === film.poster?.beat)); document.body.dataset.card = JSON.stringify({ title: film.title, logline: film.logline, sec: Math.round(plan.total) })
+    return frame(<div className="film film-still"><Stage plan={plan} index={i} t={film.poster?.t ?? plan.beats[i].dur / 2} reduced /></div>)
+  }
   if (q.has('render')) {
     // 成片时间轴：互动点后面插入 hold + 反馈
-    const hold = +(q.get('hold') ?? ASK_HOLD), segs = plan.beats.map(b => ({ b, dur: b.dur + (isAsk(b.beat) ? hold + PICKED : 0) })), starts: number[] = []
-    let T = 0; for (const s of segs) { starts.push(T); T += s.dur }
-    const draw = (at: number) => { const i = Math.max(0, starts.findLastIndex(s => s <= at + 1e-6)), t = Math.min(at - starts[i], segs[i].dur), b = plan.beats[i]; flushSync(() => root.render(<Still plan={plan} index={i} t={Math.min(t, b.dur)} waited={isAsk(b.beat) && t >= b.dur ? t - b.dur : -1} hold={hold} />)) }
-    ;(window as unknown as { __film: unknown }).__film = {
-      total: T, music: film.music ?? 'yuan', title: film.title,
-      audio: segs.flatMap((s, i) => s.b.lines.map(l => ({ file: l.file, at: starts[i] + l.at, dur: l.dur }))),
-      cues: segs.flatMap((s, i) => [...s.b.cues.map(c => ({ ...c, at: starts[i] + c.at })), ...(isAsk(s.b.beat) ? [{ sfx: 'drop', gain: .5, at: starts[i] + s.b.dur }, { sfx: 'pluck', gain: .7, at: starts[i] + s.b.dur + hold }] : [])]),
-      async seek(at: number) { draw(at); await settle() },
-    }
+    const hold = +(q.get('hold') ?? ASK_HOLD), tr = trackOf(plan, hold)
+    const draw = (at: number) => { const i = Math.max(0, tr.starts.findLastIndex(s => s <= at + 1e-6)), t = Math.min(at - tr.starts[i], tr.durs[i]), b = plan.beats[i]; flushSync(() => root.render(<Still plan={plan} index={i} t={Math.min(t, b.dur)} waited={isAsk(b.beat) && t >= b.dur ? t - b.dur : -1} hold={hold} />)) }
+    ;(window as unknown as { __film: unknown }).__film = { ...tr, music: film.music ?? 'yuan', title: film.title, async seek(at: number) { draw(at); await settle() } }
     draw(0); await settle(); document.body.dataset.ready = '1'; return
   }
   if (q.has('board') || q.has('cells')) {

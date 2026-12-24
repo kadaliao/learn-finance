@@ -1,4 +1,5 @@
 // 影片的声音：台词用 <audio>（变速不变调），垫乐和音效用 WebAudio（手机上也能调音量）。
+import { BED, TAU } from './mix.ts'
 import type { Sfx } from './types.ts'
 
 const base = import.meta.env.BASE_URL + 'film/'
@@ -51,11 +52,9 @@ export class FilmSound {
     if (!this.ac || !this.bed || playing === this.playing && talking === this.duck) return
     if (playing && !this.bedSrc) { const src = this.bedSrc = this.ac.createBufferSource(); src.loop = true; void this.buf(`music/bed-${this.music}.mp3`).then(b => { if (!b || this.dead) return; src.buffer = b; src.connect(this.bed!); src.start() }) }
     this.playing = playing; this.duck = talking
-    this.bed.gain.setTargetAtTime(!playing ? 0 : talking ? BED.duck : BED.open, this.ac.currentTime, talking ? .18 : .6)
+    this.bed.gain.setTargetAtTime(!playing ? 0 : talking ? BED.duck : BED.open, this.ac.currentTime, !playing ? TAU.stop : talking ? TAU.down : TAU.up)
   }
   sfx(n: Sfx, gain = .6) { if (!this.ac) return; const at = this.ac.currentTime; void this.buf(`music/sfx-${n}.mp3`).then(b => { if (!b || this.dead || this.ac!.currentTime - at > .5) return; const s = this.ac!.createBufferSource(), g = this.ac!.createGain(); g.gain.value = gain; s.buffer = b; s.connect(g).connect(this.out!); s.start() }) }
   destroy() { this.dead = true; this.els.forEach(a => { a.pause(); a.removeAttribute('src') }); void this.ac?.close() }
 }
-/** 垫乐音量，导出视频的脚本也用这两个数 */
-export const BED = { open: .42, duck: .13 }
 const SILENCE = 'data:audio/wav;base64,UklGRigAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQQAAACAgICA'

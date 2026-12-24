@@ -60,7 +60,7 @@ const film: Film = {
     },
     {
       kind: 'shot', id: 'slip', cues: [{ at: 0, sfx: 'page' }],
-      lines: [{ who: 'laozhou', text: '年利八厘，就是百分之八。要是利滚利，滚了六十年……', style: 'savoring it, trailing off' }],
+      lines: [{ who: 'laozhou', text: '年利八厘，就是百分之八。要是利滚利，滚了六十年……', style: 'teasing, trailing off' }],
       scene: c => <Cam c={c} path={[[0, 800, 450, 1], [c.dur, 700, 430, 1.1]]}>
         <Backdrop set="shop" soft={1} dim={.25} />
         <Actor c={c} who="laozhou" pose="abacus" x={1190} y={1250} h={1130} shadow={false} />
@@ -99,7 +99,7 @@ const film: Film = {
       },
     },
     {
-      kind: 'shot', id: 'snow', enter: 'fade', pad: 1.4, cues: [{ at: { line: 1, f: .06 }, sfx: 'coin' }, { at: { line: 1, f: .34 }, sfx: 'coin' }, { at: { line: 1, f: .8 }, sfx: 'coins' }, { at: { line: 2, dt: 0 }, sfx: 'gong', gain: .5 }],
+      kind: 'shot', id: 'snow', enter: 'fade', pad: .9, cues: [{ at: { line: 1, f: .06 }, sfx: 'coin' }, { at: { line: 1, f: .34 }, sfx: 'coin' }, { at: { line: 1, f: .8 }, sfx: 'coins' }, { at: { line: 2, dt: 0 }, sfx: 'gong', gain: .5 }],
       lines: { by: 'guess', cases: {
         low: snow('你猜少啦。看好了。'), near: snow('哟，行家。看好了。'), high: snow('没那么夸张。看好了。'),
       }, fallback: snow('看好了。') },
@@ -221,7 +221,7 @@ const film: Film = {
       </Cam> },
     },
     {
-      kind: 'shot', id: 'read', cues: [{ at: { line: 1, dt: 0 }, sfx: 'stamp', gain: .8 }], pad: 1,
+      kind: 'shot', id: 'read', cues: [{ at: { line: 1, dt: 0 }, sfx: 'stamp', gain: .8 }], pad: .7,
       lines: { by: 'line', cases: {
         rate: read('减一厘？那也还得五千八。'), simple: read('好眼力。只算本钱的利息。'), wait: read('多滚一年，更多了，一万零九百多。'),
       }, fallback: read('来，看看。') },
@@ -237,7 +237,7 @@ const film: Film = {
       },
     },
     {
-      kind: 'shot', id: 'end', enter: 'scroll', pad: 2, cues: [{ at: { line: 2, dt: .6 }, sfx: 'pluck' }],
+      kind: 'shot', id: 'end', enter: 'scroll', pad: 1.6, cues: [{ at: { line: 2, dt: .6 }, sfx: 'pluck' }],
       lines: [
         { who: 'narrator', text: '四个字，值九千五百多块。', rest: .3 },
         { who: 'qianpo', text: '你铺子新借的那笔，一年结一回息，还是一月结一回？', style: 'over her shoulder, sly' },
@@ -256,7 +256,7 @@ const film: Film = {
   ],
 }
 function snow(first: string): import('../../kit/index.ts').Line[] {
-  return [{ who: 'laozhou', text: first }, { who: 'narrator', text: '第一年，八块。第二年，那八块也跟着生利息。一年叠一年……' }, { who: 'laozhou', text: '一万零一百二十六。', style: 'matter-of-fact, brisk' }]
+  return [{ who: 'laozhou', text: first }, { who: 'narrator', text: '第一年，八块。第二年，那八块也跟着生利息。一年叠一年……' }, { who: 'laozhou', text: '一万零一百二十六。', style: 'in Mandarin Chinese, matter-of-fact' }]
 }
 function read(first: string): import('../../kit/index.ts').Line[] {
   return [{ who: 'laozhou', text: first }, { who: 'laozhou', text: '好在写的是：息不滚本。', style: 'relieved, a small smile' }, { who: 'aman', text: '五百八！我还得起！', style: 'huge relief' }]

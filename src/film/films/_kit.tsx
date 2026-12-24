@@ -8,7 +8,7 @@ const shot = (id: string, scene: Film['beats'][number]['scene'], cap: string) =>
 
 const film: Film = {
   id: '_kit', title: '工具箱样张', logline: '给编剧抄的', beats: [
-    shot('cast', c => <g><Backdrop set="silk" />{all.map(([who, pose], i) => { const x = 130 + i % 7 * 224, y = i < 7 ? 420 : 830, o = { x, y, h: 340 }, [hx, hy] = spot(who, pose as never, 'hand', o)
+    shot('cast', c => <g><Backdrop set="silk" />{all.map(([who, pose], i) => { const x = 100 + i % 9 * 175, y = 280 + Math.floor(i / 9) * 270, o = { x, y, h: 225 }, [hx, hy] = spot(who, pose as never, 'hand', o)
       return <g key={who + pose}><Actor c={c} who={who} pose={pose as never} {...o} /><circle cx={hx} cy={hy} r="9" fill="none" stroke={C.zhusha} strokeWidth="4" /><T x={x} y={y + 28} size={24} halo>{`${CN[who]} ${pose}`}</T></g> })}</g>, '全部姿势，红圈是手'),
     shot('props', () => <g><Backdrop set="silk" />{NAMES.map((n, i) => { const x = 90 + i % 10 * 158, y = 240 + Math.floor(i / 10) * 280; return <g key={n}><Prop name={n} x={x} y={y} h={n.startsWith('m') ? 90 : 170} o={1} /><T x={x} y={y + 34} size={24}>{n}</T></g> })}</g>, '画好的器物'),
     shot('money', c => <Cam c={c} path={[[0, 800, 450, 1], [c.dur, 800, 450, 1.04]]}><Backdrop set="bank" />
