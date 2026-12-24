@@ -1,7 +1,7 @@
-import { memo, type ReactNode } from 'react'
+import { memo, useId, type ReactNode } from 'react'
 import type { FrameCtx } from '../types.ts'
 import { T, VT, artInfo, artUrl, useEnv } from './stage.tsx'
-import { Shadow } from './actor.tsx'
+import { Actor, Shadow, spot, type Folk, type PoseOf, type Who } from './actor.tsx'
 import { Clip } from './brush.tsx'
 import { C, E, clamp, hash, lerp, ramp, sway } from './time.ts'
 
@@ -106,18 +106,47 @@ export function Tag({ x, y, children, size = 38, w, to, color = C.mo, bg = '#f0e
     <path d={`M${x - W / 2 + 2} ${y - H / 2}L${x + W / 2 - 1} ${y - H / 2 + 2}L${x + W / 2 + 1} ${y + H / 2 - 1}L${x - W / 2} ${y + H / 2 + 1}Z`} fill={bg} stroke={color} strokeWidth="2.5" /><T x={x} y={y + size * .36} size={size} color={color}>{children}</T></g>
 }
 
+/** 圆框里的半身像：谁欠谁、谁给谁钱的关系图上用。(x,y) 是圆心 */
+export function Face<W extends Who | Folk>({ c, who, pose, x, y, r = 90, face, ring = C.nijin, name, o }: { c: FrameCtx; who: W; pose: PoseOf<W>; x: number; y: number; r?: number; face?: 'L' | 'R'; /** 框的颜色 */ ring?: string; /** 框下的名签 */ name?: string; o?: number }) {
+  const id = useId(), h = r * 5.6, [hx, hy] = spot(who, pose, 'head', { x: 0, y: 0, h, face, real: true })
+  return <g opacity={o}><clipPath id={id}><circle cx={x} cy={y} r={r} /></clipPath><circle cx={x + 5} cy={y + 9} r={r + 7} fill="#1a1008" opacity=".3" /><circle cx={x} cy={y} r={r} fill="#d9c08a" />
+    <g clipPath={`url(#${id})`}><Actor c={c} who={who} pose={pose} x={x - hx} y={y - hy + r * .06} h={h} real face={face} shadow={false} /></g>
+    <circle cx={x} cy={y} r={r + 3} fill="none" stroke={C.zhe} strokeWidth="13" /><circle cx={x} cy={y} r={r + 3} fill="none" stroke={ring} strokeWidth="7" />
+    {name && <Tag x={x} y={y + r + 12} size={36}>{name}</Tag>}</g>
+}
+
+/* —— 雨 —— */
+/** 风雨，铺满一块地方。slant 是斜多少，0 直着下；只下一角就给 x、w、h */
+export function Rain({ c, o = .5, n = 80, slant = .2, x = -60, w = 1900, h = 900 }: { c: FrameCtx; o?: number; n?: number; slant?: number; x?: number; w?: number; h?: number }) {
+  const { reduced } = useEnv(), t = reduced ? 0 : c.t, H = h + 120
+  return <g stroke="#e6efe9" strokeWidth="3" strokeLinecap="round" opacity={o}>{Array.from({ length: n }, (_, i) => { const y = (hash(i, 2) * H + t * (900 + hash(i, 1) * 500)) % H - 100, l = Math.min(46 + hash(i, 4) * 40, h - y); return l > 4 && <path key={i} d={`M${x + hash(i, 3) * w - y * slant} ${y}l${-l * slant} ${l}`} /> })}</g>
+}
+/** 一滴钱：水滴中间有方孔。一滴代表多少由你定。(x,y) 是水滴中心 */
+export const Drip = ({ x, y, s = 40, o, color = C.shiqing }: { x: number; y: number; s?: number; o?: number; color?: string }) => <g transform={`translate(${x} ${y}) scale(${s / 40})`} opacity={o}>
+  <path d="M0 -26C4 -12 15 -3 15 9A15 15 0 0 1 -15 9C-15 -3 -4 -12 0 -26Z" fill={color} stroke="#e9dcb4" strokeWidth="2.5" /><rect x="-4.5" y="4.5" width="9" height="9" fill="#f0e0b8" /></g>
+/** 落地溅开的一圈，p 0..1 */
+export const Splash = ({ x, y, p, r = 26 }: { x: number; y: number; p: number; r?: number }) => p > 0 && p < 1 ? <g fill="none" stroke="#e6efe6" strokeWidth="3" opacity={1 - p}><ellipse cx={x} cy={y} rx={6 + r * p} ry={2 + r * .3 * p} /><path d={`M${x - 10 - 14 * p} ${y - 10 - 18 * p}l-4 -7M${x + 10 + 14 * p} ${y - 10 - 18 * p}l4 -7`} /></g> : null
+
 /* —— 秤、伞、水、船 —— */
-/** 天平。l、r 是两边的重量，自己歪；children 位置用 left/right 给，画在盘心（局部坐标，盘面是 y=0） */
-export function Scale({ x, y, h = 560, l = 1, r = 1, left, right }: { x: number; y: number; h?: number; l?: number; r?: number; left?: ReactNode; right?: ReactNode }) {
-  const pa = artInfo('props/scale-post'), ba = artInfo('props/scale-beam'), k = h / pa.h, post = pa.w * k, bw = h * 1.5, bh = bw * ba.h / ba.w, tilt = clamp((r - l) / Math.max(1e-9, Math.abs(l) + Math.abs(r)), -1, 1) * 15
-  const py = y - h + h * .035, rad = tilt * Math.PI / 180, arm = bw * .487, drop = bh * .5, pan = h * .62, pn = artInfo('props/scale-pan'), pw = pan * pn.w / pn.h
+interface ScaleAt { x: number; y: number; h?: number; l?: number; r?: number; /** 秤有多灵敏，默认 1；两边只差几个百分点也想看出歪，写 10–25 */ keen?: number }
+function scaleGeo({ x, y, h = 560, l = 1, r = 1, keen = 1 }: ScaleAt) {
+  const pa = artInfo('props/scale-post'), ba = artInfo('props/scale-beam'), k = h / pa.h, post = pa.w * k, bw = h * 1.5, bh = bw * ba.h / ba.w, tilt = clamp((r - l) / Math.max(1e-9, Math.abs(l) + Math.abs(r)) * keen, -1, 1) * 15
+  const py = y - h + h * .035, rad = tilt * Math.PI / 180, arm = bw * .487, drop = bh * .5, pan = h * .62
   const end = (s: number) => [x + Math.cos(rad) * arm * s - Math.sin(rad) * drop, py + Math.sin(rad) * arm * s + Math.cos(rad) * drop + bh * .28] as const
+  return { post, bw, bh, tilt, py, pan, end }
+}
+/** 两个盘心在舞台上的位置：数字、箭头要跟着盘子走时用。参数和 Scale 写一样的 */
+export function scalePans(p: ScaleAt): { l: [number, number]; r: [number, number] } { const g = scaleGeo(p), at = (s: number): [number, number] => { const [a, b] = g.end(s); return [a, b + g.pan * .9] }; return { l: at(-1), r: at(1) } }
+/** 天平。l、r 是两边的重量，自己歪；children 位置用 left/right 给，画在盘心（局部坐标，盘面是 y=0） */
+export function Scale({ x, y, h = 560, l = 1, r = 1, keen, left, right }: ScaleAt & { left?: ReactNode; right?: ReactNode }) {
+  const { post, bw, bh, tilt, py, pan, end } = scaleGeo({ x, y, h, l, r, keen }), pn = artInfo('props/scale-pan'), pw = pan * pn.w / pn.h
   return <g><Shadow x={x} y={y - 3} rx={post * .5} /><Prop name="scale-post" x={x} y={y} h={h} />
     <image href={artUrl('props/scale-beam')} x={-bw / 2} y={-bh * .16} width={bw} height={bh} transform={`translate(${x} ${py}) rotate(${tilt})`} />
     {([[-1, left], [1, right]] as const).map(([s, kid]) => { const [ex, ey] = end(s); return <g key={s} transform={`translate(${ex} ${ey})`}><image href={artUrl('props/scale-pan')} x={-pw / 2} y={-4} width={pw} height={pan} /><g transform={`translate(0 ${pan * .9})`}>{kid}</g></g> })}</g>
 }
-/** 油纸伞。open 0..1 撑开；(x,y) 是伞柄末端 */
-export function Umbrella({ x, y, h = 360, open = 1, red, rot = 0, o }: { x: number; y: number; h?: number; open?: number; red?: boolean; rot?: number; o?: number }) {
+/** 油纸伞。open 0..1 撑开；(x,y) 是伞柄末端。立在地上的大伞：写 stand，(x,y) 就是地面，伞柄离地 stand 高，下面接一截竹竿 */
+export function Umbrella({ x, y, h = 360, open = 1, red, rot = 0, o, stand }: { x: number; y: number; h?: number; open?: number; red?: boolean; rot?: number; o?: number; stand?: number }) {
+  if (stand !== undefined) return <g transform={rot ? `rotate(${rot} ${x} ${y})` : undefined} opacity={o}><path d={`M${x - 8} ${y - stand - 24}V${y}h16V${y - stand - 24}Z`} fill="#c9a05a" stroke={C.zhe} strokeWidth="3" /><Umbrella x={x} y={y - stand} h={h} open={open} red={red} /></g>
   const n = red ? 'umbrella-red' : 'umbrella', a = artInfo('props/' + n), k = E.back(clamp(open)), W = h * a.w / a.h
   return <g transform={`translate(${x} ${y}) rotate(${rot})`} opacity={o}>{open < .12 ? <Prop name="umbrella-shut" x={0} y={0} h={h * 1.04} />
     : <image href={artUrl('props/' + n)} x={-W / 2} y={-h} width={W} height={h} transform={`scale(${lerp(.18, 1, k)} ${lerp(1.06, 1, k)})`} />}</g>
@@ -148,11 +177,12 @@ export function Flow({ c, d, p = 1, w = 22, bed = true, color = '#2f8f9b' }: { c
 function dashes(end: number, off: number) { const out: number[] = []; const o = off % 7; let x = o - 7, pos = 0
   for (; x < end; x += 7) { const a = Math.max(0, x), b = Math.min(end, x + 2.4); if (b <= a) continue; out.push(out.length ? a - pos : 0, ...(out.length ? [] : [a]), b - a); pos = b }
   return [...out, 300].map(v => v.toFixed(2)).join(' ') }
-/** 船：自己随水起伏。x 给关键帧的值就能开 */
-export function Boat({ c, x, y, w = 260, kind = 'boat', flip, wake = true, tilt = 0 }: { c: FrameCtx; x: number; y: number; w?: number; kind?: 'boat' | 'ship' | 'skiff'; flip?: boolean; wake?: boolean; tilt?: number }) {
-  const { reduced } = useEnv(), t = reduced ? 0 : c.t
-  return <g>{wake && <g fill="none" stroke="#f0e6c4" strokeWidth="3" strokeLinecap="round" opacity=".6">{[0, 1, 2].map(i => <path key={i} d={`M${x - w * (.5 - i * .06)} ${y + 4 + i * 9}q${w * .25} ${6 + Math.sin(t * 2 + i) * 2} ${w * (1 - i * .12)} 0`} />)}</g>}
-    <Prop name={kind} x={x} y={y + sway(t, w * .012, 3.1)} w={w} rot={sway(t, 1.3, 4.3, .3) + tilt} flip={flip} /></g>
+/** 船：自己随水起伏。x 给关键帧的值就能开。children 是站在船上的人、装的货：用舞台坐标，画在船身后面（船舷挡住腿），跟着船一起晃。
+ *  ship 的船头甲板约在 (x+w*.33, y-w*.12)，skiff 的舱里约在 (x, y-w*.1) */
+export function Boat({ c, x, y, w = 260, kind = 'boat', flip, wake = true, tilt = 0, children }: { children?: ReactNode; c: FrameCtx; x: number; y: number; w?: number; kind?: 'boat' | 'ship' | 'skiff'; flip?: boolean; wake?: boolean; tilt?: number }) {
+  const { reduced } = useEnv(), t = reduced ? 0 : c.t, bob = sway(t, w * .012, 3.1), rot = sway(t, 1.3, 4.3, .3) + tilt
+  return <g>{children && <g transform={`translate(0 ${bob}) rotate(${rot} ${x} ${y})`}>{children}</g>}{wake && <g fill="none" stroke="#f0e6c4" strokeWidth="3" strokeLinecap="round" opacity=".6">{[0, 1, 2].map(i => <path key={i} d={`M${x - w * (.5 - i * .06)} ${y + 4 + i * 9}q${w * .25} ${6 + Math.sin(t * 2 + i) * 2} ${w * (1 - i * .12)} 0`} />)}</g>}
+    <Prop name={kind} x={x} y={y + bob} w={w} rot={rot} flip={flip} /></g>
 }
 /** 泉眼：铜钱似的圆井，water 0..1 是满了多少 */
 export function Spring({ c, x, y, r = 46, water = 0, label, side = 'right', size = 38 }: { c: FrameCtx; x: number; y: number; r?: number; water?: number; label?: string; side?: 'left' | 'right' | 'below'; size?: number }) {

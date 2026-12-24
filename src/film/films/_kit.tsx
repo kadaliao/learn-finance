@@ -1,5 +1,5 @@
 // 工具箱样张：每一拍摆一类组件，拿来抄。看图：node scripts/film-check.ts _kit --board；浏览器里看：/film.html?id=_kit
-import { Actor, Arrow, Area, Axes, Backdrop, Bar, BigNum, Board, Boat, C, Cam, Coin, CoinRain, Curve, E, Flow, Formula, Ledger, PEOPLE, Pile, Pool, Prop, Ring, Scale, Scroll, Seal, Slip, Spring, Stack, T, Tag, Timeline, Umbrella, Underline, fmt, fx, fy, ramp, scrollInner, spot, track, type Film, type PropName, type Folk, type Who } from '../kit/index.ts'
+import { Actor, Arrow, Area, Axes, Backdrop, Bar, BigNum, Board, Boat, C, Cam, Coin, CoinRain, Curve, Drip, E, Face, Flow, Formula, Ledger, PEOPLE, Pile, Pool, Prop, Rain, Ring, Scale, Scroll, Seal, Slip, Splash, Spring, Stack, T, Tag, Timeline, Umbrella, Underline, fmt, fx, fy, ramp, scalePans, scrollInner, spot, track, type Film, type PropName, type Folk, type Who } from '../kit/index.ts'
 
 const CN: Record<Who | Folk, string> = { nong: '老农', sao: '大嫂', sheng: '书生', lu: '路人', aman: '阿满', laozhou: '老周', azhou: '阿舟', qianpo: '钱婆婆', husan: '胡三' }
 const all = (Object.keys(PEOPLE) as (Who | Folk)[]).flatMap(w => Object.keys(PEOPLE[w].poses).map(p => [w, p] as const))
@@ -32,6 +32,11 @@ const film: Film = {
     shot('water', c => <Cam c={c} path={[[0, 800, 450, 1]]}><Backdrop set="river" />
       <Boat c={c} kind="ship" x={300 + c.t * 20} y={620} w={360} /><Boat c={c} kind="skiff" x={760} y={700} w={260} flip />
       <Flow c={c} d="M980 260C1100 320 1040 460 1180 520S1330 640 1300 740" p={ramp(c.t, .5, 4)} />{([[980, 260, '上游'], [1180, 520, '中游'], [1300, 740, '下游']] as const).map(([x, y, s], i) => <Spring key={s} c={c} x={x} y={y} label={s} water={ramp(c.t, .5 + i * 1.6, 1.2 + i * 1.6)} />)}</Cam>, 'Boat Flow Spring'),
+    shot('more', c => { const s = { x: 1130, y: 860, h: 330, l: 100, r: 104, keen: 20 }, p = scalePans(s); return <g><Backdrop set="river" soft={1} /><Rain c={c} x={-60} w={1000} h={760} />
+      <Umbrella x={250} y={850} h={400} red stand={130} /><Actor c={c} who="aman" pose="doubt" x={190} y={850} h={400} />{[0, 1, 2].map(i => { const q = (c.t * .7 + i / 3) % 1; return q < .75 ? <Drip key={i} x={470 + i * 44} y={420 + q / .75 * 420} color={i ? C.shiqing : C.zhusha} /> : <Splash key={i} x={470 + i * 44} y={850} p={(q - .75) * 4} /> })}
+      <Boat c={c} kind="ship" x={470} y={330} w={420}><Actor c={c} who="husan" pose="hype" x={470 + 420 * .33} y={330 - 420 * .12} h={150} shadow={false} /></Boat><Boat c={c} kind="skiff" x={720} y={840} w={250}><Stack x={720} y={840 - 25} n={9} w={54} shadow={false} /></Boat>
+      <Face c={c} who="aman" pose="proud" x={960} y={170} r={92} name="阿满" /><Face c={c} who="qianpo" pose="giggle" x={1220} y={170} r={92} ring={C.zhusha} name="钱婆婆" /><Face c={c} who="nong" pose="wait" x={1460} y={170} r={72} />
+      <Scale {...s} /><T x={p.l[0]} y={p.l[1] - 16} size={44} halo>100</T><T x={p.r[0]} y={p.r[1] - 16} size={44} halo color={C.zhusha}>104</T><Actor c={c} who="qianpo" pose="weigh" x={1500} y={850} h={300} real /></g> }, 'Rain Umbrella-stand Drip Splash Boat 载人 Face Scale-keen scalePans Actor-real'),
   ],
 }
 export default film

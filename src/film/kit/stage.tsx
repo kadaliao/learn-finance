@@ -8,7 +8,9 @@ export interface FilmEnv { reduced: boolean; overlay: HTMLElement | null; scale:
 export const EnvCtx = createContext<FilmEnv>({ reduced: false, overlay: null, scale: 1 })
 export const useEnv = () => use(EnvCtx)
 
-export const artUrl = (k: string) => `${import.meta.env.BASE_URL}art/${k}.webp`
+/** 预载时打开，记下画过哪些图（src/film/pics.tsx） */
+export const artLog: { on?: Set<string> } = {}
+export const artUrl = (k: string) => { artLog.on?.add(k); return `${import.meta.env.BASE_URL}art/${k}.webp` }
 export const artInfo = (k: string): ArtInfo => (ART as Record<string, ArtInfo>)[k] ?? { w: 100, h: 100 }
 export const hasArt = (k: string): k is ArtKey => k in ART
 

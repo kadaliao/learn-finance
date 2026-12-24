@@ -9,17 +9,19 @@
 ```sh
 export FILM_URL=http://localhost:<你的 dev 端口>   # 可选。指向自己开的 vite，出图快几秒；不设就每次临时起一个
 ```
+脚本遇到不认识的参数、不存在的片名、写错的拍名或 `--vars`，会当场报错退出。`--help` 看说明；要跑全部影片，得写 `--all`。
+
 1. **读课文** `src/content/lessons/<river>/<id>.ts`，定下全片只用的那几个数，写成文件顶部的常量和函数。画面和台词都从它们来。
-2. **写台词**，建 `src/film/films/<river>/<id>.tsx`，每拍先放 `<Backdrop>` 加人物。文件放进去就自动注册，不用改别处。
+2. **写台词**，建 `src/film/films/<river>/<id>.tsx`，每拍先放 `<Backdrop>` 加人物。文件放进去就自动注册，不用改别处。自己开的 dev server 要是没认到新文件，重启它。
 3. `node scripts/film-check.ts <id> --fast`：契约、分支、字数、念法。先把「错」清空。
-4. `node scripts/voice.ts <id>`：配音，约 40 句 2–4 分钟。每句录完自动听写一遍，念成外语或差太远的会自己重录；最后还标着「留着，要人听」的，改台词或写 `read`。**先配音再细调画面**：真实时长跟估算能差四成。只重录改过的句子。
+4. `node scripts/voice.ts <id>`：配音，约 40 句 2–4 分钟。每句录完自动听写一遍，念成外语、念错数字、差太远的会自己重录；最后还标着「留着，要人听」「要人听一下」的，去听一遍，念错就改台词或写 `read`。**先配音再细调画面**：真实时长跟估算能差四成。只重录改过的句子。
 5. `node scripts/film-check.ts <id> --board` 看全片，`--strip <拍>` 看一拍的 12 个连续帧，`--frame <拍> --t 80%` 看大图。图在 `.shots/film/`，用 Read 看。**至少改三轮。**
-6. `--vars guess:9000,line:wait` 接在上面任何一条后面，看别的分支。每条分支都要看。
-7. `node scripts/film-check.ts <id>`：全查，含「字被切、被盖、叠在一起」（约 10 秒）。提醒逐条处理，处理不了的说明理由。
-8. `node scripts/voice.ts <id> --listen 10`：听写抽查，重点看数字（数字念错半句，自动核对不一定拦得住）。早先录的用 `--check` 补核对。念错就写 `read`；念得怪用 `--redo <拍id#行号>`。
-9. 浏览器打开 `/film.html?id=<id>`，从头播到尾，每个互动点亲手点。
+6. `--vars guess:9000,line:wait` 接在上面任何一条后面，看别的分支，互动拍也会用这个值。每条分支都要看。几帧 × 几条分支拼一张：`--grid open:80%,after:50% --vars 'line:rate|line:wait'`，一条分支一行。
+7. `node scripts/film-check.ts <id>`：全查，含「字被切、被盖、叠在一起」（约 10 秒）。提醒逐条处理，处理不了的说明理由。「封面可能剧透」：封面那一拍在第一个猜数之后，或者画面上写着答案，换一拍。
+8. `node scripts/voice.ts <id> --review`：只读核对全部录音，不重录。同音字放过；数字不一致算错；八字以内的短句和带数字的句子，增、漏、改一个字都列出来。听写自己也会听错（尤其「哎」「嘿」和句尾的啊、呢），列出来的先用耳朵听，再决定改不改。只听几句：`--listen snow.low#2,read`（key 里含这些字的）。念错就写 `read`；念得怪用 `--redo <拍id#行号>`。早先录的用 `--check` 补核对，不像的会重录。
+9. `node scripts/film-play.mjs <id> --all-branches`：真开播放器从头播到尾，自动点完互动，用尽量少的遍数走到每个选项、每一档。列出报错、404、空底帧、等图、音画差和字幕时间，有毛病退出码是 1。按真实时长放，三遍同时，约两分钟。只走一条：`film-play.mjs <id> bet:late day:0`。`--shots` 顺便截图（`.shots/film/play/`），`--net 1600` 限速，`--cpu 6` 放慢处理器，`--size 375x812` 竖屏。跑完再自己打开 `/film.html?id=<id>` 看一遍：好不好看，脚本不知道。
 10. 要 mp4：`node scripts/film-render.mjs <id>` → `dist-video/<id>.mp4`。编剧不用跑，最后统一渲。
-11. 封面：`node scripts/film-poster.mjs` 把缺的和改过的一次做完（`public/film/<id>/poster.webp` 和片名清单 `public/film/cards.json`）。也是最后统一跑。取自影片的 `poster: { beat, t }`。
+11. 封面：`node scripts/film-poster.mjs --all` 把缺的和改过的一次做完，`--force` 没改过也重做（`public/film/<id>/poster.webp` 和片名清单 `public/film/cards.json`）。也是最后统一跑。取自影片的 `poster: { beat, t }`。
 
 ## 最短的一部
 
@@ -70,7 +72,7 @@ export default film
 
 ## 人物
 
-`<Actor c who pose x y h face? />`：`x` 两脚中点，`y` 脚底，`h` 身高（以阿满为准，别人自动按高矮折算）。
+`<Actor c who pose x y h face? />`：`x` 两脚中点，`y` 脚底，`h` 身高（以阿满为准，别人自动按高矮折算；加 `real` 就按 `h` 原样画，剪影、比大小时用，`spot` 也要传）。
 `x`、`y`、`h` 都能给关键帧 `[[0, -200], [1.8, 500, E.out]]`，会自己迈步。`pose` 和 `face` 给 `[[0, 'think'], [c.at(1), 'shock']]` 到点换，脚不会跳。说话时自己会颤，不用管。
 
 | 人 | 天生朝向 | 姿势（手在哪） |
@@ -121,13 +123,15 @@ export default film
 | `<Scroll x y w h open>` | 横轴，图和公式的底（中心）。**字和刻度只写在 `scrollInner({ x, y, w, h })` 给的 x0 x1 y0 y1 里** |
 | `<Ledger rows>` `<Board lines>` | 账本（中心）、告示牌 |
 | `<Tag to>` `<Seal at text>` | 小纸签（中心）、朱砂印（中心） |
+| `<Face who pose r ring name>` | 圆框头像（圆心），画谁欠谁、谁给谁钱 |
 | `<Axes f>` `<Curve f fn to>` `<Area>` `<Bar>` | 图表。共用 `f = { x, y, w, h, x0, x1, y0?, y1 }`，点的位置用 `fx(f, 值)` `fy(f, 值)` |
 | `<Timeline from to now ticks>` | 时间轴 |
 | `<Stroke>` `<Arrow>` `<Ring>` `<Underline>` | 毛笔线、箭头、圈、下划线，`p` 0→1 画出来 |
 | `<Formula c tex parts>` | 公式（中心），见下 |
-| `<Scale l r left right>` | 天平，按重量自己歪。宽约 `h × 1.8` |
-| `<Umbrella open>` `<Pool level inflow outflow>` | 伞、水池（左下角） |
-| `<Flow d p>` `<Spring water label>` `<Boat kind>` | 河、泉眼、船。`through(点)` 把点连成 `d` |
+| `<Scale l r keen left right>` | 天平，按重量自己歪。宽约 `h × 1.8`。两边只差几个百分点也要看出歪，写 `keen={10}` 到 `25`。数字要跟着盘子走：`scalePans({ x, y, h, l, r, keen })` 给两个盘心 `{ l, r }` |
+| `<Umbrella open stand>` `<Pool level inflow outflow>` | 伞、水池（左下角）。伞写了 `stand={130}` 就是立在地上的大伞，`(x, y)` 是地面 |
+| `<Rain c slant x w h>` `<Drip>` `<Splash p>` | 风雨；带方孔的一滴钱（中心）、落地溅开的一圈 |
+| `<Flow d p>` `<Spring water label>` `<Boat kind>` | 河、泉眼、船。`through(点)` 把点连成 `d`。船上站人、装货写在 `<Boat>` 里面，用舞台坐标，跟着船晃，船舷会挡住腿；`ship` 的船头约在 `(x + w × .33, y − w × .12)` |
 | `<Prop name>` | 其余画好的器物和山石树桥，名字看样张第二格 |
 | `<Clip x y w h>` | 只露出一块，做「揭开」 |
 
@@ -138,6 +142,13 @@ export default film
 <Formula c={c} x={800} y={200} size={72} at={c.at(0)} tex={String.raw`\k{p}{100}\times(1+\k{r}{r})^{\k{n}{60}}`}
   parts={{ p: { color: C.zheshi }, r: { at: c.at(0, .4), color: C.shiqing, to: [600, 520], say: '每年涨几成' }, n: { at: c.at(0, .7), color: C.zhusha } }} />
 ```
+
+## 图和声音怎么到
+
+不用管，知道规矩就行：
+- **图自动预载**。播放器在台下把这一拍和后两拍先演一遍，看用到哪些图，提前取回来；后面有互动点，每条分支都算上。图没到就停在上一帧等，不露空底，半秒多还没到会写「画还在路上」。所以图片路径要在 scene 里画出来，别藏在 `useEffect` 里。
+- **画面追声音**。掉帧时少画几张，不拖慢；音效按时间补响。
+- **`voice.json` 在却没读到会报错**：播放器下面一条红字，出图脚本直接失败。多半是 dev server 不看 `public/` 的变化，重启它。
 
 ## 常见错误
 
@@ -154,7 +165,7 @@ export default film
 
 ## 多人一起写
 
-- 只改自己的 `src/film/films/<river>/<id>.tsx`。要新组件先写在自己文件里，工具箱由一个人合。
+- 只改自己的 `src/film/films/<river>/<id>.tsx`。要新组件先写在自己文件里，工具箱由一个人合。`FILM_URL` 指着会热更新的 dev server 时，别人一存文件页面就刷新，`film-check` 会自动重来一次；还不行就去掉 `FILM_URL`。
 - `public/film/<id>/`、`.shots/film/<id>*.jpg` 按影片分开，不会互相覆盖。**同一部片别两个人同时配音。**
 - 配音：全机共用 3 个名额（`.shots/film/.slots`），自动排队，每分钟不超过 20 次。多开几个进程不会更快，也不会超。不要绕过 `voice.ts` 直接调 `tts.py`。
 - 端口和缓存：脚本自己挑空闲端口，缓存按进程分开。自己开 dev server 要另选端口、另设 `cacheDir`。

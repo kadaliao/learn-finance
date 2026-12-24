@@ -65,6 +65,7 @@ export interface ActorProps<W extends Who | Folk> {
   /** 两脚中点。给关键帧就会走过去（有步态，走出画面写 -300 / 1900） */ x: Num
   /** 脚底。站在前景 780–860，中景 640–740 */ y?: Num
   /** 以阿满为准的身高，单位是舞台像素；别人按各自高矮折算。中景 480–560，近景 640–760，特写 1000+ */ h?: Num
+  /** h 就是这个人画出来的高度，不再按各自高矮折算。剪影、并排比大小时用；spot 也要跟着写 */ real?: boolean
   /** 朝向，或 [[秒, 朝向], …] 到点翻面。不写就用原画朝向（阿满阿舟朝右，其余朝左） */ face?: Face | readonly (readonly [number, Face])[]
   /** 额外强调 0..1（说话时自动有） */ em?: number
   /** 向后仰、向前倾，度数 */ tilt?: Num
@@ -74,8 +75,8 @@ export interface ActorProps<W extends Who | Folk> {
 const native = (who: Who | Folk) => PEOPLE[who].native
 const pose = (who: Who | Folk, name: string) => (PEOPLE[who].poses as Record<string, PoseArt>)[name]
 
-export function Actor<W extends Who | Folk>({ c, who, pose: ps, x, y = 830, h = 640, face, em = 0, tilt = 0, o = 1, shadow = true, children }: ActorProps<W>) {
-  const { reduced } = useEnv(), t = c.t, X = at(t, x), Y = at(t, y), H = at(t, h) * PEOPLE[who].tall
+export function Actor<W extends Who | Folk>({ c, who, pose: ps, x, y = 830, h = 640, real, face, em = 0, tilt = 0, o = 1, shadow = true, children }: ActorProps<W>) {
+  const { reduced } = useEnv(), t = c.t, X = at(t, x), Y = at(t, y), H = at(t, h) * (real ? 1 : PEOPLE[who].tall)
   const keys = typeof ps === 'string' ? null : ps, name = keys ? step(t, keys) : ps as string
   const art = pose(who, name) ?? Object.values(PEOPLE[who].poses)[0], info = artInfo('cast/' + art.file), k = H / (art.foot - art.top)
   if (artLog.on && keys) for (const [, n] of keys) { const q = pose(who, n); if (q) artUrl('cast/' + q.file) }
@@ -105,7 +106,7 @@ export function Shadow({ x, y, rx, o = .32 }: { x: number; y: number; rx: number
   return <g opacity={o} fill="#1a1008"><ellipse cx={x} cy={y} rx={rx} ry={rx * .16} opacity=".35" /><ellipse cx={x} cy={y} rx={rx * .8} ry={rx * .12} opacity=".45" /><ellipse cx={x} cy={y} rx={rx * .56} ry={rx * .08} opacity=".5" /></g>
 }
 /** 人物身上某一点在舞台上的坐标：往手里塞东西、从嘴边引一条线、镜头推到脸上，都用它 */
-export function spot<W extends Who | Folk>(who: W, name: PoseOf<W>, part: 'head' | 'hand', o: { x: number; y?: number; h?: number; face?: Face }): P2 {
-  const a = pose(who, name), k = (o.h ?? 640) * PEOPLE[who].tall / (a.foot - a.top), s = (o.face ?? native(who)) === native(who) ? 1 : -1
+export function spot<W extends Who | Folk>(who: W, name: PoseOf<W>, part: 'head' | 'hand', o: { x: number; y?: number; h?: number; face?: Face; real?: boolean }): P2 {
+  const a = pose(who, name), k = (o.h ?? 640) * (o.real ? 1 : PEOPLE[who].tall) / (a.foot - a.top), s = (o.face ?? native(who)) === native(who) ? 1 : -1
   return [o.x + (a[part][0] - a.cx) * k * s, (o.y ?? 830) + (a[part][1] - a.foot) * k]
 }

@@ -79,5 +79,9 @@
   .film.full.turn .film-view { width: min(100dvh, (100vw - 44px) * 16 / 9) } .turn .film-bar { height: 44px } .turn .film-dial input { touch-action: none }
   .turn .film-opts button, .turn .film-ok { font-size: 15px !important; padding: .3em .9em !important; min-height: 42px !important } .turn .film-ask { width: 92cqw; gap: 6px } .turn .film-desk.ask { padding: 14px 2cqw 6px } .turn .film-q { font-size: 16px } .turn .film-dial output { font-size: 20px }
 }
+/* 图还没到齐 */
+.film-stage:has(> .film-first) { background: #0f2832 } .film-first { display: block; width: 100%; height: 100%; object-fit: cover } .film-first[hidden] { display: none }
+.film-load { position: absolute; right: 2cqw; top: 2cqw; margin: 0; padding: .3em .9em .35em; font: 400 clamp(14px, 1.7cqw, 30px)/1.3 var(--font-display); color: #fbf0d2; background: #0a1d29b8; animation: film-load .3s .7s both } @keyframes film-load { from { opacity: 0 } }
+.film-bad { display: flex; align-items: center; gap: 8px; margin: 0; padding: 4px 6px 4px 14px; font-size: 15px; line-height: 1.45; color: #fbf0d2; background: #8c2a1e } .film-bad span { flex: 1 } .film .film-bad button { min-width: 44px; min-height: 44px; display: grid; place-items: center }
 /* 导出、定格时用：舞台铺满视口 */
 .film.film-still { max-width: none; position: relative }

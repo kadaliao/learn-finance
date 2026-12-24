@@ -1,5 +1,5 @@
 // 成片的声音：台词、音效、垫乐按 src/film/mix.ts 的规矩混成一条，和网页里放的一致。film-render 用它；也能单独量：
-//   node scripts/film-mix.ts <id…> [--vars …]        每句台词比垫乐响多少、有哪些空白、音效落在哪
+//   node scripts/film-mix.ts <id… | --all> [--vars …]        每句台词比垫乐响多少、有哪些空白、音效落在哪
 import { spawnSync } from 'node:child_process'
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import { buildPlan } from '../src/film/engine.ts'
@@ -29,10 +29,9 @@ export function mixdown(tr: Track, music: string, a = 0, z = tr.total): Buffer {
 }
 if (import.meta.url === `file://${process.argv[1]}`) {
   // @ts-ignore 纯 js 工具
-  const { loader } = await import('./film-lib.mjs'), L = await loader(), argv = process.argv.slice(2), vi = argv.indexOf('--vars'), ids = argv.filter((x, i) => !x.startsWith('--') && i !== vi + 1 || vi < 0 && !x.startsWith('--'))
-  const picks: Vars = vi < 0 ? {} : Object.fromEntries(argv[vi + 1].split(',').map(s => { const [k, v] = s.split(':'); return [k, isNaN(+v) ? v : +v] }))
+  const { cli, loader, varsOf } = await import('./film-lib.mjs'), { ids, opt } = cli({ vars: 1 }, 2), L = await loader()
   for (const id of ids) {
-    const p = (readdirSync(ROOT + 'src/film/films', { recursive: true }) as string[]).find(f => f.split('/').pop() === id + '.tsx')!, film = (await L.load('/src/film/films/' + p)).default as Film
+    const p = (readdirSync(ROOT + 'src/film/films', { recursive: true }) as string[]).find(f => f.split('/').pop() === id + '.tsx')!, film = (await L.load('/src/film/films/' + p)).default as Film, picks: Vars = varsOf(film, opt('vars'))
     const tr = trackOf(buildPlan(film, picks, JSON.parse(readFileSync(`${FILM}${id}/voice.json`, 'utf8')))), s = stems(tr, film.music ?? 'yuan'), kv = s.voice.map(c => kweight(c, SR)), kb = s.bed.map(c => kweight(c, SR))
     const rows = tr.audio.map(a => { const v = between(kv, SR, a.at, a.at + a.dur), b = between(kb, SR, a.at, a.at + a.dur); return { key: a.key, v, b, d: v - b } }), ds = rows.map(r => r.d).sort((x, y) => x - y)
     console.log(`${id}  ${tr.total.toFixed(1)} 秒  人声 ${loudness(s.voice, SR).toFixed(1)} LUFS  台词比垫乐响：最少 ${ds[0].toFixed(1)}  中位 ${ds[ds.length >> 1].toFixed(1)}  最多 ${ds[ds.length - 1].toFixed(1)} LU${ds[0] < 18 ? '  ✗ 低于 18' : ''}`)

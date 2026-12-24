@@ -5,9 +5,9 @@
 import { spawn, execFileSync } from 'node:child_process'
 import { existsSync, renameSync, rmSync, writeFileSync } from 'node:fs'
 import { mixdown } from './film-mix.ts'
-import { ROOT, chrome, mk, openFilm, serve } from './film-lib.mjs'
-const argv = process.argv.slice(2), opt = (k, d) => { const i = argv.indexOf('--' + k); return i < 0 ? d : argv[i + 1] }, id = argv[0]
-if (!id || id.startsWith('--')) { console.log('用法见文件头'); process.exit(1) }
+import { ROOT, chrome, cli, filmFiles, loader, mk, openFilm, serve, varsOf } from './film-lib.mjs'
+const { ids: [id], has, opt } = cli({ sound: 0, fps: 1, jobs: 1, out: 1, vars: 1, from: 1, to: 1, h: 1 }, 1)
+if (has('vars')) { const L = await loader(); varsOf((await L.load(filmFiles()[id])).default, opt('vars')); await L.close() }
 const fps = +opt('fps', 24), H = +opt('h', 1080), W = Math.round(H * 16 / 9), jobs = +opt('jobs', 4), t0 = Date.now(), tmp = mk(`${ROOT}.shots/film/.render/${id}-${process.pid}`)
 const dir = mk(ROOT + opt('out', 'dist-video')), out = `${dir}/${id}.mp4`
 const S = await serve(), b = await chrome(), errs = [], q = `render=1${opt('vars') ? '&vars=' + opt('vars') : ''}`
@@ -15,7 +15,7 @@ let ok = false
 try {
   const first = await openFilm(b, S.url, id, q, { width: W, height: H }, errs)
   const info = await first.evaluate(() => { const f = window.__film; return { total: f.total, starts: f.starts, durs: f.durs, audio: f.audio, cues: f.cues, music: f.music, title: f.title } })
-  const only = argv.includes('--sound'); if (only && !existsSync(out)) throw new Error('还没有 ' + out)
+  const only = has('sound'); if (only && !existsSync(out)) throw new Error('还没有 ' + out)
   const a = +opt('from', 0), z = Math.min(+opt('to', info.total), info.total), frames = Math.round((z - a) * fps), n = Math.min(jobs, Math.ceil(frames / 24)), per = Math.ceil(frames / n)
   console.log(`${id}「${info.title}」 ${(z - a).toFixed(1)} 秒，${frames} 帧，${n} 路并行`)
   if (only) await first.close()

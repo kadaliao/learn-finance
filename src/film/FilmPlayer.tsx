@@ -1,10 +1,13 @@
-import { useCallback, useEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties, type KeyboardEvent, type PointerEvent } from 'react'
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties, type KeyboardEvent, type PointerEvent } from 'react'
 import { CHILDREN, NODE_BY_ID } from '../content/graph.ts'
 import { CAST } from './cast.ts'
 import { captionAt, isAsk, showVal } from './engine.ts'
 import { Playhead } from './playhead.ts'
-import { Stage } from './Stage.tsx'
-import type { Ask, Film, VoiceManifest } from './types.ts'
+import { posterUrl } from './registry.ts'
+import { lost } from './sound.ts'
+import { Stage, type StageProps } from './Stage.tsx'
+import type { Ask, Film } from './types.ts'
+import { loadVoice } from './voice.ts'
 
 export interface FilmPlayerProps {
   film: Film; onEnd?(): void; autoPlay?: boolean
@@ -21,14 +24,14 @@ const useReduced = () => useSyncExternalStore(f => { const m = matchMedia('(pref
 export default function FilmPlayer({ film, onEnd, autoPlay, onJump, onTrial }: FilmPlayerProps) {
   const root = useRef<HTMLDivElement>(null), end = useRef(onEnd); end.current = onEnd
   const [ph, setPh] = useState<Playhead>(), [cc, setCc] = useState(() => pref.get().cc ?? true), [mute, setMute] = useState(() => pref.get().mute ?? false), [full, setFull] = useState(false), [turn, setTurn] = useState(false), [hint, setHint] = useState(() => !pref.get().turn && upright() && innerWidth < 620)
-  const reduced = useReduced()
+  const reduced = useReduced(), [bad, setBad] = useState<string>()
   useEffect(() => {
     const p = new Playhead(film, () => end.current?.()); p.rate = pref.get().rate ?? 1; p.sound.setMuted(pref.get().mute ?? false); setPh(p)
-    let live = true
-    const voice = fetch(`${import.meta.env.BASE_URL}film/${film.id}/voice.json`).then(r => r.ok && /json/.test(r.headers.get('content-type') ?? '') ? r.json() as Promise<VoiceManifest> : {}).catch(() => ({}))
-    void voice.then(v => { if (!live) return; p.setVoice(v); if (autoPlay) p.play() })
+    let live = true; if (import.meta.env.DEV) (window as unknown as { __ph: Playhead }).__ph = p
+    setBad(undefined); const miss = (m: string) => setBad(b => b ?? (import.meta.env.DEV ? m : '有几句配音没有取到，字幕照常。')); lost.add(miss)
+    void loadVoice(film.id).then(v => { if (!live) return; setBad(v.bad); p.setVoice(v.voice); if (autoPlay) p.play() })
     const hide = () => { if (document.hidden && p.playing) p.pause() }; document.addEventListener('visibilitychange', hide)
-    return () => { live = false; document.removeEventListener('visibilitychange', hide); p.destroy() }
+    return () => { live = false; lost.delete(miss); document.removeEventListener('visibilitychange', hide); p.destroy() }
   }, [film, autoPlay])
   useEffect(() => { ph?.sound.setMuted(mute); pref.set({ mute }) }, [ph, mute])
   useEffect(() => pref.set({ cc }), [cc])
@@ -43,7 +46,7 @@ export default function FilmPlayer({ film, onEnd, autoPlay, onJump, onTrial }: F
     return true
   }), [])
   const seen = !!ph && hint; useEffect(() => { if (seen) pref.set({ turn: true }) }, [seen])
-  if (!ph) return <div className="film"><div className="film-view"><div className="film-stage" /></div></div>
+  if (!ph) return <div className="film"><div className="film-view"><First id={film.id} /></div></div>
 
   const key = (e: KeyboardEvent) => {
     if (e.metaKey || e.ctrlKey || e.altKey) return
@@ -63,24 +66,32 @@ export default function FilmPlayer({ film, onEnd, autoPlay, onJump, onTrial }: F
   }
   return <div ref={root} className={`film${full ? ' full' : ''}${full && turn ? ' turn' : ''}`} tabIndex={0} role="group" aria-label={`影片：${film.title}`} onKeyDown={key}>
     <Screen ph={ph} cc={cc} reduced={reduced} onStart={() => { ph.play(); root.current?.focus({ preventScroll: true }) }} onJump={onJump} onTrial={onTrial} />
+    {bad && <p className="film-bad" role="alert"><span>{bad}</span><button aria-label="关掉提示" onClick={() => setBad(undefined)}><Icon n="close" /></button></p>}
     {hint && !full && <p className="film-turn"><Icon n="turn" /><span>横过来看更清楚</span><button className="go" onClick={() => { setHint(false); toggleFull() }}>横屏铺满</button><button aria-label="关掉提示" onClick={() => setHint(false)}><Icon n="close" /></button></p>}
     <Bar ph={ph} cc={cc} setCc={setCc} mute={mute} setMute={setMute} full={full} toggleFull={toggleFull} />
   </div>
 }
+/** 画还没到时先放封面 */
+const First = ({ id }: { id: string }) => <div className="film-stage"><img className="film-first" src={posterUrl(id)} alt="" onError={e => { e.currentTarget.hidden = true }} /></div>
 const useTick = (ph: Playhead) => useSyncExternalStore(ph.subscribe, ph.version)
 
 function Screen({ ph, cc, reduced, onStart, onJump, onTrial }: { ph: Playhead; cc: boolean; reduced: boolean; onStart(): void } & Pick<FilmPlayerProps, 'onJump' | 'onTrial'>) {
   useTick(ph)
-  const film = ph.film, poster = !ph.started ? posterAt(ph) : undefined, index = poster?.index ?? ph.index, t = poster?.t ?? ph.t, cap = !poster && !ph.waiting && !ph.ended ? captionAt(ph.beat, ph.t) : undefined
+  const film = ph.film, poster = !ph.started ? posterAt(ph) : undefined, index = poster?.index ?? ph.index, t = poster?.t ?? ph.t, cap = !poster && ph.pictured && !ph.waiting && !ph.ended ? captionAt(ph.beat, ph.t) : undefined
   const next = (film.id === 'prologue' ? ['money'] : CHILDREN[film.id] ?? []).slice(0, 2), jump = (id: string) => onJump ? onJump(id) : void (location.hash = `#/n/${id}`)
-  return <div className="film-view">
-    <div className="film-hit" onClick={() => ph.started && !ph.ended && !ph.waiting ? ph.toggle() : undefined}>
-      <Stage plan={ph.plan} index={index} t={t} live={poster ? undefined : ph.shown} picked={ph.picked} reduced={reduced} />
+  // 图没到齐时留着上一帧；一帧都还没有就先放封面
+  const good = useRef<StageProps>(undefined), box = useRef<HTMLDivElement>(null), show = ph.pictured ? { plan: ph.plan, index, t, live: poster ? undefined : ph.shown, picked: ph.picked } : good.current
+  useLayoutEffect(() => { if (ph.pictured && show && box.current && ph.settled(box.current)) good.current = show })
+  const slow = !ph.pictured && ph.started, waiting = ph.waiting && ph.pictured
+  return <div className="film-view" data-wait={slow ? '' : undefined}>
+    <div className="film-hit" ref={box} onClick={() => ph.started && !ph.ended && !ph.waiting ? ph.toggle() : undefined}>
+      {show ? <Stage {...show} reduced={reduced} /> : <First id={film.id} />}
+      {slow && <p className="film-load">画还在路上</p>}
     </div>
     {poster && <button className="film-poster" onClick={onStart}><span className="film-title">{film.title}</span><span className="film-log">{film.logline}</span><span className="film-go"><Icon n="play" />开演<small>{mm(ph.plan.total)}</small></span></button>}
-    <div className={`film-desk${ph.waiting ? ' ask' : ''}`} aria-live="polite">
+    <div className={`film-desk${waiting ? ' ask' : ''}`} aria-live="polite">
       {cap && cc && <p className="film-cap">{CAST[cap.who].name && <b style={{ '--who': CAST[cap.who].color } as CSSProperties}>{CAST[cap.who].name}</b>}<span>{cap.text}</span></p>}
-      {!poster && ph.waiting && ph.ask && <AskPanel key={ph.ask.id} ph={ph} ask={ph.ask} />}
+      {!poster && waiting && ph.ask && <AskPanel key={ph.ask.id} ph={ph} ask={ph.ask} />}
     </div>
     {ph.ended && <div className="film-end"><p>{film.title}</p><div>
       <button onClick={() => ph.play()}>再看一遍</button>
@@ -89,7 +100,7 @@ function Screen({ ph, cc, reduced, onStart, onJump, onTrial }: { ph: Playhead; c
     </div></div>}
   </div>
 }
-function posterAt(ph: Playhead) { const p = ph.film.poster, i = p ? Math.max(0, ph.plan.beats.findIndex(b => b.beat.id === p.beat)) : 0; return { index: i, t: p?.t ?? ph.plan.beats[0].dur / 2 } }
+function posterAt(ph: Playhead) { const p = ph.film.poster, i = ph.cover; return { index: i, t: p?.t ?? ph.plan.beats[0].dur / 2 } }
 
 /** 互动点的操作台：选签、拨杆、猜数 */
 export function AskPanel({ ph, ask, count }: { ph: Pick<Playhead, 'shown' | 'picked' | 'setLive' | 'pick'>; ask: Ask; /** 导出视频时的倒数 */ count?: number }) {

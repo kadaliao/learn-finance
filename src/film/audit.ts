@@ -11,15 +11,20 @@ async function alpha(href: string) {
   return alphas.get(href)!
 }
 const quad = (m: DOMMatrix, x: number, y: number, w: number, h: number): R => { const p = [[x, y], [x + w, y], [x, y + h], [x + w, y + h]].map(([a, b]) => new DOMPoint(a, b).matrixTransform(m)); return { l: Math.min(...p.map(q => q.x)), r: Math.max(...p.map(q => q.x)), t: Math.min(...p.map(q => q.y)), b: Math.max(...p.map(q => q.y)) } }
-/** 祖先们裁出来的可见范围、累计透明度 */
-function seen(el: Element, svg: Element, stage: R): { clip: R; o: number } {
-  let clip = stage, o = 1
+/** 圆的、随便什么形状的裁切：一点在不在里面，得逐点问 */
+interface Cut { inv: DOMMatrix; shapes: SVGGeometryElement[] }
+const within = (cuts: Cut[], x: number, y: number) => cuts.every(c => { const p = new DOMPoint(x, y).matrixTransform(c.inv); return c.shapes.some(s => { const m = s.transform.baseVal.consolidate()?.matrix; return s.isPointInFill(m ? p.matrixTransform(DOMMatrix.fromMatrix(m).inverse()) : p) }) })
+/** 祖先们裁出来的可见范围（形状不是方的，就取它的外框）、逐点判断用的形状、累计透明度 */
+function seen(el: Element, svg: Element, stage: R): { clip: R; o: number; cuts: Cut[] } {
+  let clip = stage, o = 1; const cuts: Cut[] = []
   for (let e: Element | null = el; e && e !== svg; e = e.parentElement) {
     o *= +(e.getAttribute('opacity') ?? 1); const c = e.getAttribute('clip-path')?.match(/#([^)"']+)/)?.[1]
-    if (c) { const r = document.getElementById(c)?.firstElementChild; if (r instanceof SVGRectElement) clip = cross(clip, quad((e as SVGGElement).getScreenCTM()!, r.x.baseVal.value, r.y.baseVal.value, r.width.baseVal.value, r.height.baseVal.value)) }
+    const shapes = c ? [...document.getElementById(c)?.children ?? []].filter((x): x is SVGGeometryElement => x instanceof SVGGeometryElement) : []
+    if (shapes.length) { const ctm = (e as SVGGElement).getScreenCTM()!, bs = shapes.map(s => { const b = s.getBBox(), m = s.transform.baseVal.consolidate()?.matrix; return quad(m ? ctm.multiply(m) : ctm, b.x, b.y, b.width, b.height) })
+      clip = cross(clip, bs.reduce((a, b) => ({ l: Math.min(a.l, b.l), t: Math.min(a.t, b.t), r: Math.max(a.r, b.r), b: Math.max(a.b, b.b) }))); if (shapes.length > 1 || !(shapes[0] instanceof SVGRectElement)) cuts.push({ inv: ctm.inverse(), shapes }) }
     if (e !== el && e instanceof SVGSVGElement && e.parentElement) clip = cross(clip, quad((e.parentElement as unknown as SVGGElement).getScreenCTM()!, e.x.baseVal.value, e.y.baseVal.value, e.width.baseVal.value, e.height.baseVal.value))
   }
-  return { clip, o }
+  return { clip, o, cuts }
 }
 const nameOf = (href: string) => { const m = href.match(/art\/(\w+)\/([\w-]+)/); return m?.[1] === 'cast' ? ({ aman: '阿满', laozhou: '老周', azhou: '阿舟', qianpo: '钱婆婆', husan: '胡三' } as Record<string, string>)[m[2].split('-')[0]] ?? m[2] : `道具 ${m?.[2] ?? '?'}` }
 
@@ -41,7 +46,7 @@ export async function auditText(root: ParentNode): Promise<TextHit[]> {
     if (vis > .06) {
       const near = covers.filter(c => c.i > x.i && c.o > .5 && c.a && area(cross(x.r, { l: c.box.left, r: c.box.right, t: c.box.top, b: c.box.bottom })) > 0), n = new Map<string, number>(), N = 16 * 4
       if (near.length) for (let i = 0; i < 16; i++) for (let j = 0; j < 4; j++) { const px = x.r.l + (x.r.r - x.r.l) * (i + .5) / 16, py = x.r.t + (x.r.b - x.r.t) * (j + .5) / 4
-        for (let q = near.length - 1; q >= 0; q--) { const c = near[q]; if (px < c.clip.l || px > c.clip.r || py < c.clip.t || py > c.clip.b) continue
+        for (let q = near.length - 1; q >= 0; q--) { const c = near[q]; if (px < c.clip.l || px > c.clip.r || py < c.clip.t || py > c.clip.b || !within(c.cuts, px, py)) continue
           const p = new DOMPoint(px, py).matrixTransform(c.inv), W = c.e.width.baseVal.value, H = c.e.height.baseVal.value, u = Math.floor((p.x - c.e.x.baseVal.value) / W * c.a!.w), w = Math.floor((p.y - c.e.y.baseVal.value) / H * c.a!.h)
           if (u >= 0 && w >= 0 && u < c.a!.w && w < c.a!.h && c.a!.d[w * c.a!.w + u] > 120) { const who = nameOf(c.e.getAttribute('href')!); n.set(who, (n.get(who) ?? 0) + 1); break } } }
       const sum = [...n.values()].reduce((a, b) => a + b, 0) / N; if (sum > .1) hit('被盖', sum, [...n].sort((a, b) => b[1] - a[1]).map(z => z[0]).join('、'))

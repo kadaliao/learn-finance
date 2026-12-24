@@ -1,11 +1,15 @@
 // 合成影片的垫乐和音效 → public/film/music/*.mp3。全部是算出来的，没有采样，不调用任何服务。
-//   node scripts/film-music.ts [bed-yuan sfx-water …]      不写名字就全做
+//   node scripts/film-music.ts <bed-yuan sfx-water … | --all>
 // 琴：拨弦物理模型（两个振动面的弦 + 拨点 + 起音的指声 + 走手滑音和吟猱 + 琴体共振）；再加一层很轻的底音和一间算出来的屋子的混响。
 import { spawnSync } from 'node:child_process'
 import { mkdirSync } from 'node:fs'
 import { rng } from '../src/lib/rng.ts'
 import { db, loudness, maxLoud } from './film-loud.ts'
-const SR = 48000, OUT = new URL('../public/film/music/', import.meta.url).pathname, only = process.argv.slice(2), want = (n: string) => !only.length || only.includes(n)
+// @ts-ignore 纯 js 工具
+import { cli, stop } from './film-lib.mjs'
+const NAMES = ['bed-yuan', 'bed-xing', 'bed-you', ...['coin', 'coins', 'page', 'stamp', 'drum', 'gong', 'pluck', 'sweep', 'drop', 'wood', 'water', 'whoosh'].map(s => 'sfx-' + s)], { rest: only, has: flag }: { rest: string[]; has(k: string): boolean } = cli({ all: 0 })
+if (!only.length && !flag('all')) stop('没写名字。全做写 --all'); for (const n of only) if (!NAMES.includes(n)) stop(`没有「${n}」，有：${NAMES.join(' ')}`)
+const SR = 48000, OUT = new URL('../public/film/music/', import.meta.url).pathname, want = (n: string) => !only.length || only.includes(n)
 mkdirSync(OUT, { recursive: true })
 type Buf = [Float32Array, Float32Array]
 const buf = (sec: number): Buf => [new Float32Array(Math.round(sec * SR)), new Float32Array(Math.round(sec * SR))]

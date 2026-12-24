@@ -1,29 +1,32 @@
 // 检查影片，出故事板。
-//   node scripts/film-check.ts [id…]                 检查（不写 id 就查全部）：契约、分支、字数、时长、念法、每拍渲染
+//   node scripts/film-check.ts [id…]                 检查（查全部写 --all）：契约、分支、字数、时长、念法、每拍渲染
 //                                                   连同画面里的字：出画、被人或道具盖住、叠在一起。--fast 不开浏览器，跳过这一项
-//   node scripts/film-check.ts <id> --board          每拍一格 → .shots/film/<id>.jpg   （--n 3 每拍三格；--vars line:rate,guess:9000 看别的分支）
+//   node scripts/film-check.ts <id> --board          每拍一格 → .shots/film/<id>.jpg   （--n 3 每拍三格；--vars line:rate,guess:9000 看别的分支，互动拍也用这个值）
+//   node scripts/film-check.ts <id> --grid <拍id>:<t>,<拍id>:<t> --vars 'a:1|a:2'   同样几帧 × 几条分支，一条分支一行 → .shots/film/<id>-grid.jpg   （t 是秒或 50%）
 //   node scripts/film-check.ts <id> --strip <拍id>   这一拍的 12 个连续帧 → .shots/film/<id>-<拍id>.jpg   （--n 改格数）
 //   node scripts/film-check.ts <id> --frame <拍id> [--t 2.5|50%]   一张 1600×900 大图 → .shots/film/<id>-<拍id>-<t>.jpg
-import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
+import { existsSync, readFileSync } from 'node:fs'
 import { createElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import type { Film, Line, Vars, VoiceManifest } from '../src/film/types.ts'
 import { NODE_BY_ID } from '../src/content/graph.ts'
 // @ts-ignore 纯 js 工具
-import { ROOT, chrome, loader, mk, openFilm, serve } from './film-lib.mjs'
+import { ROOT, chrome, cli, filmFiles, loader, mk, openFilm, serve, stop, varsOf } from './film-lib.mjs'
 
-const argv = process.argv.slice(2), opt = (k: string) => { const i = argv.indexOf('--' + k); return i < 0 ? undefined : argv[i + 1] ?? '' }, has = (k: string) => argv.includes('--' + k)
-const ids = argv.filter((a, i) => !a.startsWith('--') && !['n', 'vars', 'strip', 'frame', 't'].includes((argv[i - 1] ?? '').replace('--', '')))
-const FILMS = ROOT + 'src/film/films/', files: Record<string, string> = {}
-for (const f of readdirSync(FILMS, { recursive: true }) as string[]) if (f.endsWith('.tsx') && !f.split('/').pop()!.startsWith('_')) files[f.split('/').pop()!.replace('.tsx', '')] = '/src/film/films/' + f
+const { ids, has, opt }: { ids: string[]; has(k: string): boolean; opt(k: string): string | undefined } = cli({ fast: 0, board: 0, strip: 1, frame: 1, grid: 1, n: 1, vars: 1, t: 1 }, 2), files: Record<string, string> = filmFiles()
+const disk = new Map<string, boolean>(), onDisk = (href: string) => { let ok = disk.get(href); if (ok === undefined) disk.set(href, ok = existsSync(ROOT + 'public/' + href.replace(/^\.?\//, ''))); return ok }
 const voiceOf = (id: string): VoiceManifest => { const p = `${ROOT}public/film/${id}/voice.json`; return existsSync(p) ? JSON.parse(readFileSync(p, 'utf8')) : {} }
 
-if (has('board') || has('strip') || has('frame')) await pictures(); else await check()
+if (has('board') || has('strip') || has('frame') || has('grid')) await pictures(); else await check()
 
+/** FILM_URL 指着别人的 dev server 时，页面会因为有人存文件而刷新。碰上了就重来一次 */
+async function again<T>(f: () => Promise<T>): Promise<T> {
+  try { return await f() } catch (e) { if (!/context was destroyed|navigat|has been closed|detached|__\w+\)?\.?.* is not a function/i.test((e as Error).message)) throw e; console.log('   （页面中途刷新了，重来一次）'); await new Promise(r => setTimeout(r, 2000)); return f() }
+}
 async function check() {
   const L = await loader(), eng = await L.load('/src/film/engine.ts') as typeof import('../src/film/engine.ts'); let bad = 0
   const S = has('fast') ? null : await serve(), B = S && await chrome()
-  for (const id of ids.length ? ids : Object.keys(files)) {
+  for (const id of ids) {
     const err: string[] = [], warn: string[] = []
     try {
       if (!files[id]) throw new Error('没有这部影片')
@@ -64,11 +67,18 @@ async function check() {
           const sig = `${b.index}|${q}|${JSON.stringify(picks)}`; if (tried.has(sig)) continue; tried.add(sig)
           try { const live = eng.isAsk(b.beat) ? (b.beat.kind === 'choose' && q < .6 ? '' : picks[b.beat.id]) : undefined, html = renderToStaticMarkup(createElement('svg', null, b.beat.scene(eng.ctxAt(pl, b.index, b.dur * q, live, q === 1 ? 1 : -1)))); frames++
             const m = html.search(/NaN|undefined|Infinity|\[object/); if (m >= 0) { err.push(`${b.beat.id} @${Math.round(q * 100)}% ${JSON.stringify(picks)}: 出现 ${html.slice(Math.max(0, m - 50), m + 24)}`); break }
-            for (const h of html.matchAll(/href="([^"]+\.webp)"/g)) if (!existsSync(ROOT + 'public/' + h[1].replace(/^\.?\//, ''))) { err.push(`${b.beat.id}: 图片不存在 ${h[1]}`); break }
+            for (const h of html.matchAll(/href="([^"]+\.webp)"/g)) if (!onDisk(h[1])) { err.push(`${b.beat.id}: 图片不存在 ${h[1]}`); break }
             const small = [...html.matchAll(/<text[^>]*font-size="([\d.]+)"[^>]*>([^<]*)/g)].filter(x => +x[1] < 34 && x[2].trim()); if (small.length && q === .5) warn.push(`${b.beat.id}: 有 ${(+small[0][1]).toFixed(0)}px 的小字「${small[0][2].slice(0, 8)}」（若镜头推近了可忽略）`)
           } catch (e) { err.push(`${b.beat.id} @${Math.round(q * 100)}% ${JSON.stringify(picks)}: ${(e as Error).message}`); break }
         } }
-      if (S && B && !err.length) warn.push(...await words(S.url, B, id, film, asks, paths))
+      if (S && B && !err.length) warn.push(...await again(() => words(S.url, B, id, film, asks, paths)))
+      // 封面会不会剧透：在第一个猜数之后，或者画面上写着答案
+      const g = asks.find(a => a.kind === 'guess'), pi = film.poster ? film.beats.findIndex(b => b.id === film.poster!.beat) : 0
+      if (film.poster && pi < 0) err.push(`poster 指的拍「${film.poster.beat}」不存在`)
+      else if (g && g.kind === 'guess') {
+        const gi = film.beats.indexOf(g as never), b = plan.beats[pi], html = renderToStaticMarkup(createElement('svg', null, b.beat.scene(eng.ctxAt(plan, pi, film.poster?.t ?? b.dur / 2)))), nums = [...html.matchAll(/>([^<]*\d[^<]*)</g)].flatMap(m => m[1].match(/\d[\d,]*(?:\.\d+)?/g) ?? []).map(x => +x.replace(/,/g, '')), hit = nums.find(x => x === g.truth || g.truth >= 100 && Math.abs(x / g.truth - 1) < .005)
+        if (pi > gi || hit !== undefined) warn.push(`封面可能剧透：${b.beat.id}${pi > gi ? ` 在猜数 ${g.id} 之后` : ''}${hit !== undefined ? `${pi > gi ? '，' : ' '}画面上写着答案 ${hit}` : ''}`)
+      }
       const need = eng.allLines(film), got = need.filter(x => voice[x.key]).length
       console.log(`${err.length ? '✗' : '✓'} ${id}「${film.title}」 ${film.beats.length} 拍 ${plan.total.toFixed(0)} 秒 台词 ${mn}${mx > mn ? `–${mx}` : ''} 字 互动 ${asks.length} 试渲 ${frames} 帧 配音 ${got}/${need.length}`)
     } catch (e) { err.push((e as Error).stack?.split('\n').slice(0, 4).join('\n') ?? String(e)); console.log(`✗ ${id}`) }
@@ -100,9 +110,20 @@ function values(a: import('../src/film/types.ts').Ask): (string | number)[] {
 }
 
 async function pictures() {
-  const S = await serve(), b = await chrome(), id = ids[0], errs: string[] = [], vars = opt('vars') ? `&vars=${opt('vars')}` : ''; let code = 0
-  try {
-    if (has('frame')) {
+  if (ids.length > 1 || has('all')) stop('出图一次只能一部片子')
+  { // 名字写错当场就说，别等浏览器
+    const L = await loader(), film = (await L.load(files[ids[0]])).default as Film, names = film.beats.map(b => b.id), shots = has('grid') ? opt('grid')!.split(',').map(s => s.split(':')) : [[opt('strip') ?? opt('frame'), opt('t')]]; await L.close()
+    for (const [b, t] of shots) { if (b && !names.includes(b) && !(+b >= 0 && +b < names.length)) stop(`${film.id} 没有「${b}」这一拍，有：${names.join(' ')}`); if (t && !/^\d+(\.\d+)?%?$/.test(t)) stop(`时间写秒数或百分比，比如 2.5、80%，不能是「${t}」`) }
+    for (const w of (opt('vars') ?? '').split(has('grid') ? '|' : '\n')) varsOf(film, w)
+  }
+  const S = await serve(), b = await chrome(), id = ids[0], errs: string[] = [], vars = opt('vars') && !has('grid') ? `&vars=${opt('vars')}` : ''; let code = 0
+  try { await again(async () => {
+    if (has('grid')) {
+      const shots = opt('grid')!.split(',').map(s => s.split(':')), ways = (opt('vars') || '').split('|'), cells: string[] = [], esc = (s: string) => s.replace(/[<&]/g, c => c === '<' ? '&lt;' : '&amp;')
+      for (const w of ways) for (const [beat, t = '50%'] of shots) { const p = await openFilm(b, S.url, id, `beat=${beat}&t=${encodeURIComponent(t)}${w ? `&vars=${w}` : ''}`, { width: 960, height: 540 }, errs); cells.push(`<div><img width=484 src="data:image/jpeg;base64,${(await p.screenshot({ type: 'jpeg', quality: 86 })).toString('base64')}"><div><b style="color:#d8ae56">${esc(beat)}</b> t=${esc(t)}　${esc(w)}</div></div>`); await p.close() }
+      const sheet = await b.newPage({ viewport: { width: shots.length * 492 + 10, height: 600 } }), out = `${mk(ROOT + '.shots/film')}/${id}-grid.jpg`
+      await sheet.setContent(`<body style="margin:0;padding:8px;background:#0a1d29;color:#f1e5c6;font:14px/1.45 'PingFang SC';display:grid;grid-template-columns:repeat(${shots.length},484px);gap:8px">${cells.join('')}</body>`); await sheet.screenshot({ path: out, type: 'jpeg', quality: 84, fullPage: true }); console.log(out)
+    } else if (has('frame')) {
       const beat = opt('frame'), t = opt('t') ?? '50%', out = `${mk(ROOT + '.shots/film')}/${id}-${beat}-${t.replace('%', 'p')}.jpg`
       const p = await openFilm(b, S.url, id, `beat=${beat}&t=${encodeURIComponent(t)}${vars}`, { width: 1600, height: 900 }, errs); await p.screenshot({ path: out, type: 'jpeg', quality: 88 }); console.log(out)
     } else {
@@ -114,7 +135,7 @@ async function pictures() {
       await sheet.setContent(`<body style="margin:0;padding:8px;background:#0a1d29;color:#f1e5c6;font:14px/1.45 'PingFang SC';display:grid;grid-template-columns:repeat(${cols},484px);gap:8px;align-items:start">${cells.map((c, i) => `<div><img width=484 src="data:image/jpeg;base64,${shots[i]}"><div><b style="color:#d8ae56">${esc(c.label)}</b>${c.lines.map(l => `<div>${esc(l)}</div>`).join('')}</div></div>`).join('')}</body>`)
       const out = `${mk(ROOT + '.shots/film')}/${id}${strip ? '-' + strip : ''}.jpg`; await sheet.screenshot({ path: out, type: 'jpeg', quality: 84, fullPage: true }); console.log(out)
     }
-  } catch (e) { errs.push((e as Error).message) } finally { await b.close(); await S.close() }
+  }) } catch (e) { errs.push((e as Error).message) } finally { await b.close(); await S.close() }
   if (errs.length) { console.log([...new Set(errs)].slice(0, 12).join('\n')); code = 1 }
   process.exit(code)
 }

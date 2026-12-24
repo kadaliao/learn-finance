@@ -3,8 +3,9 @@
 import { execFile } from 'node:child_process'
 import { promisify } from 'node:util'
 import { existsSync, mkdirSync, readdirSync, statSync, writeFileSync, readFileSync } from 'node:fs'
+import { cli } from './film-lib.mjs'
 const run = promisify(execFile)
-const root = new URL('..', import.meta.url).pathname, SRC = root + 'art-src/', OUT = root + 'public/art/', GEN = root + 'src/film/kit/art.gen.ts', force = process.argv.includes('--force')
+const root = new URL('..', import.meta.url).pathname, SRC = root + 'art-src/', OUT = root + 'public/art/', GEN = root + 'src/film/kit/art.gen.ts', force = cli({ force: 0 }).has('force')
 /** 一张素材表从左到右切成几件，名字按顺序 */
 const SHEETS = {
   'props/coins': ['coin', 'coin-flat', 'string', 'heap'],

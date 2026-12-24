@@ -1,8 +1,10 @@
 // 给影片配音。扫描全部台词（含每条分支），按「文字+音色+风格+模型」的哈希增量生成。
-//   node scripts/voice.ts [id…]            生成缺的；不写 id 就是全部影片
+//   node scripts/voice.ts <id…>            生成缺的；全部影片写 --all
 //   node scripts/voice.ts <id> --dry       只看还差几句
-//   node scripts/voice.ts <id> --listen [n]  让听写模型抽查 n 句（默认全部），列出和台词对不上的
-//   录完会自动听写一遍：念成外语、或和台词差太远的，自己换个说法重录。--check 把已有的也补听一遍
+//   node scripts/voice.ts <id> --listen [n | key,key…]  让听写模型抽查 n 句，或只听 key 里含这些字的几句（snow.low#2,read）；默认全部
+//   node scripts/voice.ts [id… | --all] --review   只读核对全部录音，把可疑的句子按影片列出来，不重录。听过的不再听
+//   核对的规矩：同音字放过；数字不一致算错；八字以内的短句和带数字的句子，增、漏、改一个字都列出来
+//   录完会自动听写一遍：念成外语、数字念错、或和台词差太远的，自己换个说法重录；别的可疑处列出来给人听。--check 把已有的也补听一遍
 //   node scripts/voice.ts <id> --redo <key 的一部分>   这几句重录（换一版语气）
 // 可以多个进程同时跑：全机共用 3 个名额，自动限速。
 import { execFile } from 'node:child_process'
@@ -13,12 +15,13 @@ import { promisify } from 'node:util'
 import { CAST, TTS_MODEL } from '../src/film/cast.ts'
 import { allLines } from '../src/film/engine.ts'
 import type { Film, Line, VoiceManifest } from '../src/film/types.ts'
+import { compare, type Verdict } from './hear.ts'
 // @ts-ignore 纯 js 工具
-import { ROOT, loader } from './film-lib.mjs'
+import { ROOT, cli, filmFiles, loader, stop } from './film-lib.mjs'
 
 const run = promisify(execFile), sleep = (ms: number) => new Promise(r => setTimeout(r, ms))
-const argv = process.argv.slice(2), has = (k: string) => argv.includes('--' + k), opt = (k: string) => { const i = argv.indexOf('--' + k); return i < 0 ? undefined : argv[i + 1] }
-const ids = argv.filter((a, i) => !a.startsWith('--') && !['--listen', '--redo'].includes(argv[i - 1]))
+const { ids, has, opt }: { ids: string[]; has(k: string): boolean; opt(k: string): string | undefined } = cli({ dry: 0, check: 0, review: 0, listen: 2, redo: 1 }, 2)
+if (ids.includes('_kit')) stop('_kit 是样张，不配音')
 const SCRIPTS = homedir() + '/.agents/skills/tts/scripts/', TMP = ROOT + '.shots/film/.voice', RAW = TMP + '/raw', SLOTS = ROOT + '.shots/film/.slots'
 mkdirSync(RAW, { recursive: true }); mkdirSync(SLOTS, { recursive: true })
 
@@ -32,7 +35,7 @@ function tempoOf(l: Line, sec: number): number { const n = ((l.read ?? l.text).m
 const hashOf = (l: Line) => createHash('sha1').update(rawHash(l) + CAST[l.who].pace + 'v4' + MAXGAP).digest('hex').slice(0, 14)
 
 const pidOf = (d: string) => { try { return readFileSync(d + '/pid', 'utf8') } catch { return '' } }
-/** 每次请求记一笔，--cost 用它算账 */
+/** 每次请求记一笔，算账用 */
 const LEDGER = TMP + '/ledger.jsonl', note = (o: object) => appendFileSync(LEDGER, JSON.stringify({ at: new Date().toISOString(), ...o }) + '\n')
 /** 占着名额的进程已经不在了 */
 const dead = (d: string) => { try { process.kill(+readFileSync(d + '/pid', 'utf8'), 0); return false } catch (e) { return (e as { code?: string }).code === 'ESRCH' } }
@@ -56,16 +59,18 @@ function squeeze(x: Float32Array): Float32Array {
 }
 /** 短句偶尔会被念成外语（「看好了」念成 can holler）。录完听写一遍，不像就重录 */
 const HEAR = TMP + '/heard', bare = (s: string) => s.replace(/[^\u4e00-\u9fff]/g, ''); mkdirSync(HEAR, { recursive: true })
-async function hear(l: Line, wav: string): Promise<{ ok: boolean; got: string }> {
+async function hear(l: Line, wav: string): Promise<{ ok: boolean; got: string; v: Verdict }> {
   const got = (await run('python3', [SCRIPTS + 'listen.py', wav, '--ask', '逐字写出听到的话。听到什么语言就写什么语言。数字写成汉字。'], { timeout: 60_000 })).stdout.trim(), a = [...bare(l.read ?? l.text)], b = [...bare(got)], abc = (got.match(/[a-z]+/gi) ?? []).length
   let row = new Array(b.length + 1).fill(0) as number[]; for (const c of a) { const next = [0]; b.forEach((d, j) => next.push(c === d ? row[j] + 1 : Math.max(row[j + 1], next[j]))); row = next }
-  return { ok: a.length < 2 || row[b.length] / a.length >= (a.length < 6 ? .4 : .5) && abc <= ((l.read ?? l.text).match(/[a-z]+/gi) ?? []).length + 1, got }
+  const v = compare(l.read ?? l.text, got)
+  return { v, got, ok: !v.number && (a.length < 2 || row[b.length] / a.length >= (a.length < 6 ? .4 : .5) && abc <= ((l.read ?? l.text).match(/[a-z]+/gi) ?? []).length + 1) }
 }
 async function verify(l: Line, raw: string, part: string) {
   const mark = `${HEAR}/${rawHash(l)}`; if (existsSync(mark)) return
   for (let k = 0; ; k++) {
     let h; try { h = await hear(l, raw) } catch { console.log(`  没能核对：${l.text.slice(0, 20)}`); return }
-    if (h.ok) { writeFileSync(mark, h.got); return }
+    if (h.v.look) { try { const h2 = await hear(l, raw); if (h2.ok && !h2.v.look) h = h2 } catch { /* 用第一遍的 */ } } // 听写自己也会听错，可疑的再听一遍
+    if (h.ok) { writeFileSync(mark, h.got); if (h.v.look && !h.v.mood) console.log(`  要人听一下（${h.v.diffs.join('、')}）：${l.read ?? l.text} → ${h.got.replace(/\s+/g, ' ')}`); return }
     console.log(`  念错了，${k < 3 ? '重录' : '留着，要人听'}：${l.text.slice(0, 20)} → ${h.got.replace(/\s+/g, ' ').slice(0, 40)}`); if (k >= 3) return
     await slot(() => run('python3', [SCRIPTS + 'tts.py', l.read ?? l.text, '-o', part, '--voice', CAST[l.who].tts, '--model', TTS_MODEL, '--style', TONGUE + (k < 1 ? styleOf(l) : CAST[l.who].style)], { timeout: 140_000 })); renameSync(part, raw); note({ raw: rawHash(l), ok: true, again: true, n: [...(l.read ?? l.text)].length })
   }
@@ -93,14 +98,14 @@ async function speak(l: Line, out: string, fresh: boolean): Promise<{ dur: numbe
   return { dur: +dur.toFixed(3), env: e.map(v => Math.min(9, Math.round(v / top * 8))).join('') }
 }
 
-const L = await loader(), files = Object.fromEntries((readdirSync(ROOT + 'src/film/films', { recursive: true }) as string[]).filter(f => f.endsWith('.tsx') && !f.split('/').pop()!.startsWith('_')).map(f => [f.split('/').pop()!.replace('.tsx', ''), f]))
+const L = await loader(), files: Record<string, string> = filmFiles()
 let failed = 0
-for (const id of ids.length ? ids : Object.keys(files)) {
-  if (!files[id]) { console.log(`没有影片 ${id}`); failed++; continue }
-  const film = (await L.load('/src/film/films/' + files[id])).default as Film, dir = `${ROOT}public/film/${id}`, mf = dir + '/voice.json'
-  mkdirSync(dir, { recursive: true })
+for (const id of ids) {
+  const film = (await L.load(files[id])).default as Film, dir = `${ROOT}public/film/${id}`, mf = dir + '/voice.json'
+  if (!has('review')) mkdirSync(dir, { recursive: true })
   const all = allLines(film), old: VoiceManifest = existsSync(mf) ? JSON.parse(readFileSync(mf, 'utf8')) : {}, now: VoiceManifest = {}, redo = opt('redo'), t0 = Date.now()
   if (has('listen')) { await listen(id, all, old, dir); continue }
+  if (has('review')) { await review(id, all, old, dir); continue }
   const todo: typeof all = []
   // 哈希对得上就沿用（重录过的哈希带 +n）；台词挪了位置、改了拍名，也能从旧清单里认出来
   const known = new Map(Object.values(old).map(v => [v.hash.split('+')[0], v]))
@@ -120,11 +125,30 @@ for (const id of ids.length ? ids : Object.keys(files)) {
 }
 await L.close(); await sleep(50); process.exit(failed ? 1 : 0)
 
+/** 听一段成品 mp3，写出听到的字 */
+async function dictate(file: string, wav: string): Promise<string> {
+  await run('ffmpeg', ['-v', 'error', '-y', '-i', file, '-ar', '16000', '-ac', '1', wav]); let got = ''
+  for (let k = 0; k < 4 && !got; k++) try { got = (await run('python3', [SCRIPTS + 'listen.py', wav, '--ask', '只逐字写出听到的中文，数字写成汉字，不要任何别的话。'], { timeout: 90_000 })).stdout.trim() } catch { await sleep(2500 * (k + 1)) }
+  rmSync(wav, { force: true }); return got
+}
+function grade(v: Verdict, got: string) { return !got ? '没听到' : v.number ? '数字不对' : !v.look ? '' : v.mood ? '语气词' : v.near ? '近音' : '改了字' }
 async function listen(id: string, all: ReturnType<typeof allLines>, m: VoiceManifest, dir: string) {
-  const uniq = [...new Map(all.filter(x => m[x.key]).map(x => [m[x.key].file, x])).values()], n = +(opt('listen') ?? 0) || uniq.length, pick = uniq.filter((_, i) => i % Math.ceil(uniq.length / n) === 0)
-  const norm = (s: string) => s.replace(/[^\u4e00-\u9fff0-9a-zA-Z]|[儿啊呀呢]/g, '').replace(/[她它]/g, '他').replace(/蛮/g, '满')
-  for (const x of pick) { const wav = `${TMP}/listen-${process.pid}.wav`, want = norm(x.line.read ?? x.line.text)
-    await run('ffmpeg', ['-v', 'error', '-y', '-i', `${dir}/${m[x.key].file.split('/').pop()}`, '-ar', '16000', '-ac', '1', wav])
-    let got = ''; for (let k = 0; k < 4 && !got; k++) try { got = (await run('python3', [SCRIPTS + 'listen.py', wav, '--ask', '只逐字写出听到的中文，数字写成汉字，不要任何别的话。'], { timeout: 90_000 })).stdout.trim() } catch { await sleep(2500 * (k + 1)) }
-    const g = norm(got); console.log(`${g === want ? '✓' : '？'} ${id} ${x.key}  台词：${x.line.read ?? x.line.text}${g === want ? '' : `\n     听到：${got.slice(0, 120)}`}`) }
+  const uniq = [...new Map(all.filter(x => m[x.key]).map(x => [m[x.key].file, x])).values()], arg = opt('listen'), keys = arg && !/^\d+$/.test(arg) ? arg.split(',') : undefined, n = keys ? 0 : +(arg ?? 0) || uniq.length
+  const pick = keys ? all.filter(x => m[x.key] && keys.some(k => x.key.includes(k))) : uniq.filter((_, i) => i % Math.ceil(uniq.length / n) === 0)
+  if (!pick.length) { console.log(`${id}：没有配过音的台词对得上「${arg}」。key 有：${all.map(x => x.key).join(' ')}`); failed++; return }
+  for (const x of pick) { const want = x.line.read ?? x.line.text, got = await dictate(`${dir}/${m[x.key].file.split('/').pop()}`, `${TMP}/listen-${process.pid}.wav`), v = compare(want, got), g = grade(v, got)
+    console.log(`${g ? '？' : '✓'} ${id} ${x.key}  台词：${want}${g || v.diffs.length ? `\n     听到：${got.replace(/\s+/g, ' ').slice(0, 120)}${g ? `   【${g}】` : ''}${v.diffs.length ? ` ${v.diffs.join('、')}` : ''}` : ''}`) }
+}
+/** 只读核对。听写结果按录音文件名记下来，改了规矩可以不花钱重判；可疑的再听一遍，两遍都可疑才列 */
+async function review(id: string, all: ReturnType<typeof allLines>, m: VoiceManifest, dir: string) {
+  const box = `${TMP}/dictated`; mkdirSync(box, { recursive: true })
+  const todo = [...new Map(all.filter(x => m[x.key] && m[x.key].hash.split('+')[0] === hashOf(x.line)).map(x => [m[x.key].file, x])).values()], stale = all.filter(x => !m[x.key] || m[x.key].hash.split('+')[0] !== hashOf(x.line)).length, count = todo.length, out: { x: typeof all[number]; g: string; got: string; v: Verdict }[] = []
+  await Promise.all(Array.from({ length: 3 }, async (_, w) => { for (let x = todo.shift(); x; x = todo.shift()) { const name = m[x.key].file.split('/').pop()!, want = x.line.read ?? x.line.text, mark = `${box}/${name.replace('.mp3', '')}.json`
+    const heard: string[] = existsSync(mark) ? JSON.parse(readFileSync(mark, 'utf8')) : []
+    let v = compare(want, heard[0] ?? ''), got = heard[0] ?? ''
+    for (let k = 0; k < 2; k++) { if (!heard[k]) { const h = await dictate(`${dir}/${name}`, `${TMP}/review-${process.pid}-${w}.wav`); if (!h) break; heard[k] = h; writeFileSync(mark, JSON.stringify(heard)) } const q = compare(want, heard[k]); if (!k || !q.look || q.diffs.length < v.diffs.length) { v = q; got = heard[k] } if (!q.look) break }
+    const g = grade(v, got); if (g) out.push({ x, g, got, v }) } }))
+  const rank = ['没听到', '数字不对', '改了字', '近音', '语气词'], mood = out.filter(o => o.g === '语气词'); out.sort((a, b) => rank.indexOf(a.g) - rank.indexOf(b.g))
+  console.log(`${out.length > mood.length ? '？' : '✓'} ${id}：核对 ${count} 句，可疑 ${out.length - mood.length}${mood.length ? `，另有 ${mood.length} 句只差语气词（${mood.map(o => `${o.x.key} ${o.v.diffs.join('、')}`).join('；')}）` : ''}${stale ? `，另有 ${stale} 句还没配音或台词改过` : ''}`)
+  for (const { x, g, got, v } of out) if (g !== '语气词') console.log(`   【${g}】${x.key}  ${CAST[x.line.who].name || '旁白'}：${x.line.read ?? x.line.text}\n        听到：${got.replace(/\s+/g, ' ').slice(0, 120)}   ${v.diffs.join('、')}`)
 }

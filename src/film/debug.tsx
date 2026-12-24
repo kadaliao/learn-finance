@@ -18,7 +18,8 @@ import { trackOf } from './mix.ts'
 import { FILM_IDS, loadFilm } from './registry.ts'
 import { Stage } from './Stage.tsx'
 import { auditText } from './audit.ts'
-import type { Vars, VoiceManifest } from './types.ts'
+import type { Vars } from './types.ts'
+import { loadVoice } from './voice.ts'
 
 const q = new URLSearchParams(location.search), id = q.get('id')
 const root = createRoot(document.getElementById('root')!)
@@ -26,11 +27,11 @@ const root = createRoot(document.getElementById('root')!)
 /** 一帧完整的画面：舞台 + 字幕 + 互动点。waited 是互动点停下后的秒数 */
 function Still({ plan, index, t, waited = -1, hold = ASK_HOLD, reduced }: { plan: Plan; index: number; t: number; waited?: number; hold?: number; reduced?: boolean }) {
   const b = plan.beats[index], a = isAsk(b.beat) ? b.beat : undefined, cap = waited < 0 ? captionAt(b, t) : undefined
-  let live: number | string | undefined, picked = -1
-  if (a && waited >= 0) { // 自动演示：先停在起点，再拨到 auto，再按下
+  let live: number | string | undefined, picked = -1; const want = a ? plan.vars[a.id] ?? a.auto : '' // &vars= 给了就用给的
+  if (a && waited >= 0) { // 自动演示：先停在起点，再拨到要选的值，再按下
     const k = Math.max(0, Math.min(1, (waited / hold - .3) / .5)), e = k * k * (3 - 2 * k)
-    live = a.kind === 'choose' ? (k > .5 ? a.auto : '') : Math.round((a.start + (a.auto - a.start) * e - a.min) / a.step) * a.step + a.min
-    if (waited >= hold) { live = a.auto; picked = waited - hold }
+    live = a.kind === 'choose' ? (k > .5 ? want : '') : Math.round((a.start + (+want - a.start) * e - a.min) / a.step) * a.step + a.min
+    if (waited >= hold) { live = want; picked = waited - hold }
   } else if (a) live = a.kind === 'choose' ? '' : a.start
   return <div className="film film-still"><Stage plan={plan} index={index} t={t + Math.max(0, waited)} live={live} picked={picked} reduced={reduced} />
     <div className={`film-desk${a && waited >= 0 ? ' ask' : ''}`}>
@@ -46,8 +47,12 @@ const tick = () => new Promise(r => requestAnimationFrame(r))
 async function main() {
   if (!id) return root.render(<ul style={{ color: '#f1e5c6', font: '18px/2 sans-serif' }}>{FILM_IDS.map(x => <li key={x}><a style={{ color: '#d8ae56' }} href={`?id=${x}`}>{x}</a>　<a style={{ color: '#a9cdb8' }} href={`?id=${x}&board=1`}>故事板</a></li>)}</ul>)
   const film = id === '_kit' ? (await import('./films/_kit.tsx')).default : await loadFilm(id), vars: Vars = Object.fromEntries((q.get('vars') ?? '').split(',').filter(Boolean).map(s => { const [k, v] = s.split(':'); return [k, isNaN(+v) ? v : +v] }))
-  const voice: VoiceManifest = await fetch(`${import.meta.env.BASE_URL}film/${id}/voice.json`).then(r => r.ok && /json/.test(r.headers.get('content-type') ?? '') ? r.json() : {}).catch(() => ({}))
+  const still = ['audit', 'poster', 'render', 'board', 'cells', 'beat', 't'].some(k => q.has(k)), { voice, bad } = still ? await loadVoice(id) : { voice: {}, bad: undefined }
+  document.body.dataset.voice = String(Object.keys(voice).length) // film-lib 会和硬盘上的清单对一下
+  if (bad) { document.body.dataset.fail = bad; return root.render(<p role="alert" style={{ margin: 0, padding: 24, font: '22px/1.6 sans-serif', color: '#fff', background: '#8c2a1e' }}>{bad}</p>) }
   const plan = buildPlan(film, vars, voice), beatQ = q.get('beat'), bi = beatQ === null ? 0 : isNaN(+beatQ) ? plan.beats.findIndex(b => b.beat.id === beatQ) : +beatQ
+  if (!plan.beats[bi]) throw new Error(`没有「${beatQ}」这一拍，有：${plan.beats.map(b => b.beat.id).join(' ')}`)
+  for (const k in vars) if (!film.beats.some(b => b.id === k && isAsk(b))) throw new Error(`没有互动点「${k}」，有：${film.beats.filter(isAsk).map(b => b.id).join(' ')}`)
   const reduced = q.has('reduced'), frame = async (n: ReactNode) => { flushSync(() => root.render(n)); await settle(); await tick(); await tick(); document.body.dataset.ready = '1' }
 
   if (q.has('audit')) { // 给 film-check.ts：换一组选择，从头到尾隔一会儿看一帧，记下有毛病的字
@@ -96,4 +101,5 @@ function Player({ film }: { film: Awaited<ReturnType<typeof loadFilm>> }) {
   const [log, set] = useState(''); useEffect(() => { document.title = film.title }, [film])
   return <><FilmPlayer film={film} onEnd={() => set('演完了')} autoPlay={q.has('auto')} /><p id="log" style={{ color: '#d8ae56', margin: 8 }}>{log}</p></>
 }
-void main()
+// 出图的脚本在等 ready，出了错要马上告诉它，不然它会空等两分钟
+main().catch(e => { document.body.dataset.fail = (e as Error).message; throw e })

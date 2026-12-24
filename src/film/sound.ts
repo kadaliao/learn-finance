@@ -3,11 +3,13 @@ import { BED, TAU } from './mix.ts'
 import type { Sfx } from './types.ts'
 
 const base = import.meta.env.BASE_URL + 'film/'
+/** 有一句配音取不到时通知播放器 */
+export const lost = new Set<(bad: string) => void>()
 const blobs = new Map<string, Promise<string | undefined>>()
 /** 预先取回来，切镜时就不用等网 */
 export function preload(url: string): Promise<string | undefined> {
   let p = blobs.get(url)
-  if (!p) blobs.set(url, p = fetch(base + url).then(r => r.ok ? r.blob() : Promise.reject(new Error(String(r.status)))).then(URL.createObjectURL).catch(() => undefined))
+  if (!p) blobs.set(url, p = fetch(base + url).then(r => r.ok ? r.blob() : Promise.reject(new Error(String(r.status)))).then(URL.createObjectURL).catch(e => { const bad = `配音没有取到：${url}（${(e as Error).message}）`; console.error(bad); lost.forEach(f => f(bad)); return undefined }))
   return p
 }
 const ready = new Map<string, string | undefined>()
@@ -32,20 +34,27 @@ export class FilmSound {
     if (!p) this.bufs.set(f, p = fetch(base + f).then(r => r.ok ? r.arrayBuffer() : Promise.reject(new Error(f))).then(b => this.ac!.decodeAudioData(b)).catch(() => undefined))
     return p
   }
-  /** 把台词对准：该放哪个文件、放到第几秒、几倍速。返回正在放的那段的真实秒数，没在放就是 undefined */
+  /** 把台词对准：该放哪个文件、放到第几秒、几倍速。返回正在放的那段的真实秒数，没在放就是 undefined。
+   *  以声音为准：画面掉帧时声音会跑在前面，由画面去追，不把声音往回拽 */
   sync(file: string | undefined, at: number, rate: number, playing: boolean): number | undefined {
     if (!this.els.length) return
     if (!file) { if (this.file) { this.els[this.cur].pause(); this.file = undefined } return }
     const url = ready.get(file)
     if (!url) { if (!isWarm(file)) warm(file); this.els[this.cur].pause(); this.file = undefined; return }
     let a = this.els[this.cur]
-    if (this.file !== file) { a.pause(); this.cur = 1 - this.cur; a = this.els[this.cur]; a.src = url; a.currentTime = at; this.file = file }
+    if (this.file !== file) { a.pause(); this.cur = 1 - this.cur; a = this.els[this.cur]; if (a.src !== url) a.src = url; if (at || a.currentTime) a.currentTime = at; this.file = file }
     if (a.playbackRate !== rate) a.playbackRate = rate
     if (!playing) { if (!a.paused) a.pause(); if (Math.abs(a.currentTime - at) > .05) a.currentTime = at; return }
-    if (Math.abs(a.currentTime - at) > .4 && !a.seeking) a.currentTime = at
+    if (at - a.currentTime > .4 && !a.seeking) a.currentTime = at
     if (a.paused && !a.ended) a.play().catch(() => {})
     return a.paused || a.seeking || a.readyState < 3 || a.ended ? undefined : a.currentTime
   }
+  /** 跳到别处之前调：下次 sync 会重新对准 */
+  cut() { if (this.file) this.els[this.cur].pause(); this.file = undefined }
+  /** 下一句先装进另一个 <audio>，到点就能出声 */
+  prime(file: string) { const u = ready.get(file), a = this.els[1 - this.cur]; if (u && a && this.file !== file && a.src !== u) { a.src = u; a.load() } }
+  /** 这句台词是不是已经在放了 */
+  on(file: string) { return this.file === file }
   setMuted(m: boolean) { this.muted = m; this.els.forEach(a => { a.muted = m }); if (this.out) this.out.gain.setTargetAtTime(m ? 0 : 1, this.ac!.currentTime, .05) }
   /** 垫乐：放映时起，说话时压低 */
   setBed(playing: boolean, talking: boolean) {
