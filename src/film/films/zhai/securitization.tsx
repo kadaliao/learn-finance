@@ -98,7 +98,7 @@ const tally = (first: string): Line[] => [{ who: 'laozhou', text: first, style: 
 const film: Film = {
   id: 'securitization', title: '一百扇窗', music: 'you',
   logline: '一百张没人要的借条，切成三张票，忽然人人抢。坏账去哪儿了？',
-  poster: { beat: 'year', t: 6 },
+  poster: { beat: 'pick', t: 4 },
   beats: [
     {
       kind: 'shot', id: 'open', enter: 'cut', cues: [{ at: { line: 0, dt: .1 }, sfx: 'page' }],

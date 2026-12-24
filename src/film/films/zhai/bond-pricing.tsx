@@ -49,7 +49,7 @@ const Rig = ({ c, y, children, ...o }: { c: FrameCtx; y: number; hidePrice?: boo
 const film: Film = {
   id: 'bond-pricing', title: '原价让给你', music: 'xing',
   logline: '阿舟把一张稳稳当当的票原价让给阿满，一分不赚。便宜在哪儿？',
-  poster: { beat: 'bet', t: 6 },
+  poster: { beat: 'board', t: 5 },
   beats: [
     {
       kind: 'shot', id: 'offer', enter: 'cut', cues: [{ at: .1, sfx: 'water', gain: .35 }, { at: { line: 1, dt: 0 }, sfx: 'coins', gain: .5 }],

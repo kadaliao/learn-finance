@@ -1,0 +1,200 @@
+{
+ "open#0": {
+  "file": "bond-basics/c4217a8d7fdc6b.mp3",
+  "hash": "c4217a8d7fdc6b",
+  "dur": 2.107,
+  "env": "696775795778478200476786000"
+ },
+ "open#1": {
+  "file": "bond-basics/0e0f12f317543b.mp3",
+  "hash": "0e0f12f317543b",
+  "dur": 2.026,
+  "env": "88433596510016854445477200"
+ },
+ "open#2": {
+  "file": "bond-basics/3718a187d78a38.mp3",
+  "hash": "3718a187d78a38",
+  "dur": 3.831,
+  "env": "43587896378897463100007777747668605564544145200"
+ },
+ "cut#0": {
+  "file": "bond-basics/691a806d2bdcb1.mp3",
+  "hash": "691a806d2bdcb1",
+  "dur": 4.918,
+  "env": "9837277432454230000006869700176686716600067687825720048656100"
+ },
+ "sold.few#0": {
+  "file": "bond-basics/2b5920317afff0.mp3",
+  "hash": "2b5920317afff0",
+  "dur": 1.996,
+  "env": "1487865322111101143455400"
+ },
+ "sold.few#1": {
+  "file": "bond-basics/c45406ff1b315d.mp3",
+  "hash": "c45406ff1b315d",
+  "dur": 2.336,
+  "env": "266776751000887754300598455000"
+ },
+ "sold.some#0": {
+  "file": "bond-basics/53085c03e9e8f1.mp3",
+  "hash": "53085c03e9e8f1",
+  "dur": 1.832,
+  "env": "58777887104764486344200"
+ },
+ "sold.some#1": {
+  "file": "bond-basics/311aa5c347588a.mp3",
+  "hash": "311aa5c347588a",
+  "dur": 1.873,
+  "env": "487856868853000598537200"
+ },
+ "sold.all#0": {
+  "file": "bond-basics/7d95428f181fe8.mp3",
+  "hash": "7d95428f181fe8",
+  "dur": 1.619,
+  "env": "486836720016987647300"
+ },
+ "sold.all#1": {
+  "file": "bond-basics/9b6a542d46fc99.mp3",
+  "hash": "9b6a542d46fc99",
+  "dur": 1.285,
+  "env": "78784424003435500"
+ },
+ "terms#0": {
+  "file": "bond-basics/e997452c0954a2.mp3",
+  "hash": "e997452c0954a2",
+  "dur": 3.898,
+  "env": "983387000496375344000897746216400257665004634300"
+ },
+ "terms#1": {
+  "file": "bond-basics/fb90ec994f7606.mp3",
+  "hash": "fb90ec994f7606",
+  "dur": 5.868,
+  "env": "587955100499750001797640014274472004485576233130006663240004430017104600"
+ },
+ "owner#0": {
+  "file": "bond-basics/5bb310008989e7.mp3",
+  "hash": "5bb310008989e7",
+  "dur": 2.022,
+  "env": "86100445968721644475874100"
+ },
+ "owner#1": {
+  "file": "bond-basics/9abbb7ca5879ed.mp3",
+  "hash": "9abbb7ca5879ed",
+  "dur": 5.524,
+  "env": "07945735434249510486574861000008763735565004644554420242376521119300"
+ },
+ "owner#2": {
+  "file": "bond-basics/c75697f7cc8080.mp3",
+  "hash": "c75697f7cc8080",
+  "dur": 1.674,
+  "env": "2497255854122368653000"
+ },
+ "owner#3": {
+  "file": "bond-basics/7f833e5a9e45c9.mp3",
+  "hash": "7f833e5a9e45c9",
+  "dur": 2.708,
+  "env": "2697834433100025794323000445822300"
+ },
+ "claim#0": {
+  "file": "bond-basics/aaa74ce3ffd548.mp3",
+  "hash": "aaa74ce3ffd548",
+  "dur": 2.068,
+  "env": "49646682000138586432222200"
+ },
+ "claim#1": {
+  "file": "bond-basics/bcd166dc4cdb3c.mp3",
+  "hash": "bcd166dc4cdb3c",
+  "dur": 2.41,
+  "env": "006468657966987747244751765710"
+ },
+ "claim#2": {
+  "file": "bond-basics/ef2012da6ac9bd.mp3",
+  "hash": "ef2012da6ac9bd",
+  "dur": 1.251,
+  "env": "01432433863559000"
+ },
+ "who#0": {
+  "file": "bond-basics/a2f8cee278aa78.mp3",
+  "hash": "a2f8cee278aa78",
+  "dur": 1.948,
+  "env": "5846576654017208855645200"
+ },
+ "pay.husan#0": {
+  "file": "bond-basics/f5f4a0d0a9752c.mp3",
+  "hash": "f5f4a0d0a9752c",
+  "dur": 1.074,
+  "env": "00788645167200"
+ },
+ "pay.husan#1": {
+  "file": "bond-basics/e48186fb696536.mp3",
+  "hash": "e48186fb696536",
+  "dur": 1.786,
+  "env": "37583453596005454466100"
+ },
+ "pay.husan#2": {
+  "file": "bond-basics/b71fb08629185f.mp3",
+  "hash": "b71fb08629185f",
+  "dur": 2.827,
+  "env": "36313451004885339100144500022542510"
+ },
+ "pay.azhou#0": {
+  "file": "bond-basics/9bdc5dd3c8e6f1.mp3",
+  "hash": "9bdc5dd3c8e6f1",
+  "dur": 1.071,
+  "env": "79747884333100"
+ },
+ "pay.azhou#1": {
+  "file": "bond-basics/7465b83feda2ca.mp3",
+  "hash": "7465b83feda2ca",
+  "dur": 2.727,
+  "env": "0027876888410009541662055122643200"
+ },
+ "pay.azhou#2": {
+  "file": "bond-basics/cfd943be9a5b0d.mp3",
+  "hash": "cfd943be9a5b0d",
+  "dur": 0.999,
+  "env": "0068259632100"
+ },
+ "pass#0": {
+  "file": "bond-basics/43e9c84ce25c96.mp3",
+  "hash": "43e9c84ce25c96",
+  "dur": 3.123,
+  "env": "454335768257422000199884765660001569100"
+ },
+ "pass#1": {
+  "file": "bond-basics/c710c50228291b.mp3",
+  "hash": "c710c50228291b",
+  "dur": 5.283,
+  "env": "38785387233000001666366587442049544655631000496572059377512441400"
+ },
+ "year#0": {
+  "file": "bond-basics/5f6e19872dd2a4.mp3",
+  "hash": "5f6e19872dd2a4",
+  "dur": 4.431,
+  "env": "0017756587213932160002866966165200067426100485400188000"
+ },
+ "redeem#0": {
+  "file": "bond-basics/e0e3a04b20859f.mp3",
+  "hash": "e0e3a04b20859f",
+  "dur": 5.074,
+  "env": "79979876675005663316663617986743220001233310000313431142212200"
+ },
+ "end#0": {
+  "file": "bond-basics/a64567f8b14fd9.mp3",
+  "hash": "a64567f8b14fd9",
+  "dur": 1.394,
+  "env": "157676104468228300"
+ },
+ "end#1": {
+  "file": "bond-basics/e08f59098e89c9.mp3",
+  "hash": "e08f59098e89c9",
+  "dur": 2.309,
+  "env": "38855961000068788876487664200"
+ },
+ "end#2": {
+  "file": "bond-basics/84207f3c226ff1.mp3",
+  "hash": "84207f3c226ff1",
+  "dur": 3.443,
+  "env": "5532796414287442000128867424680001124863200"
+ }
+}
