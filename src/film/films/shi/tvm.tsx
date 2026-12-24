@@ -1,5 +1,5 @@
 import { useId, type ReactNode } from 'react'
-import { Actor, Arrow, Backdrop, BigNum, C, Cam, CoinRain, E, Fade, Formula, Pile, Prop, Ring, Scale, Stack, T, Tag, clamp, fmt, lerp, pulse, ramp, sway, track, type Film, type FrameCtx, type Line } from '../../kit/index.ts'
+import { Actor, Arrow, Backdrop, BigNum, C, Cam, CoinRain, E, Fade, Formula, Pile, Prop, Ring, Scale, Stack, T, Tag, clamp, fmt, lerp, pulse, ramp, spot, sway, track, type Film, type FrameCtx, type Line } from '../../kit/index.ts'
 
 // 全片的数：今天一万，或者三年后一万一；钱庄年利 4%，利滚利。一枚铜钱代表 100 元
 const NOW = 10000, LATER = 11000, R = .04, THIN = .03, N = 3, ASK = 5
@@ -138,20 +138,18 @@ const film: Film = {
         { who: 'narrator', text: '往后搬，一年乘一回，叫终值。', rest: .1 },
         { who: 'narrator', text: '往前搬，一年除一回，叫现值。站到同一天，才好比大小。' },
       ],
+      // 公式写在四扇屏风上。小阿满托着钱往右走一趟、往左走一趟，箭头是她的脚印
       scene: c => {
-        const a = c.at(0, .02), b = c.at(1, .02), xl = 190, xr = 1410
-        // 一行：两头各一堆，阿满推着钱从一头走到另一头，走到哪天就是哪天的数
-        const row = (y: number, t0: number, y0: number, y1: number, v: number, color: string, name: string, show: number) => { const k = ramp(c.t, t0 + .2, t0 + 2.2, E.io), back = y1 < y0, X = (yr: number) => lerp(xl + 130, xr - 130, yr / N), s = back ? -1 : 1, d0 = X(y0), d1 = X(y1), end = v * (1 + R) ** (y1 - y0), px = y0 === 0 ? xl : xr, qx = y0 === 0 ? xr : xl
-          return <g opacity={ramp(c.t, show, show + .4)}><Heap v={v} x={px} y={y + 8} w={36} /><T x={px} y={y + 66} size={48} color={color}>{yuan(v)}</T>
-            {k > .95 && <g opacity={clamp(k * 20 - 19)}><Heap v={end} x={qx} y={y + 8} w={36} /><T x={qx} y={y + 66} size={48} color={color}>{yuan(end)}</T></g>}
-            <Arrow from={[d0, y + 12]} to={[d1, y + 12]} bend={0} w={11} color={color} p={k} />
-            <Actor c={c} who="aman" pose={k >= 1 ? 'cheer' : 'think'} face={back ? 'L' : 'R'} x={[[t0 + .2, d0 + s * 40], [t0 + 2.2, d1 - s * 40]]} y={y} h={168} shadow={false} />
-            <Fade c={c} from={t0 + 1.6}><Tag x={800} y={y - 92} size={46} color={color}>{name}</Tag></Fade></g> }
-        return <Cam c={c} path={[[0, 800, 450, 1]]}><Backdrop set="silk" />
-          <T x={xl} y={92} size={50}>今天</T><T x={xr} y={92} size={50}>三年后</T>
-          {row(258, a, 0, N, NOW, C.zhusha, '往后搬：终值', .2)}{row(562, b, N, 0, LATER, C.shiqing, '往前搬：现值', b - .3)}
-          <Formula c={c} at={a + .3} x={800} y={330} size={58} tex={String.raw`\k{p}{10{,}000}\times(1+\k{r}{4\%})^{\k{n}{3}}\approx\k{f}{11{,}249}`} parts={{ p: { at: a + .3, color: C.zhusha }, r: { at: a + .6, color: C.zheshi }, n: { at: a + .9 }, f: { at: a + 2, color: C.zhusha } }} />
-          <Formula c={c} at={b + .3} x={800} y={636} size={58} tex={String.raw`\k{f}{11{,}000}\div(1+\k{r}{4\%})^{\k{n}{3}}\approx\k{p}{9{,}779}`} parts={{ f: { at: b + .3, color: C.shiqing }, r: { at: b + .6, color: C.zheshi }, n: { at: b + .9 }, p: { at: b + 2, color: C.shiqing } }} />
+        const a = c.at(0, .12), b = c.at(1, .1), T1 = Math.max(1.6, b - a - .7), T2 = 2.6, back = c.t >= b - .25
+        const k1 = ramp(c.t, a, a + T1, E.io), k2 = ramp(c.t, b, b + T2, E.io), d = back ? N * (1 - k2) : N * k1, v = back ? grow(LATER, d - N) : grow(NOW, d)
+        const color = back ? C.shiqing : C.zhusha, x = mid(d), h = 205, y = 618 - Math.abs(Math.sin(d * Math.PI * 3)) * 12, face = back ? 'L' as const : 'R' as const, hand = spot('aman', 'cheer', 'hand', { x, y, h, face })
+        return <Cam c={c} path={[[0, 800, 450, 1], [c.dur, 800, 440, 1.03]]}><Backdrop set="shop" soft={1} dim={.35} /><Screen />
+          {[0, 1, 2, 3].map(i => <path key={i} d={fold(i)} fill="#f3e7c6" opacity=".5" />)}{[0, 1, 2, 3].map(i => <Tag key={i} x={mid(i)} y={TOP + 58} size={40} color={Math.abs(d - i) < .5 ? C.zhusha : C.mo}>{DAY[i]}</Tag>)}
+          <Formula c={c} at={a} x={690} y={228} size={58} tex={String.raw`\k{p}{10{,}000}\times(1+\k{r}{4\%})^{\k{n}{3}}\approx\k{f}{11{,}249}`} parts={{ p: { at: a, color: C.zhusha }, r: { at: a + .3, color: C.zheshi }, n: { at: a + .6 }, f: { at: a + T1 - .2, color: C.zhusha } }} />
+          <Formula c={c} at={b} x={690} y={328} size={58} tex={String.raw`\k{f}{11{,}000}\div(1+\k{r}{4\%})^{\k{n}{3}}\approx\k{p}{9{,}779}`} parts={{ f: { at: b, color: C.shiqing }, r: { at: b + .3, color: C.zheshi }, n: { at: b + .6 }, p: { at: b + T2 - .2, color: C.shiqing } }} />
+          <Fade c={c} from={c.at(0, .7)}><Tag x={1350} y={224} size={46} color={C.zhusha}>终值</Tag></Fade><Fade c={c} from={c.at(1, .35)}><Tag x={1350} y={326} size={46} color={C.shiqing}>现值</Tag></Fade>
+          <Arrow from={[mid(0), 632]} to={[mid(3), 632]} bend={0} w={12} color={C.zhusha} p={k1} /><Arrow from={[mid(3), 654]} to={[mid(0), 654]} bend={0} w={12} color={C.shiqing} p={k2} />
+          <Actor c={c} who="aman" pose="cheer" face={face} x={x} y={y} h={h} shadow={false} /><Heap v={v} x={hand[0]} y={hand[1] + 8} w={24} /><T x={x + (back ? 190 : -190) * (back ? (d > 2.6 ? -1 : 1) : (d < .4 ? -1 : 1))} y={548} size={56} halo color={color}>{yuan(v)}</T>
         </Cam>
       },
     },
