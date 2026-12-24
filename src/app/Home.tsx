@@ -7,7 +7,7 @@ import { Boundary, Icon, Scene, Spring, WATER_WORD } from './art.tsx'
 import { Card } from './Card.tsx'
 import { Dialog, setSound } from './Tools.tsx'
 import { prefetch, reduced, useWater } from './hooks.ts'
-import { hasFilm, useFilm, useFilms } from './films.ts'
+import { hasFilm, useCard, useFilms } from './films.ts'
 import { Still } from './Film.tsx'
 import { ui, useUi } from './ui.ts'
 
@@ -43,13 +43,17 @@ export function Home({ active }: { active: boolean }) {
     const f = (e: KeyboardEvent) => { if (e.key === 'Escape' && !document.querySelector('dialog[open]')) { if (ui().selected) ui().set({ selected: undefined, route: undefined, fresh: undefined }); else ui().set({ focusRiver: undefined }) } }
     addEventListener('keydown', f); return () => removeEventListener('keydown', f) }, [active])
 
+  // 从别的页面直接进来时先不搭山水，等那一页安顿好了再在后台备着
+  const [born, setBorn] = useState(active)
+  useEffect(() => { if (born) return; if (active) { setBorn(true); return } const h = setTimeout(() => setBorn(true), 9000); return () => clearTimeout(h) }, [active, born])
+
   const enter = () => { useStore.getState().setEntered(); setIntro(reduced() ? 'done' : 'fly'); sfx.roll() }
   const asked = useFilms(s => s.prologue), invited = hasFilm('prologue') && !asked && done === 0
   const cover = <Scene name="cover" className="map-wait" />
   const hudOn = intro === 'done'
   return <div className={`home ${active ? '' : 'away'}`} inert={!active}>
     <Boundary fallback={cover} onFail={() => ui().set({ noMap: true })}>
-      <Suspense fallback={cover}><Watershed water={shown} selected={selected} focusRiver={focusRiver} route={route} active={active} intro={intro} onIntroEnd={() => setIntro('done')} onSelect={select} onOpen={id => go(to.lesson(id))} onHover={id => { setHover(id); if (id) prefetch(id) }} /></Suspense>
+      <Suspense fallback={cover}>{!born ? cover : <Watershed water={shown} selected={selected} focusRiver={focusRiver} route={route} active={active} intro={intro} onIntroEnd={() => setIntro('done')} onSelect={select} onOpen={id => go(to.lesson(id))} onHover={id => { setHover(id); if (id) prefetch(id) }} />}</Suspense>
     </Boundary>
     {active && intro === 'hold' && <Opening onEnter={enter} />}
     {active && intro === 'fly' && <button className="btn skip" onClick={() => setIntro('done')}>直接看全图</button>}
@@ -75,8 +79,8 @@ function Opening({ onEnter }: { onEnter(): void }) {
 
 /** 第一次进山：请看序片，只请这一次 */
 function Invite() {
-  const f = useFilm('prologue'), skip = () => useFilms.getState().skipPrologue(); if (!f) return null
-  return <section className="invite" aria-label="序片"><div className="reel"><Still film={f} id="prologue" /></div><div><h2>{f.title}</h2><p>{f.logline}</p><div className="row"><a className="btn" href={to.film('prologue')} onClick={skip}>看序片</a><button className="btn quiet" onClick={skip}>先不看</button></div></div></section>
+  const f = useCard('prologue'), skip = () => useFilms.getState().skipPrologue(); if (!f) return null
+  return <section className="invite" aria-label="序片"><div className="reel"><Still id="prologue" /></div><div><h2>{f.title}</h2><p>{f.logline}</p><div className="row"><a className="btn" href={to.film('prologue')} onClick={skip}>看序片</a><button className="btn quiet" onClick={skip}>先不看</button></div></div></section>
 }
 
 /** 岸边：没选泉时，左下角告诉你从哪里接着走，八把水尺记着八条水系的水位 */
