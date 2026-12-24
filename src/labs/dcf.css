@@ -1,0 +1,9 @@
+.dcf-hill { fill: var(--silv); fill-opacity: .5 } .dcf-ground { fill: var(--juan-light) }
+.dcf-vat { fill: none; stroke: var(--zheshi); stroke-width: 6; stroke-linejoin: round } .dcf-empty { fill: var(--yuebai) }
+.dcf-tv, .dcf-spill { fill: var(--nijin) } .dcf-lost { fill: var(--yuebai-hi); fill-opacity: .85 } .dcf-rim { fill: none; stroke: var(--zheshi); stroke-width: 1.5 } .dcf-handle { fill: none; stroke: var(--zheshi); stroke-width: 1.5 }
+.dcf-crack { fill: none; stroke: var(--zhusha); stroke-width: 3; stroke-linejoin: round }
+.lab-stage .dcf-ink { fill: var(--mo) }
+.dcf-voidbg { fill: var(--mo) } .dcf-voidln { stroke: var(--zhusha); stroke-width: 2 }
+.dcf-iso { fill: none; stroke: var(--yuebai-hi); stroke-opacity: .7 } .dcf-wall { stroke: var(--zhusha); stroke-width: 3 }
+.lab-stage .dcf-isot, .lab-stage .dcf-tag { fill: var(--mo); paint-order: stroke; stroke: var(--yuebai-hi); stroke-width: 4px; stroke-linejoin: round } .lab-stage .dcf-tag { font-weight: 600 }
+.dcf-same { fill: none; stroke: var(--nijin); stroke-width: 3; stroke-dasharray: 8 5 }

@@ -1,0 +1,11 @@
+.irr-panel { fill: var(--yuebai-hi); stroke: var(--line) } .irr-base { stroke: var(--mo-2); stroke-width: 1.5 }
+.irr-bar.in { fill: var(--shilv) } .irr-bar.out { fill: var(--zheshi) }
+.irr-bar.p0.in { fill: var(--nijin) } .irr-bar.p1.in { fill: var(--shiqing) } .irr-bar.p0.out { fill: var(--nijin); fill-opacity: .55 } .irr-bar.p1.out { fill: var(--shiqing); fill-opacity: .55 }
+.irr-cap { fill: var(--nijin); stroke: var(--zheshi) } .lab-grip:hover .irr-cap { stroke-width: 2.5 }
+.irr-sea { fill: var(--shiqing) } .irr-sea.over { fill-opacity: .55 }
+.irr-stop-a { stop-color: var(--shiqing) } .irr-stop-b { stop-color: var(--shilv) } .irr-stop-c { stop-color: var(--zheshi) } .irr-stop-d { stop-color: var(--mo) }
+.irr-line { fill: none; stroke: var(--nijin); stroke-width: 3 } .irr-line1 { stroke: var(--touqing) } .irr-line0 { stroke: var(--zheshi) }
+.irr-ridge0 { fill: var(--nijin); fill-opacity: .75 } .irr-ridge1 { fill: var(--shilv); fill-opacity: .6 }
+.irr-level { stroke: var(--yuebai-hi); stroke-width: 2 } .lab-stage .irr-wet { fill: var(--yuebai-hi) }
+.irr-pole { stroke: var(--zhusha); stroke-width: 2 } .irr-flag { fill: var(--zhusha) }
+.irr-k { stroke: var(--mo); stroke-dasharray: 3 4 } .irr-cross { stroke: var(--yuebai-hi); stroke-dasharray: 3 3 } .irr-crossdot { fill: var(--zhusha); stroke: var(--yuebai-hi) }

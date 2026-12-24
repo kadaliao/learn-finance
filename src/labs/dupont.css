@@ -1,0 +1,8 @@
+.dupont-hill { fill: var(--silv); fill-opacity: .6 } .dupont-post { fill: var(--juan); stroke: var(--zheshi) }
+.dupont-gear { stroke: var(--mo); stroke-opacity: .5; stroke-width: 1 }
+.dupont-m .dupont-gear { fill: var(--nijin) } .dupont-t .dupont-gear { fill: var(--shiqing) } .dupont-e .dupont-gear { fill: var(--zheshi) }
+.dupont-face { fill: var(--yuebai-hi); fill-opacity: .16; stroke: var(--yuebai-hi); stroke-opacity: .6 } .dupont-spoke { stroke: var(--yuebai-hi); stroke-opacity: .55; stroke-width: 5 }
+.dupont-axle { fill: var(--yuebai-hi); stroke: var(--mo) }
+.dupont-end { stroke: var(--zhusha); stroke-width: 1.5; stroke-dasharray: 4 4 }
+.dupont-rule { stroke: var(--line); stroke-width: 7 } .dupont-rule.on { stroke: var(--touqing) } .dupont-tick { stroke: var(--mo-2) }
+.dupont-flagpole { stroke: var(--zhusha); stroke-width: 2 } .dupont-flag { fill: var(--zhusha) }

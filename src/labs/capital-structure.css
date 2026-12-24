@@ -1,0 +1,10 @@
+.capital-structure-base { fill: var(--shiqing) } .capital-structure-hill { fill: var(--shilv) } .capital-structure-ridge { fill: none; stroke: var(--nijin); stroke-width: 3 }
+.capital-structure-sky { fill: none; stroke: var(--shilv); stroke-width: 2; stroke-dasharray: 7 5 } .capital-structure-loss { fill: var(--zheshi); fill-opacity: .22 } .capital-structure-rock { fill: var(--zheshi); fill-opacity: .6 }
+.lab-stage .capital-structure-on { fill: var(--yuebai-hi) } .lab-stage .capital-structure-num { font: 400 20px var(--font-display) }
+.capital-structure-drop { stroke: var(--mo); stroke-dasharray: 3 4; stroke-opacity: .6 } .capital-structure-brick { fill: var(--zheshi); stroke: var(--mo); stroke-opacity: .5 }
+.capital-structure-pole { stroke: var(--zhusha); stroke-width: 2.5 } .capital-structure-flag { fill: var(--zhusha) } .capital-structure-gridln { stroke: var(--line) }
+.capital-structure-re, .capital-structure-wacc, .capital-structure-rd { fill: none; stroke-width: 2.5 }
+.capital-structure-re { stroke: var(--r-heng) } .capital-structure-wacc { stroke: var(--shiqing); stroke-width: 4 } .capital-structure-rd { stroke: var(--zheshi) }
+.capital-structure-de { fill: var(--r-heng) } .capital-structure-dw { fill: var(--shiqing) } .capital-structure-dd { fill: var(--zheshi) }
+.lab-stage .capital-structure-tre { fill: var(--r-heng) } .lab-stage .capital-structure-tw { fill: var(--shiqing); font-weight: 600 } .lab-stage .capital-structure-trd { fill: var(--r-zhai) }
+.capital-structure-note { font-size: var(--fs-0); color: var(--mo-2) }

@@ -1,0 +1,16 @@
+.compound-stone { fill: var(--juan) } .compound-mortar { stroke: var(--zheshi); stroke-opacity: .45; fill: none }
+.compound-wall { stroke: var(--zheshi); stroke-width: 1 }
+.compound-p { fill: var(--touqing) } .compound-s { fill: var(--shiqing) } .compound-c { fill: var(--nijin) }
+.lab-stage .compound-t { fill: var(--yuebai-hi) } .lab-stage .compound-c-t { fill: var(--mo) }
+.compound-year { stroke: var(--yuebai-hi); stroke-opacity: .28 } .compound-year.dark { stroke: var(--zheshi); stroke-opacity: .55 }
+.compound-surface { fill: none; stroke: var(--yuebai-hi); stroke-width: 2.5 }
+.compound-spout { stroke: var(--shilv); stroke-width: 9 }
+.compound-pour { fill: none; stroke: var(--shiqing); stroke-opacity: .75; stroke-dasharray: 26 5; animation: compound-fall .3s linear infinite }
+@keyframes compound-fall { to { stroke-dashoffset: -31 } }
+.compound-level { stroke: var(--zhusha); stroke-dasharray: 5 5; stroke-width: 1.5 }
+.lab-stage .compound-name { font: 400 21px var(--font-display); fill: var(--touqing) }
+.compound-axis { stroke: var(--line); stroke-width: 7 } .compound-axis.on { stroke: var(--shiqing) }
+.compound-flag path { stroke: var(--zheshi); stroke-width: 1.5; stroke-dasharray: 2 3 }
+.compound-flag.on path { stroke-dasharray: none; stroke-width: 2.5; stroke: var(--nijin) } .lab-stage .compound-flag.on text { fill: var(--touqing); font-weight: 600 }
+.compound-coin { fill: var(--nijin); stroke: var(--zheshi); stroke-width: 2 } .compound-hole { fill: var(--yuebai-hi); stroke: var(--zheshi) }
+.compound-btn { align-self: end }

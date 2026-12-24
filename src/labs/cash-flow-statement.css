@@ -1,0 +1,25 @@
+.cash-flow-statement-pipe { fill: none; stroke: var(--zheshi); stroke-width: 17; stroke-linejoin: round }
+.cash-flow-statement-bore { fill: none; stroke: var(--yuebai); stroke-width: 12; stroke-linejoin: round }
+.cash-flow-statement-run { fill: none; stroke: var(--shiqing); stroke-width: 12; stroke-dasharray: 18 5; animation: cash-flow-statement-run .55s linear infinite }
+.cash-flow-statement-run.back { animation-direction: reverse }
+@keyframes cash-flow-statement-run { from { stroke-dashoffset: 46 } to { stroke-dashoffset: 0 } }
+.lab-stage .cash-flow-statement-amt { font-family: var(--font-display); font-size: 21px; fill: var(--zhusha) }
+.cash-flow-statement-in { fill: var(--yuebai); fill-opacity: .6 }
+.cash-flow-statement-glass { fill: none; stroke: var(--touqing); stroke-width: 3 }
+.cash-flow-statement-u { fill: var(--yuebai); fill-opacity: .6; stroke: var(--touqing); stroke-width: 3; fill-rule: evenodd }
+.cash-flow-statement-cash { fill: var(--shiqing) } .cash-flow-statement-ar { fill: var(--silv) } .cash-flow-statement-eq { fill: var(--zheshi) }
+.cash-flow-statement-inv { fill: var(--shilv) } .cash-flow-statement-ap { fill: var(--juan-light) } .cash-flow-statement-debt { fill: var(--juan) } .cash-flow-statement-cap { fill: var(--touqing) } .cash-flow-statement-re { fill: var(--nijin) } .cash-flow-statement-loss { fill: var(--zhusha) }
+.lab-stage .cash-flow-statement-cash-t, .lab-stage .cash-flow-statement-eq-t, .lab-stage .cash-flow-statement-inv-t, .lab-stage .cash-flow-statement-cap-t { fill: var(--yuebai-hi) }
+.lab-stage .cash-flow-statement-ar-t, .lab-stage .cash-flow-statement-debt-t, .lab-stage .cash-flow-statement-ap-t, .lab-stage .cash-flow-statement-re-t { fill: var(--mo) }
+.cash-flow-statement-mark { stroke: var(--mo-2); stroke-dasharray: 3 4 } .cash-flow-statement-level { stroke: var(--zhusha); stroke-width: 2; stroke-dasharray: 7 4 }
+.cash-flow-statement-gauge { stroke: var(--line); stroke-width: 6 } .cash-flow-statement-tick { stroke: var(--mo-2) }
+.cash-flow-statement-acts { display: grid; grid-template-columns: repeat(5, 1fr); gap: 1px; background: var(--shiqing); border: 1px solid var(--shiqing) }
+.cash-flow-statement-acts button { display: grid; gap: 0; border: 0; background: var(--yuebai-hi); padding: 8px 6px; min-height: 58px; color: var(--touqing) }
+.cash-flow-statement-acts b { font: 400 var(--fs-2)/1.4 var(--font-display) } .cash-flow-statement-acts span { font-size: var(--fs-0); line-height: 1.4; color: var(--mo-2) }
+.cash-flow-statement-acts button:hover:not(:disabled) { background: var(--silv) } .cash-flow-statement-acts button:active:not(:disabled) { background: var(--nijin) }
+.cash-flow-statement-acts button:disabled { background: var(--yuebai); cursor: not-allowed } .cash-flow-statement-acts button:disabled b { opacity: .5 }
+div.cash-flow-statement-eq { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: start }
+div.cash-flow-statement-eq span { display: grid; font-size: var(--fs-0); color: var(--mo-2) } div.cash-flow-statement-eq b { font: 400 var(--fs-3)/1.4 var(--font-display); color: var(--touqing) }
+div.cash-flow-statement-eq .bad b { color: var(--zhusha) } div.cash-flow-statement-eq .good b { color: var(--r-zhang) }
+.cash-flow-statement-note { font-size: var(--fs-0); color: var(--mo-2) }
+@container (max-width: 480px) { .cash-flow-statement-acts { grid-template-columns: repeat(2, 1fr) } }

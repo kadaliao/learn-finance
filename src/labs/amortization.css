@@ -1,0 +1,9 @@
+.amortization-int { fill: var(--zheshi) } .amortization-prin { fill: var(--shiqing) }
+.amortization-seam { fill: none; stroke: var(--juan-light); stroke-opacity: .45; stroke-width: 1.2 } .amortization-seam.lo { stroke: var(--silv); stroke-opacity: .35 }
+.amortization-ground { fill: none; stroke: var(--shilv); stroke-width: 6; stroke-linejoin: round }
+.amortization-hatch { stroke: var(--zheshi); stroke-opacity: .55 } .amortization-ghost { stroke: var(--zheshi); stroke-dasharray: 5 4; stroke-opacity: .7 }
+.lab-stage .amortization-on { fill: var(--yuebai-hi) }
+.amortization-core { stroke: var(--nijin); stroke-width: 2; stroke-dasharray: 2 3 }
+.amortization-axis { stroke: var(--touqing); stroke-width: 1.5 }
+.amortization-stone { fill: var(--nijin); stroke: var(--zheshi); stroke-width: 1.5; stroke-linejoin: round } .amortization-facet { fill: none; stroke: var(--zheshi); stroke-opacity: .7 }
+.amortization-hill { fill: var(--silv); fill-opacity: .6 } .amortization-paper { fill: var(--yuebai-hi) }

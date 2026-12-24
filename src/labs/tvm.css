@@ -1,0 +1,12 @@
+.tvm-land { fill: var(--silv); fill-opacity: .55 } .tvm-land.near { fill: var(--shilv); fill-opacity: .42 }
+.tvm-river { fill: var(--shiqing) } .tvm-bank { fill: none; stroke: var(--nijin); stroke-width: 2 }
+.tvm-flow { fill: none; stroke: var(--silv); stroke-opacity: .55; stroke-width: 1.3; stroke-dasharray: 34 46; animation: tvm-flow 4s linear infinite }
+@keyframes tvm-flow { to { stroke-dashoffset: -80 } }
+.tvm-tick { stroke: var(--touqing); fill: none; stroke-opacity: .6 }
+.tvm-a { fill: var(--nijin); stroke: var(--zheshi); stroke-width: 1.5 } .tvm-b { fill: var(--silv); stroke: var(--touqing); stroke-width: 1.5 }
+.tvm-rim { fill: none; stroke: var(--mo); stroke-opacity: .35 } .tvm-hole { fill: var(--shiqing); stroke: var(--mo); stroke-opacity: .5 }
+.lab-stage .tvm-char { font-family: var(--font-display); fill: var(--mo) }
+.tvm-ghost { fill: none; stroke: var(--yuebai-hi); stroke-width: 1.5; stroke-dasharray: 4 4 }
+.tvm-beam { fill: none; stroke: var(--zheshi); stroke-width: 4 } .tvm-beam.off { stroke-opacity: .35 } .tvm-off { opacity: .35 }
+.tvm-string { fill: none; stroke: var(--zheshi) } .tvm-pan { fill: var(--zheshi) }
+.tvm-ferry { stroke: var(--zhusha); stroke-dasharray: 4 5; stroke-width: 1.5 }
