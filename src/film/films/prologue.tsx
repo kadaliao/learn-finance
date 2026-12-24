@@ -47,7 +47,7 @@ const film: Film = {
         { who: 'husan', text: '泉？快，拿它打水去！' },
         { who: 'laozhou', text: '王莽那会儿铸的。古人管钱，本来就叫泉。', style: 'patient, faintly amused' },
       ],
-      scene: c => { const t1 = c.at(1), h = spot('aman', 'think', 'hand', { x: 330, y: 856, h: 640 }); return <Cam c={c} path={[[0, 1010, 450, 1.24], [t1 - .1, 1010, 450, 1.28], [t1 + .9, 790, 440, 1.16], [c.dur, 780, 430, 1.22]]}>
+      scene: c => { const t1 = c.at(1), h = spot('aman', 'think', 'hand', { x: 330, y: 856, h: 640 }); return <Cam c={c} path={[[0, 1030, 430, 1.41], [t1 - .1, 1036, 430, 1.44], [t1 + .9, 790, 440, 1.16], [c.dur, 780, 430, 1.22]]}>
         <Backdrop set="tea" />
         <Actor c={c} who="laozhou" pose={[[0, 'sigh'], [t1, 'write']]} x={835} y={806} h={620} />
         <Actor c={c} who="aman" pose="think" x={330} y={856} h={640} /><Coin x={h[0] + 2} y={h[1] - 4} w={46} />
@@ -60,14 +60,14 @@ const film: Film = {
       scene: c => { const river = COVER.map(([x, y]) => onScene('cover', x, y)), p = ramp(c.t, .9, c.dur - 1.6, E.io)
         return <Cam c={c} path={[[0, 215, 210, 2.3], [1.2, 215, 230, 2.2], [c.dur - 1.4, 760, 520, 1.45], [c.dur, 800, 450, 1]]}>
           <Backdrop scene="cover" depth={1} dry={1 - ramp(c.t, .6, c.dur - 1.2, E.io)} />
-          <Flow c={c} d={through(river)} p={p} w={9} bed={false} />
+          <Flow c={c} d={through(river)} p={p} w={6} bed={false} />
           {c.t > c.dur - 1.9 && <Coin x={track(c.t, [[c.dur - 1.9, 1120], [c.dur, 1210]])} y={262 + sway(c.t, 6, 2.4)} w={190} rot={(c.t - c.dur) * 30} o={ramp(c.t, c.dur - 1.9, c.dur - 1.2)} />}
         </Cam> },
     },
     {
       kind: 'shot', id: 'dry', enter: 'scroll', pad: .5, cues: [{ at: { line: 0, f: .4 }, sfx: 'sweep', gain: .35 }],
       lines: [{ who: 'narrator', text: '金融这门学问，也是一片山水：八条河，七十二眼泉。只是现在，它还荒着。' }],
-      scene: c => { const pan = track(c.t, [[.3, .02], [c.dur - .2, .98]], E.io); return <g>
+      scene: c => { const pan = track(c.t, [[.3, .07], [c.dur - 1.1, .923]], E.io); return <g>
         <Backdrop scene="sea" pan={pan} depth={1} dry={1} /><Waters c={c} pan={pan} show={ramp(c.t, .4, c.dur - 2, E.lin)} wet={0} />
         <Fade c={c} from={c.at(0, .42)}><T x={800} y={720} size={96} halo>8 条河，72 眼泉</T></Fade>
       </g> },
@@ -103,9 +103,9 @@ const film: Film = {
     {
       kind: 'shot', id: 'green', enter: 'fade', pad: .5, cues: [{ at: { line: 0, dt: .2 }, sfx: 'sweep', gain: .6 }, { at: { line: 0, dt: 3.2 }, sfx: 'water', gain: .6 }],
       lines: [{ who: 'narrator', text: '学通一眼，就有一座山转青。七十二眼全通了，这幅画，就是你画绿的。' }],
-      scene: c => { const pan = track(c.t, [[.2, 0], [c.dur - .6, .96]], E.io), wet = ramp(c.t, .3, c.dur - 1.4, E.lin) * 1.12, edge = onScene('sea', wet, 0, { pan })[0]; return <g>
+      scene: c => { const pan = track(c.t, [[.2, .07], [c.dur - 1.1, .923]], E.io), wet = ramp(c.t, .3, c.dur - 1.4, E.lin) * 1.12, edge = onScene('sea', wet, 0, { pan })[0]; return <g>
         <Backdrop scene="sea" pan={pan} depth={1} dry={1} />
-        {[0, 1, 2, 3, 4].map(i => <Clip key={i} x={-10} y={0} w={edge + 10 + i * 44} h={900}><g opacity=".36"><Backdrop scene="sea" pan={pan} depth={1} /></g></Clip>)}
+        {[1, 2, 3, 4, 5, 6, 7, 8].map(i => <Clip key={i} x={-10} y={0} w={Math.max(0, edge + 10 + i * 30)} h={900}><g opacity=".2"><Backdrop scene="sea" pan={pan} depth={1} /></g></Clip>)}
         <Clip x={-10} y={0} w={Math.max(0, edge)} h={900}><Backdrop scene="sea" pan={pan} depth={1} /></Clip>
         <Waters c={c} pan={pan} show={1} wet={wet} />
       </g> },
@@ -116,12 +116,12 @@ const film: Film = {
         { who: 'aman', text: '那，第一眼泉在哪儿？', style: 'softly, looking up' },
         { who: 'laozhou', text: '最高的那处。它只问一件事：钱，到底是什么。', style: 'quiet, inviting' },
       ],
-      scene: c => { const x = track(c.t, [[0, 330], [c.dur, 560, E.lin]]), y = 742 + sway(c.t, 5, 3.1), end = c.dur - 2.4; return <Cam c={c} path={[[0, 800, 500, 1.22], [c.dur, 800, 450, 1]]}>
+      scene: c => { const x = track(c.t, [[0, 440], [c.dur, 590, E.lin]]), y = 742 + sway(c.t, 5, 3.1), end = c.dur - 2.4; return <Cam c={c} path={[[0, 800, 500, 1.22], [c.dur, 800, 450, 1]]}>
         <Backdrop scene="sea" pan={.96} depth={.9} />
         <Boat c={c} kind="skiff" x={x} y={750} w={640} />
         <Actor c={c} who="aman" pose="think" x={x - 110} y={y - 74} h={330} shadow={false} /><Actor c={c} who="laozhou" pose="sigh" x={x + 100} y={y - 74} h={330} shadow={false} />
         <Clip x={x - 330} y={y - 86} w={660} h={120}><Boat c={c} kind="skiff" x={x} y={750} w={640} wake={false} /></Clip>
-        <Fade c={c} from={end} d={.9}><T x={1090} y={640} size={190} halo>泉脉</T></Fade><Seal c={c} at={end + 1} x={1330} y={590} text="开卷" size={118} />
+        <Fade c={c} from={end} d={.9}><T x={1110} y={640} size={190} halo>泉脉</T></Fade><Seal c={c} at={end + 1} x={1385} y={590} text="开卷" size={118} />
       </Cam> },
     },
   ],

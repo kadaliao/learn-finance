@@ -4,3 +4,4 @@ dist
 .shots
 art-src
 *.log
+dist-video

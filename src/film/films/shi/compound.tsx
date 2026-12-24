@@ -1,3 +1,4 @@
+import { useId } from 'react'
 import { Actor, Arrow, Backdrop, BigNum, C, Cam, Clip, CoinRain, E, Fade, Formula, Pile, Ring, Scroll, Seal, Slip, Stack, T, Tag, Timeline, Underline, clamp, fmt, lerp, ramp, spot, stackH, track, type Film, type FrameCtx } from '../../kit/index.ts'
 
 // 全片只有这几个数，画面和台词都从这里来。一枚铜钱代表 100 元
@@ -8,13 +9,15 @@ const yuan = (v: number) => fmt(v, v < 1000 && v % 1 ? 2 : 0), coins = (v: numbe
 /** 那张旧条子。fold 是抬头折着（1）还是翻开（0）；stain 是伞油渍；last 是最后一行写的字 */
 function Note({ x, y, h, rot = 0, fold = 1, stain = 1, last = '息不滚本', lastO = 0, lastColor = C.mo }: { x: number; y: number; h: number; rot?: number; fold?: number; stain?: number; last?: string; lastO?: number; lastColor?: string }) {
   const w = h * .547, s = h * .083, col = w * .235, top = -h * .36, cut = w * (.5 - .262 * fold)
-  const blots = [[-.375, -.35, .1], [-.35, -.24, .115], [-.39, -.12, .1], [-.355, -.02, .085], [-.4, .07, .06], [-.3, -.33, .05], [-.29, -.1, .04]] as const
+  // 一大滩、旁边溅出几小滴；中间淡、边上一圈深，跟真的油渍一样
+  const id = useId(), blots = [[-.31, -.2, .3], [-.36, .02, .17], [-.17, -.36, .06], [-.2, .1, .035], [-.4, .19, .05]] as const
   return <g transform={`translate(${x} ${y}) rotate(${rot})`}><Clip x={-w} y={-h} w={w + cut} h={h * 2}><Slip x={0} y={0} h={h}>
-    <Col text="借据" x={w * .36} y={top} s={s * 1.25} color={C.zhusha} />
+    <g data-loose={fold > .3 ? '' : undefined}><Col text="借据" x={w * .36} y={top} s={s * 1.25} color={C.zhusha} /></g>
     <Col text="本金一百元" x={w * .345 - col} y={top} s={s} /><Col text="年利八厘" x={w * .345 - col * 2} y={top} s={s} />
     <Col text={last} x={w * .345 - col * 3} y={top} s={s} o={lastO} color={lastColor} />
-    {stain > 0 && <g opacity={stain}>{[1.16, 1].map((k, j) => <g key={j} opacity={j ? .5 : .6} fill={j ? '#5d380f' : '#9a6a2a'}>{blots.map(([bx, by, r], i) => <ellipse key={i} cx={bx * w} cy={by * h} rx={r * h * k * .72} ry={r * h * k} transform={`rotate(${i * 37 % 50 - 25} ${bx * w} ${by * h})`} />)}</g>)}
-      <path d={`M${-w * .42} ${-h * .3}q${w * .03} ${-h * .06} ${w * .1} ${-h * .07}M${-w * .43} ${-h * .1}q${w * .01} ${-h * .04} ${w * .05} ${-h * .05}`} fill="none" stroke="#e9c57c" strokeWidth={h * .008} strokeLinecap="round" opacity=".5" /></g>}
+    {stain > 0 && <g opacity={stain}><radialGradient id={id}><stop offset="0" stopColor="#7a5216" stopOpacity=".5" /><stop offset=".66" stopColor="#7a5216" stopOpacity=".46" /><stop offset=".84" stopColor="#5e3a0c" stopOpacity=".56" /><stop offset="1" stopColor="#7a5216" stopOpacity="0" /></radialGradient>
+      {lastO <= 0 && <g data-loose="" opacity=".42" style={{ filter: `blur(${s * .085}px)` }}><Col text="息不滚本" x={w * .345 - col * 3} y={top} s={s} /></g>}
+      <g style={{ mixBlendMode: 'multiply' }}>{blots.map(([bx, by, r], i) => <ellipse key={i} cx={bx * w} cy={by * h} rx={r * w * (i ? 1 : .92)} ry={r * w * (i ? 1.1 : 1.45)} fill={`url(#${id})`} transform={`rotate(${i * 40 - 12} ${bx * w} ${by * h})`} />)}</g></g>}
   </Slip></Clip>
     {fold > .02 && <><path d={`M${cut - 1} ${-h * .492}L${cut - w * .05 * fold} ${-h * .487}L${cut - w * .035 * fold} ${h * .484}L${cut - 1} ${h * .488}Z`} fill="#8a6a3a" opacity=".38" /><path d={`M${cut} ${-h * .492}V${h * .488}`} stroke="#5a3f1c" strokeWidth={h * .006} /></>}</g>
 }
@@ -57,7 +60,7 @@ const film: Film = {
     },
     {
       kind: 'shot', id: 'slip', cues: [{ at: 0, sfx: 'page' }],
-      lines: [{ who: 'laozhou', text: '年利八厘，就是百分之八。要是利滚利，滚了六十年……', style: 'conspiratorial' }],
+      lines: [{ who: 'laozhou', text: '年利八厘，就是百分之八。要是利滚利，滚了六十年……', style: 'savoring it, trailing off' }],
       scene: c => <Cam c={c} path={[[0, 800, 450, 1], [c.dur, 700, 430, 1.1]]}>
         <Backdrop set="shop" soft={1} dim={.25} />
         <Actor c={c} who="laozhou" pose="abacus" x={1190} y={1250} h={1130} shadow={false} />
@@ -81,7 +84,7 @@ const film: Film = {
       kind: 'shot', id: 'straight', enter: 'scroll', cues: [{ at: 1, sfx: 'page' }],
       lines: [{ who: 'aman', text: '这有什么难？一年八块，六十年四百八，加上本钱，五百八呗。', style: 'rattling off mental arithmetic, confident' }],
       scene: c => {
-        const yr = Y * ramp(c.t, c.at(0, .3), c.at(0, .8), E.io), x0 = 590, w = 860, base = 588, k = .6, X = (t: number) => x0 + t / Y * w, H = (v: number) => base - v * k
+        const yr = Y * ramp(c.t, c.at(0, .3), c.at(0, .8), E.io), x0 = 590, w = 780, base = 588, k = .6, X = (t: number) => x0 + t / Y * w, H = (v: number) => base - v * k
         return <g><Backdrop set="silk" dim={.12} />
           <Scroll x={985} y={405} w={1190} h={790} open={ramp(c.t, .25, 1.25, E.out)}>
             <g opacity={ramp(c.t, c.at(0, .2), c.at(0, .3))}><rect x={x0} y={H(P)} width={w * yr / Y} height={P * k} fill={C.zheshi} /><path d={`M${x0} ${H(P)}L${X(yr)} ${H(P)}L${X(yr)} ${H(simple(yr))}Z`} fill={C.shilv} />
@@ -138,9 +141,9 @@ const film: Film = {
       lines: [{ who: 'laozhou', text: '有个心算的法子：七十二除以八，九年翻一番。六十年，翻了六回半还多。', style: 'sharing a trade secret' }],
       scene: c => {
         const yr = track(c.t, [[c.at(0, .42), 0], [c.at(0, .5), 9], [c.at(0, .6), 9], [c.at(0, .97), Y, E.lin]]), t72 = c.at(0, .24), hop = ramp(c.t, c.at(0, .42), c.at(0, .5)), x0 = 560, w = 900, base = 706, X = (t: number) => x0 + t / Y * w, gap = 4.7
-        return <Cam c={c} path={[[0, 800, 450, 1]]}><Backdrop set="silk" />
-          <T x={700} y={210} size={128} anchor="end" o={ramp(c.t, t72, t72 + .3)}>72</T><T x={850} y={210} size={128} anchor="end" o={ramp(c.t, t72 + .6, t72 + .9)}>÷ 8</T><T x={880} y={210} size={128} anchor="start" color={C.zhusha} o={ramp(c.t, t72 + 1.2, t72 + 1.5)}>= 9 年</T><Underline x={930} y={246} w={300} p={ramp(c.t, t72 + 1.5, t72 + 2)} />
-          {hop > 0 && <g opacity={1 - ramp(yr, 14, 22)}><Arrow from={[X(0), base - 78]} to={[X(9), base - 78]} bend={-.55} w={8} p={hop} /><T x={X(4.5)} y={base - 140} size={44} color={C.zhusha} o={hop}>翻一倍</T></g>}
+        return <Cam c={c} path={[[0, 420, 330, 1.75], [t72 - .7, 440, 335, 1.8], [t72 + .1, 800, 450, 1]]}><Backdrop set="silk" />
+          <T x={672} y={210} size={128} anchor="end" o={ramp(c.t, t72, t72 + .3)}>72</T><T x={850} y={210} size={128} anchor="end" o={ramp(c.t, t72 + .6, t72 + .9)}>÷ 8</T><T x={880} y={210} size={128} anchor="start" color={C.zhusha} o={ramp(c.t, t72 + 1.2, t72 + 1.5)}>= 9 年</T><Underline x={930} y={246} w={300} p={ramp(c.t, t72 + 1.5, t72 + 2)} />
+          {hop > 0 && <g opacity={1 - ramp(yr, 14, 22)}><Arrow from={[X(0), base - 96]} to={[X(9), base - 96]} bend={-.55} w={8} p={hop} /><T x={X(4.5)} y={base - 166} size={44} color={C.zhusha} o={hop}>翻一倍</T></g>}
           {[0, 9, 18, 27, 36, 45, 54, 60].map(t => { const n = coins(comp(t)), k = ramp(yr, t - 4, t); return t === 0 || k > 0 ? <g key={t}><Stack x={X(t)} y={base} n={n * (t ? k : 1)} w={86} gap={gap} seed={t} drop={k < 1} />{(t === 0 || k >= 1) && <T x={X(t) - (t === 54 ? 26 : 0)} y={base - stackH(n, 92, gap) - 18} size={t === 60 ? 50 : 38} color={t === 60 ? C.zhusha : C.touqing}>{t === 60 ? yuan(comp(t)) : t ? `${2 ** (t / 9)} 倍` : '100'}</T>}</g> : null })}
           <Timeline x={x0} y={base + 8} w={w} to={Y} now={yr} coin={false} ticks={[[0, '0'], [9, '9'], [18, '18'], [27, '27'], [36, '36'], [45, '45'], [54, '54'], [60, '60 年']]} size={36} />
           <Actor c={c} who="laozhou" pose="abacus" face="R" x={235} y={850} h={690} />
@@ -229,7 +232,7 @@ const film: Film = {
           <BigNum v={v} x={1130} y={260} size={128} fmt={yuan} unit="元" color={c.since(1) > 2 ? C.shilv : C.zhusha} />
           <Note x={600} y={385} h={690} rot={-2} fold={0} stain={1 - ramp(s1, 0, .7)} lastO={ramp(s1, .1, .7)} />
           {s1 > .8 && <Ring x={441} y={278} rx={66} ry={180} p={ramp(s1, .8, 1.5)} />}
-          <Actor c={c} who="aman" pose={c.since(2) >= 0 ? 'cheer' : 'shock'} x={190} y={1010} h={840} shadow={false} />
+          <Actor c={c} who="aman" pose={c.since(2) >= 0 ? 'cheer' : 'shock'} x={c.since(2) >= 0 ? 130 : 190} y={1010} h={840} shadow={false} />
         </Cam>
       },
     },

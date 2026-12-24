@@ -61,7 +61,7 @@ export function Backdrop({ set, scene, pan = .5, tilt = .5, zoom = 1, dim = 0, s
     {(soft < 1 || scene) && im(key)}
     {scene && im(`scenes-dry/${scene}`, dry)}
     {!scene && set !== 'silk' && im(`${key}-soft`, soft)}
-    {set === 'shop' && <g opacity={1 - soft}><T x={x + w * .655} y={y + h * .368} size={h * .062} color="#e3c26f">满记伞铺</T></g>}
+    {set === 'shop' && <g data-loose="" opacity={1 - soft}><T x={x + w * .655} y={y + h * .368} size={h * .062} color="#e3c26f">满记伞铺</T></g>}
     {dim > 0 && <rect width="1600" height="900" fill={shade} opacity={dim} />}
   </g>
 }

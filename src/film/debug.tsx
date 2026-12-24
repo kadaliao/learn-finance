@@ -15,6 +15,7 @@ import { CAST } from './cast.ts'
 import { ASK_HOLD, PICKED, buildPlan, captionAt, isAsk, type Plan } from './engine.ts'
 import { FILM_IDS, loadFilm } from './registry.ts'
 import { Stage } from './Stage.tsx'
+import { auditText } from './audit.ts'
 import type { Vars, VoiceManifest } from './types.ts'
 
 const q = new URLSearchParams(location.search), id = q.get('id')
@@ -42,11 +43,23 @@ const tick = () => new Promise(r => requestAnimationFrame(r))
 
 async function main() {
   if (!id) return root.render(<ul style={{ color: '#f1e5c6', font: '18px/2 sans-serif' }}>{FILM_IDS.map(x => <li key={x}><a style={{ color: '#d8ae56' }} href={`?id=${x}`}>{x}</a>　<a style={{ color: '#a9cdb8' }} href={`?id=${x}&board=1`}>故事板</a></li>)}</ul>)
-  const film = await loadFilm(id), vars: Vars = Object.fromEntries((q.get('vars') ?? '').split(',').filter(Boolean).map(s => { const [k, v] = s.split(':'); return [k, isNaN(+v) ? v : +v] }))
+  const film = id === '_kit' ? (await import('./films/_kit.tsx')).default : await loadFilm(id), vars: Vars = Object.fromEntries((q.get('vars') ?? '').split(',').filter(Boolean).map(s => { const [k, v] = s.split(':'); return [k, isNaN(+v) ? v : +v] }))
   const voice: VoiceManifest = await fetch(`${import.meta.env.BASE_URL}film/${id}/voice.json`).then(r => r.ok && /json/.test(r.headers.get('content-type') ?? '') ? r.json() : {}).catch(() => ({}))
   const plan = buildPlan(film, vars, voice), beatQ = q.get('beat'), bi = beatQ === null ? 0 : isNaN(+beatQ) ? plan.beats.findIndex(b => b.beat.id === beatQ) : +beatQ
   const reduced = q.has('reduced'), frame = async (n: ReactNode) => { flushSync(() => root.render(n)); await settle(); await tick(); await tick(); document.body.dataset.ready = '1' }
 
+  if (q.has('audit')) { // 给 film-check.ts：换一组选择，从头到尾隔一会儿看一帧，记下有毛病的字
+    const w = window as unknown as { __audit: unknown }
+    w.__audit = async (picks: Vars, step: number, only: number[] | null) => { const pl = buildPlan(film, picks, voice), out: object[] = []
+      for (const [i, b] of pl.beats.entries()) { if (only && !only.includes(i)) continue
+        const a = isAsk(b.beat) ? b.beat : undefined, fs: { t: number; live?: number | string; wait?: boolean }[] = []
+        for (let t = .9; t < b.dur - .2; t += step) fs.push({ t }); fs.push({ t: b.dur - .15 })
+        if (a) for (const live of a.kind === 'choose' ? ['', ...a.options.map(o => o.id)] : [...new Set([a.min, a.start, a.auto, picks[a.id] ?? a.auto, a.max])]) fs.push({ t: b.dur, live, wait: true })
+        for (const [k, f] of fs.entries()) { flushSync(() => root.render(f.wait ? <div className="film film-still"><Stage plan={pl} index={i} t={b.dur + 1} live={f.live} /><div className="film-desk ask"><AskPanel key={i} ph={{ shown: f.live, picked: -1, setLive() {}, pick() {} }} ask={a!} /></div></div> : <Still plan={pl} index={i} t={f.t} />)); await settle()
+          for (const h of await auditText(document)) out.push({ ...h, beat: b.beat.id, i, k, last: k === fs.length - 1 || !!f.wait, t: +f.t.toFixed(2), live: f.wait ? String(f.live) : undefined }) } }
+      return out }
+    root.render(<Still plan={plan} index={0} t={0} />); await tick(); await settle(); document.body.dataset.ready = '1'; return
+  }
   if (q.has('render')) {
     // 成片时间轴：互动点后面插入 hold + 反馈
     const hold = +(q.get('hold') ?? ASK_HOLD), segs = plan.beats.map(b => ({ b, dur: b.dur + (isAsk(b.beat) ? hold + PICKED : 0) })), starts: number[] = []

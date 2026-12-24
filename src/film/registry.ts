@@ -3,7 +3,7 @@
 import { createElement, lazy, use, type ComponentProps } from 'react'
 import type { Film } from './types.ts'
 
-const mods = import.meta.glob<{ default: Film }>('./films/**/*.tsx')
+const mods = import.meta.glob<{ default: Film }>(['./films/**/*.tsx', '!./films/**/_*.tsx'])
 const byId: Record<string, () => Promise<{ default: Film }>> = {}
 for (const [path, load] of Object.entries(mods)) { const name = path.split('/').pop()!.replace('.tsx', ''); if (!name.startsWith('_')) byId[name] = load }
 

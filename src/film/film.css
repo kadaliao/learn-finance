@@ -57,8 +57,10 @@
 .film.full { position: fixed; inset: 0; z-index: 1000; max-width: none; margin: 0; display: grid; grid-template-rows: 1fr auto; background: #06121a }
 .film.full .film-view { place-self: center; width: min(100vw, (100dvh - 52px) * 16 / 9) }
 
+/* 手机横屏（矮）不走这一套，操作台照样叠在画面上 */
+@media (min-height: 461px) or (orientation: portrait) {
 @container film (max-width: 619px) {
-  .film-desk, .film-desk.ask { position: static; background: none !important; padding: 12px 14px 4px; min-height: 172px; align-items: center }
+  .film-desk, .film-desk.ask { position: static; background: none !important; padding: 12px 14px 4px; min-height: 204px; align-items: center }
   .film-cap { font-size: 18px; min-height: 2.8em } .film-cap b { display: block; margin: 0 0 6px }
   .film-ask { width: 100%; gap: 12px } .film-opts { flex-direction: column; width: 100%; gap: 8px } .film-opts button { width: 100% }
   .film-dial { grid-template-columns: 1fr auto; } .film-dial input { grid-column: 1 / -1; grid-row: 2 } .film-dial output { text-align: left; min-width: 0; font-size: 28px }
@@ -67,6 +69,7 @@
   .film .film-poster, .film-end { bottom: auto; aspect-ratio: 16 / 9 } .film-log { display: none } .film-end { gap: 8px; padding: 8px } .film-end p { display: none } .film-end div { gap: 8px }
   .film .film-end button { font-size: 15px; padding: .4em .9em }
 }
-@media (max-height: 460px) and (orientation: landscape) { .film { max-width: calc((100svh - 46px) * 16 / 9) } .film-bar { height: 44px } .film.full .film-view { width: min(100vw, (100dvh - 44px) * 16 / 9) } }
+}
+@media (max-height: 460px) and (orientation: landscape) { .film .film-opts button, .film .film-ok { font-size: 15px; padding: .3em .9em; min-height: 42px } .film-ask { width: 92cqw; gap: 6px } .film-desk.ask { padding: 14px 2cqw 6px } .film-q { font-size: 16px } .film-dial output { font-size: 20px } .film { max-width: calc((100svh - 46px) * 16 / 9) } .film-bar { height: 44px } .film.full .film-view { width: min(100vw, (100dvh - 44px) * 16 / 9) } }
 /* 导出、定格时用：舞台铺满视口 */
 .film.film-still { max-width: none; position: relative }

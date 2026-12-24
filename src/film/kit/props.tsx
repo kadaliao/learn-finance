@@ -75,6 +75,11 @@ export function Ledger({ x, y, w = 760, rows, size = 38, show = Infinity, rot = 
     {rows.map(([l, r], i) => { const o = clamp(show - i); return o <= 0 ? null : <g key={i} opacity={o}><T x={x - w * .25} y={top + i * step + size * .4} size={size}>{l}</T><T x={x + w * .24} y={top + i * step + size * .4} size={size}>{r}</T></g> })}</g>
 }
 /** 展开的手卷，当图表和公式的底板。open 0..1 从中间往两边展开；children 用舞台坐标，画在绢面上 */
+/** 画轴里能放心写字的范围（躲开轴杆和绫边）。写在里面的字、刻度、公式都不要越过它 */
+export function scrollInner({ x, y, w = 1300, h = 560 }: { x: number; y: number; w?: number; h?: number }) {
+  const a = artInfo('props/scroll'), half = w / 2 - a.w * .042 * (h / a.h) - 30
+  return { x0: x - half, x1: x + half, y0: y - h * .29, y1: y + h * .31, w: half * 2, h: h * .6 }
+}
 export function Scroll({ x, y, w = 1300, h = 560, open = 1, children }: { x: number; y: number; w?: number; h?: number; open?: number; children?: ReactNode }) {
   const a = artInfo('props/scroll'), rod = a.w * .042, rh = h, rw = rod * (rh / a.h), full = w - rw * 2, cw = full * clamp(open), l = x - cw / 2, href = artUrl('props/scroll')
   const top = y - h / 2, slice = (key: string, sx: number, sw: number, X: number, W: number) => W > 0 && <svg key={key} x={X} y={top} width={W} height={rh} viewBox={`${sx} 0 ${sw} ${a.h}`} preserveAspectRatio="none"><image href={href} width={a.w} height={a.h} /></svg>
