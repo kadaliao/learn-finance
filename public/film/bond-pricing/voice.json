@@ -1,0 +1,236 @@
+{
+ "offer#0": {
+  "file": "bond-pricing/5492ca803e56e2-34fx.mp3",
+  "hash": "5492ca803e56e2+34fx",
+  "dur": 4.198,
+  "env": "8696000334437362000810075549378001753976640007668200"
+ },
+ "offer#1": {
+  "file": "bond-pricing/4e164ae564ddee.mp3",
+  "hash": "4e164ae564ddee",
+  "dur": 2.303,
+  "env": "00178846478874658745840578500"
+ },
+ "terms#0": {
+  "file": "bond-pricing/65e40d705a6bb0.mp3",
+  "hash": "65e40d705a6bb0",
+  "dur": 4.257,
+  "env": "27688758693002638423840014226666000216756660012119100"
+ },
+ "board#0": {
+  "file": "bond-pricing/5ef53741a1ae28.mp3",
+  "hash": "5ef53741a1ae28",
+  "dur": 5.908,
+  "env": "587642110005686357853462720004813559432310009335777650027986810424653300"
+ },
+ "board#1": {
+  "file": "bond-pricing/bd3521081b747d.mp3",
+  "hash": "bd3521081b747d",
+  "dur": 1.616,
+  "env": "541110102158853784200"
+ },
+ "bid#0": {
+  "file": "bond-pricing/e209ece7e5e1c0.mp3",
+  "hash": "e209ece7e5e1c0",
+  "dur": 4.338,
+  "env": "789919510487554543144132000687200262710026794444762100"
+ },
+ "deal.low#0": {
+  "file": "bond-pricing/6a423f9ca5a89a.mp3",
+  "hash": "6a423f9ca5a89a",
+  "dur": 1.998,
+  "env": "9543312368631100007683510"
+ },
+ "deal.low#1": {
+  "file": "bond-pricing/806b7c72ed5f53.mp3",
+  "hash": "806b7c72ed5f53",
+  "dur": 2.856,
+  "env": "098555200006237847138006674896216100"
+ },
+ "deal.near#0": {
+  "file": "bond-pricing/dab911d2ab9933.mp3",
+  "hash": "dab911d2ab9933",
+  "dur": 2.211,
+  "env": "9400002363785544556856861200"
+ },
+ "deal.near#1": {
+  "file": "bond-pricing/99b2b4967a7903.mp3",
+  "hash": "99b2b4967a7903",
+  "dur": 2.618,
+  "env": "464114993000364485760745767345300"
+ },
+ "deal.high#0": {
+  "file": "bond-pricing/eabeeaf7f2d383.mp3",
+  "hash": "eabeeaf7f2d383",
+  "dur": 1.67,
+  "env": "4676881003438578649300"
+ },
+ "deal.high#1": {
+  "file": "bond-pricing/461cbf4fa14eeb.mp3",
+  "hash": "461cbf4fa14eeb",
+  "dur": 2.849,
+  "env": "002453532320006982446965200254336200"
+ },
+ "gap#0": {
+  "file": "bond-pricing/ff56ee9efba078.mp3",
+  "hash": "ff56ee9efba078",
+  "dur": 5.111,
+  "env": "039877288422798678517100586475736000656555363776642027987537500"
+ },
+ "gap#1": {
+  "file": "bond-pricing/afad6749f583b5.mp3",
+  "hash": "afad6749f583b5",
+  "dur": 1.276,
+  "env": "00598655877267100"
+ },
+ "gap#2": {
+  "file": "bond-pricing/6c7a80bb8a63be.mp3",
+  "hash": "6c7a80bb8a63be",
+  "dur": 4.329,
+  "env": "99786853279754302761000766728892541002774263785752530"
+ },
+ "why#0": {
+  "file": "bond-pricing/0560cc3786e5a1.mp3",
+  "hash": "0560cc3786e5a1",
+  "dur": 9.615,
+  "env": "487744696262105912265001675611410029421200000284985300295541348263000245353211310002654412300047413127639574234442100"
+ },
+ "gloat#0": {
+  "file": "bond-pricing/2014112313f0bd.mp3",
+  "hash": "2014112313f0bd",
+  "dur": 2.388,
+  "env": "929566026756114484685352847500"
+ },
+ "gloat#1": {
+  "file": "bond-pricing/13b254afb9f6aa.mp3",
+  "hash": "13b254afb9f6aa",
+  "dur": 1.951,
+  "env": "4842547664564224828532100"
+ },
+ "gloat#2": {
+  "file": "bond-pricing/5d5fff16afb642.mp3",
+  "hash": "5d5fff16afb642",
+  "dur": 2.336,
+  "env": "897668455646767556410384167100"
+ },
+ "bet#0": {
+  "file": "bond-pricing/fa639ef0243b77.mp3",
+  "hash": "fa639ef0243b77",
+  "dur": 7.489,
+  "env": "6876599654058533154325547653161000007978764032653868564526548964352000004322474236542220100"
+ },
+ "wind.five#0": {
+  "file": "bond-pricing/58254ecf834df1.mp3",
+  "hash": "58254ecf834df1",
+  "dur": 1.931,
+  "env": "5978766362000662864314100"
+ },
+ "wind.five#1": {
+  "file": "bond-pricing/eceaa19f28b6f6.mp3",
+  "hash": "eceaa19f28b6f6",
+  "dur": 1.284,
+  "env": "60004355874478500"
+ },
+ "wind.five#2": {
+  "file": "bond-pricing/6722c9768f58c5.mp3",
+  "hash": "6722c9768f58c5",
+  "dur": 3.159,
+  "env": "797685364340007645776333110066855844300"
+ },
+ "wind.same#0": {
+  "file": "bond-pricing/617aa22918cf09.mp3",
+  "hash": "617aa22918cf09",
+  "dur": 1.876,
+  "env": "269885334254001533524500"
+ },
+ "wind.same#1": {
+  "file": "bond-pricing/eceaa19f28b6f6.mp3",
+  "hash": "eceaa19f28b6f6",
+  "dur": 1.284,
+  "env": "60004355874478500"
+ },
+ "wind.same#2": {
+  "file": "bond-pricing/6722c9768f58c5.mp3",
+  "hash": "6722c9768f58c5",
+  "dur": 3.159,
+  "env": "797685364340007645776333110066855844300"
+ },
+ "wind.thirty#0": {
+  "file": "bond-pricing/09a4de8b541c7c.mp3",
+  "hash": "09a4de8b541c7c",
+  "dur": 1.977,
+  "env": "0077684376645300036245800"
+ },
+ "wind.thirty#1": {
+  "file": "bond-pricing/eceaa19f28b6f6.mp3",
+  "hash": "eceaa19f28b6f6",
+  "dur": 1.284,
+  "env": "60004355874478500"
+ },
+ "wind.thirty#2": {
+  "file": "bond-pricing/6722c9768f58c5.mp3",
+  "hash": "6722c9768f58c5",
+  "dur": 3.159,
+  "env": "797685364340007645776333110066855844300"
+ },
+ "rate#0": {
+  "file": "bond-pricing/cdfe4c3b11ea91.mp3",
+  "hash": "cdfe4c3b11ea91",
+  "dur": 2.894,
+  "env": "000264752568310000975463458215533100"
+ },
+ "after.up#0": {
+  "file": "bond-pricing/ba33c677204174.mp3",
+  "hash": "ba33c677204174",
+  "dur": 2.303,
+  "env": "48687257792005545664677397400"
+ },
+ "after.up#1": {
+  "file": "bond-pricing/5658cb87674dee.mp3",
+  "hash": "5658cb87674dee",
+  "dur": 2.252,
+  "env": "00369653773578235115887655100"
+ },
+ "after.flat#0": {
+  "file": "bond-pricing/a0acb6b4293397.mp3",
+  "hash": "a0acb6b4293397",
+  "dur": 1.287,
+  "env": "78632005839666400"
+ },
+ "after.flat#1": {
+  "file": "bond-pricing/f09e90130d1b58.mp3",
+  "hash": "f09e90130d1b58",
+  "dur": 3.658,
+  "env": "368626377748610395657747565260002368945723320"
+ },
+ "after.down#0": {
+  "file": "bond-pricing/24828ab85e78af.mp3",
+  "hash": "24828ab85e78af",
+  "dur": 2.131,
+  "env": "537787883647510558693475100"
+ },
+ "after.down#1": {
+  "file": "bond-pricing/0e28706a2d59bc.mp3",
+  "hash": "0e28706a2d59bc",
+  "dur": 4.558,
+  "env": "44559768757454694100024643582147244600095344310171774200"
+ },
+ "end#0": {
+  "file": "bond-pricing/8732b5a3914aea.mp3",
+  "hash": "8732b5a3914aea",
+  "dur": 3.151,
+  "env": "001386254713767633683766596004785699400"
+ },
+ "end#1": {
+  "file": "bond-pricing/b8cc922f6d4ab4.mp3",
+  "hash": "b8cc922f6d4ab4",
+  "dur": 3.232,
+  "env": "3694223435510009776988655632483441114300"
+ },
+ "end#2": {
+  "file": "bond-pricing/f8e781e0b9acdf.mp3",
+  "hash": "f8e781e0b9acdf",
+  "dur": 0.646,
+  "env": "477874100"
+ }
+}
