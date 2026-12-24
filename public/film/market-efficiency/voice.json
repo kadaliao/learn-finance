@@ -18,10 +18,10 @@
   "env": "000089866574576457500"
  },
  "bet#0": {
-  "file": "market-efficiency/c45d0c2aedc4f8.mp3",
-  "hash": "c45d0c2aedc4f8",
-  "dur": 6.305,
-  "env": "28469225981019845820019545778472000567710056765640003655455330004332652540000"
+  "file": "market-efficiency/c45d0c2aedc4f8-d5yd.mp3",
+  "hash": "c45d0c2aedc4f8+d5yd",
+  "dur": 6.755,
+  "env": "54974796000864693005643348896230010439900005236638360007445100266532532043222520000"
  },
  "run#0": {
   "file": "market-efficiency/6f60337378f8a0.mp3",
@@ -210,10 +210,10 @@
   "env": "017675551212986686776687000"
  },
  "after.peek#0": {
-  "file": "market-efficiency/a82e1ab1d13d64.mp3",
-  "hash": "a82e1ab1d13d64",
-  "dur": 3.209,
-  "env": "6956839624666635200003342433412486241000"
+  "file": "market-efficiency/a82e1ab1d13d64-cy6s.mp3",
+  "hash": "a82e1ab1d13d64+cy6s",
+  "dur": 3.238,
+  "env": "6964985964745310006544421001222655321100"
  },
  "after.peek#1": {
   "file": "market-efficiency/9f79cd9c7321bb.mp3",

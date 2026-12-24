@@ -168,10 +168,10 @@
   "env": "08753355322200068469837400265247852222100"
  },
  "flip.down#0": {
-  "file": "yield-curve/671dd2b0566edc.mp3",
-  "hash": "671dd2b0566edc",
-  "dur": 1.108,
-  "env": "787664857696000"
+  "file": "yield-curve/671dd2b0566edc-m0s3.mp3",
+  "hash": "671dd2b0566edc+m0s3",
+  "dur": 1.143,
+  "env": "660005547869600"
  },
  "flip.down#1": {
   "file": "yield-curve/699a0bf0b5924c.mp3",

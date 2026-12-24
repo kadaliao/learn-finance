@@ -54,7 +54,7 @@ const film: Film = {
     {
       kind: 'shot', id: 'offer', enter: 'cut', cues: [{ at: .1, sfx: 'water', gain: .35 }, { at: { line: 1, dt: 0 }, sfx: 'coins', gain: .5 }],
       lines: [
-        { who: 'azhou', text: '阿满！我赶着开船，这张修堤票原价让你，一百块！', style: 'in a hurry, generous' },
+        { who: 'azhou', text: '阿满！我赶着开船，这张修堤的票，原价让你，一百块！', style: 'in a hurry, generous' },
         { who: 'aman', text: '去年抢都抢不到的票！我要！', style: 'delighted, blurting' },
       ],
       scene: c => { const x = 960, [hx, hy] = spot('azhou', 'muse', 'hand', { x, y: 846, h: 690, face: 'L' }), out = ramp(c.t, c.at(0, .5), c.at(0, .7), E.back)

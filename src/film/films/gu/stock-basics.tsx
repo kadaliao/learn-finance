@@ -107,7 +107,7 @@ const film: Film = {
     {
       kind: 'shot', id: 'ladle', enter: 'cut', cues: [{ at: { line: 0, f: .1 }, sfx: 'water', gain: .5 }, { at: { line: 2, f: .2 }, sfx: 'pluck', gain: .4 }], pad: 1.3,
       lines: [
-        { who: 'laozhou', text: '工钱一万，税钱一万，盛到线为止。', style: 'counting out portions' },
+        { who: 'laozhou', text: '工钱一万，税钱一万，盛到线为止。', read: '工钱一万，税钱一万，成到线为止。', style: 'counting out portions' },
         { who: 'qianpo', text: '欠我的五万，也到线。多了我不要，少了可不行。', style: 'firm, amused' },
         { who: 'husan', text: '我这碗，怎么没画线？', style: 'suspicious' },
       ],
