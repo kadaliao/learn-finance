@@ -30,7 +30,7 @@ const film: Film = {
   beats: [
     {
       kind: 'shot', id: 'coin', enter: 'cut', lead: 1.5, pad: .35, cues: [{ at: .95, sfx: 'coin', gain: .9 }],
-      lines: [{ who: 'aman', text: '咦，旧伞里掉出一枚钱。写的是……货泉？', style: 'curious, natural pace' }],
+      lines: [{ who: 'aman', text: '咦？旧伞里，掉出一枚铜钱。写的是……货泉？', style: 'curious, clear articulation, unhurried' }],
       scene: c => {
         const y = track(c.t, [[0, -260], [.95, 390, E.in], [1.2, 330, E.out], [1.45, 390, E.in]]), spin = c.t < 1.45 ? Math.cos(c.t * 11) : 1, z = c.t > c.at(0, .9)
         return <Cam c={c} path={[[0, 800, 450, 1], [1.5, 800, 450, 1], [c.dur, 860, 410, 1.26]]}>
