@@ -39,3 +39,6 @@
 - 时泉：三角债的圈与糖钱（money）、盘香（interest）、旧条子（compound）、切年糕（ear）、四扇屏风与秤（tvm）、长街上一盏盏变小的灯笼（annuity）、舀不干的井（perpetuity）、倒退的船（real-rate）、会长的山（amortization）
 - 司渠：年关闸（npv）、帆的高与宽（irr）、两张影戏幕叠影（capital-budgeting）、两种木头的门槛（wacc）、船上的月饼（mm）、一百盏河灯（capital-structure）、十坛酒（payout）、一百滴雨和歪伞（agency）、隔街架桥（mna）
 - 债川：付息日剪票角（bond-basics）、一根轴三只辘轳（bond-pricing）、手提杆秤（ytm）、竹竿上的绸（yield-curve）、十年长的扁担（duration）、弯伞骨和直尺（convexity）、放出去的一百只鸽子（credit-risk）、官道和山路的镖（credit-spread）、一百扇窗与三级水潭（securitization）
+- 股江：末座没画线的粥碗（stock-basics）、梁上七块价牌和脚印（order-book）、漏钱的传匣（ddm）、没打开的画轴（dcf）、烧伞的灶（multiples）、跑在人前头翻过去的价牌（market-efficiency）、三层筛子（factor-models）、偏心的小戥子（behavioral）、把人吊上天的飞天伞（bubbles）
+
+封面不要剧透：poster 那一拍不能露出第一个猜数或断案的答案。
