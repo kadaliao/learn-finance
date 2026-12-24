@@ -40,13 +40,13 @@ function question(node: string, q: Question) {
   }
   if (q.type === 'order' && (q.items.length < 3 || q.items.length > 6)) errs.push(`${w}: 排序项 3–6 个`)
   if (q.type === 'match' && (q.pairs.length < 3 || q.pairs.length > 5 || new Set(q.pairs.map(p => p[1])).size !== q.pairs.length)) errs.push(`${w}: 配对 3–5 组且右侧不能重复`)
-  if (q.type === 'numeric') { const seen = new Set<string>()
+  if (q.type === 'numeric') { const seen = new Set<string>(), e0 = errs.length
     for (let s = 1; s <= 150; s++) { try { const i = q.make(rng(s * 7919)); seen.add(i.stem)
       if (!Number.isFinite(i.answer)) errs.push(`${w}: seed ${s} 答案不是有限数`)
       if (!(i.tol > 0)) errs.push(`${w}: tol 必须 > 0`)
       if (i.steps.length < 2) errs.push(`${w}: steps 至少两步`)
       ;[i.stem, ...i.steps].forEach(t => inline(`${w} seed ${s}`, t))
-    } catch (e) { errs.push(`${w}: seed ${s} 抛错 ${(e as Error).message}`) } if (errs.length > 60) break }
+    } catch (e) { errs.push(`${w}: seed ${s} 抛错 ${(e as Error).message}`) } if (errs.length > e0 + 3) return }
     if (seen.size < 12) errs.push(`${w}: 数字变化太少（150 次只有 ${seen.size} 种题面）`) }
 }
 const judge: Record<string, boolean[]> = {}
