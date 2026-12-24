@@ -70,7 +70,7 @@ const film: Film = {
       </Cam>,
     },
     {
-      kind: 'shot', id: 'worlds', enter: 'ink', pad: .9, cues: [{ at: { line: 1 }, sfx: 'water', gain: .6 }, { at: { line: 3, f: .2 }, sfx: 'coins' }],
+      kind: 'shot', id: 'worlds', enter: 'ink', pad: .6, cues: [{ at: { line: 1 }, sfx: 'water', gain: .6 }, { at: { line: 3, f: .2 }, sfx: 'coins' }],
       lines: [
         { who: 'narrator', text: '满记一股，今天一百块。就当明年，只有两种天。' },
         { who: 'narrator', text: '雨年，伞卖得好，涨到一百二。旱年，跌到九十。' },
@@ -154,15 +154,14 @@ const film: Film = {
           {c.t > z && <Actor c={c} who="aman" pose="cheer" x={800} y={1010} h={600} shadow={false} o={ramp(c.t, z, z + .25)} />}</Cam> },
     },
     {
-      kind: 'shot', id: 'cost', enter: 'fade', pad: .5, cues: [{ at: { line: 0, f: .5 }, sfx: 'coins' }, { at: { line: 1, f: .4 }, sfx: 'coins', gain: .4 }, { at: { line: 2, f: .5 }, sfx: 'gong', gain: .5 }],
+      kind: 'shot', id: 'cost', enter: 'fade', pad: .9, cues: [{ at: { line: 0, f: .4 }, sfx: 'coins' }, { at: { line: 1, f: .5 }, sfx: 'gong', gain: .5 }],
       lines: [
-        { who: 'laozhou', text: '今天配一份，股票要六十六块多。' },
-        { who: 'laozhou', text: '里头五十七块多，是借来的。明年连本带利，还六十。' },
+        { who: 'laozhou', text: '今天配一份，股票要六十六块多，大半是借来的。' },
         { who: 'laozhou', text: '自己只掏，九块五毛二。', style: 'landing it' },
       ],
-      scene: c => { const a = c.at(0, .5), b = c.at(1, .1), z = c.at(2, .4), back = c.at(1, .62), go = ramp(c.t, b, b + .9), big = ramp(c.t, z, z + .4)
-        return <Cam c={c} path={[[0, 800, 450, 1.04], [c.at(2) - .1, 800, 450, 1], [c.at(2) + .9, 680, 520, 1.12]]}><Backdrop set="bank" />
-          <Actor c={c} who="qianpo" pose={[[0, 'stern'], [c.at(1) - .05, 'invite'], [c.at(1, .6), 'giggle']]} x={1370} y={850} h={640} /><Actor c={c} who="laozhou" pose="abacus" face="R" x={215} y={850} h={640} />
+      scene: c => { const a = c.at(0, .3), b = c.at(0, .68), z = c.at(1, .4), back = c.at(0, .98), go = ramp(c.t, b, b + .9), big = ramp(c.t, z, z + .4)
+        return <Cam c={c} path={[[0, 800, 450, 1.04], [c.at(1) + .3, 800, 450, 1], [c.at(1) + 1.2, 680, 520, 1.12]]}><Backdrop set="bank" />
+          <Actor c={c} who="qianpo" pose={[[0, 'stern'], [c.at(0, .6), 'invite'], [c.at(1) - .1, 'giggle']]} x={1370} y={850} h={640} /><Actor c={c} who="laozhou" pose="abacus" face="R" x={215} y={850} h={640} />
           <Pile x={lerp(760, 960, go)} y={800} n={LOAN * ramp(c.t, a, a + .7)} w={92} per={14} cols={5} /><Pile x={lerp(760, 540, go)} y={800} n={PRICE * ramp(c.t, a, a + .7)} w={92} per={10} cols={1} />
           <T x={760} y={545} size={42} halo o={1 - go}>三分之二股，值</T><BigNum v={STOCK * ramp(c.t, a, a + .7)} x={760} y={640} size={90} fmt={v => fmt(v, 2)} unit="元" o={(1 - go) * ramp(c.t, a - .1, a)} />
           <Fade c={c} from={b + .7}><T x={980} y={520} size={42} halo>借来的</T><T x={980} y={595} size={66} halo>57.14</T></Fade><Fade c={c} from={back} dy={20}><Tag x={980} y={436} size={40} color={C.zheshi}>{`年利 5%，明年还 ${fmt(debt(BEST), 0)}`}</Tag></Fade>

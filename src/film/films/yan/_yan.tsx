@@ -1,5 +1,5 @@
 // 衍峡几部片子共用的小道具
-import { C, Layer, Seal, T, clamp, fmt, hash } from '../../kit/index.ts'
+import { Actor, C, Layer, Seal, T, clamp, fmt, hash, type FrameCtx } from '../../kit/index.ts'
 
 export const signed = (v: number, d = 0) => (v > 0 ? '+' : v < 0 ? '−' : '') + fmt(Math.abs(v), d)
 export const tone = (v: number) => v < 0 ? C.zhusha : v > 0 ? C.shilv : C.mo
@@ -20,4 +20,9 @@ export function Rain({ t, o = 1, n = 70, slant = .35, x = 0, w = 1900 }: { t: nu
     const y = (hash(i, 2) * 1100 + t * (900 + hash(i, 1) * 500)) % 1100 - 100, l = 46 + hash(i, 4) * 40
     return <path key={i} d={`M${x + hash(i, 3) * w - y * slant} ${y}l${-l * slant} ${l}`} />
   })}</g>
+}
+/** 第 i 个街坊：四种路人轮着来 */
+export function Passer({ i, ...q }: { c: FrameCtx; i: number; x: number | [number, number, ((t: number) => number)?][]; y: number; h: number; face?: 'L' | 'R'; o?: number }) {
+  const k = ((i % 4) + 4) % 4
+  return k === 0 ? <Actor {...q} who="nong" pose="wait" /> : k === 1 ? <Actor {...q} who="sao" pose="gossip" /> : k === 2 ? <Actor {...q} who="sheng" pose="peer" /> : <Actor {...q} who="lu" pose="back" />
 }
