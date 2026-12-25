@@ -137,7 +137,7 @@ const film: Film = {
           {YEARS.map(i => { const nw = ramp(c.t, k + i * .1, k + i * .1 + .5, E.out) * 4, od = ramp(c.t, c.at(0, .26) + i * .08, c.at(0, .26) + i * .08 + .4, E.out) * 3, h = ramp(c.t, c.at(0, .5 + i * .085), c.at(0, .5 + i * .085) + .2, E.back)
             const e = E.io(clamp(fly * 1.6 - (i - 1) * .15)), x1 = X(i) - 35, x2 = X(i) + 35, cx = lerp(x2, 480 + (i - 1) * 150, e), cy = lerp(Y(3), 348, e), d = lerp(1, df(i), sh)
             return <g key={i}><g opacity={1 - .35 * e}>{[0, 1, 2, 3].map(j => nw > j && <Coin key={j} x={x1} y={Y(j)} w={w} o={clamp(nw - j)} />)}{[0, 1, 2].map(j => od > j && <Coin key={j} x={x2} y={Y(j)} w={w} o={clamp(od - j)} />)}</g>
-              {h > 0 && <circle cx={x2} cy={Y(3)} r={w / 2 * h - 2} fill="#f0e0b8" fillOpacity=".5" stroke="#d63a24" strokeWidth="6" strokeDasharray="10 7" opacity={1 - .4 * e} />}
+              {h > 0 && <circle cx={x2} cy={Y(3)} r={Math.max(0, w / 2 * h - 2)} fill="#f0e0b8" fillOpacity=".5" stroke="#d63a24" strokeWidth="6" strokeDasharray="10 7" opacity={1 - .4 * e} />}
               {i === 1 && nw > 3.5 && <T x={x1} y={Y(4) + 20} size={46} halo>新</T>}{i === 1 && od > 2.5 && <T x={x2 + 4} y={Y(4) + 20} size={46} halo color={C.zhusha}>旧</T>}{c.t > k + .3 && <T x={X(i)} y={base + 40} size={34} halo>{`第 ${i} 年`}</T>}
               {e > 0 && <><circle cx={cx} cy={cy} r={lerp(w / 2, 64, e)} fill="none" stroke={C.zhusha} strokeWidth="4" strokeDasharray="9 8" opacity={clamp(e * 2 - 1)} /><Coin x={cx} y={cy} w={lerp(w, 126, e) * d} o={clamp(e * 4)} /></>}</g> })}
           {five > 0 && done < 1 && <T x={780} y={232} size={112} halo color={C.zhusha} o={five * (1 - done)}>{sh > 0 ? fmt(sum, 2) : '5'}<tspan fontSize="48" dx="8">元</tspan></T>}
