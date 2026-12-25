@@ -4,6 +4,8 @@
 
 每眼泉有一课讲解（带能拨的实验）、一套题，还有一部会停下来等你动手的短片。
 
+在线看：<https://kadaliao.github.io/learn-finance/>
+
 ## 跑起来
 
 ```bash
