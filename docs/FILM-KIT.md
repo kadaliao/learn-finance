@@ -168,5 +168,6 @@ export default film
 - 只改自己的 `src/film/films/<river>/<id>.tsx`。要新组件先写在自己文件里，工具箱由一个人合。`FILM_URL` 指着会热更新的 dev server 时，别人一存文件页面就刷新，`film-check` 会自动重来一次；还不行就去掉 `FILM_URL`。
 - `public/film/<id>/`、`.shots/film/<id>*.jpg` 按影片分开，不会互相覆盖。**同一部片别两个人同时配音。**
 - 配音：全机共用 3 个名额（`.shots/film/.slots`），自动排队，每分钟不超过 20 次。多开几个进程不会更快，也不会超。不要绕过 `voice.ts` 直接调 `tts.py`。
+- 旁白是「知性女声」（Qwen3-TTS serena，`cast.ts` 里标了 `local`）：用本机模型录、本机 Whisper 听写，不花钱，一次一句；旁白的 `Line.style` 不起作用，整季保持一个语气。角色仍用各自的声音。
 - 端口和缓存：脚本自己挑空闲端口，缓存按进程分开。自己开 dev server 要另选端口、另设 `cacheDir`。
 - 渲 mp4 一次只跑一部，它自己会开 4 路。

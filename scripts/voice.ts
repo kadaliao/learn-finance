@@ -6,13 +6,13 @@
 //   核对的规矩：同音字放过；数字不一致算错；八字以内的短句和带数字的句子，增、漏、改一个字都列出来
 //   录完会自动听写一遍：念成外语、数字念错、或和台词差太远的，自己换个说法重录；别的可疑处列出来给人听。--check 把已有的也补听一遍
 //   node scripts/voice.ts <id> --redo <key 的一部分>   这几句重录（换一版语气）
-// 可以多个进程同时跑：全机共用 3 个名额，自动限速。
+// 可以多个进程同时跑：全机共用 3 个名额，自动限速。旁白用本机模型录和听写（voice-local.py），一次一句，不花钱。
 import { execFile } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { appendFileSync, existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, statSync, utimesSync, writeFileSync } from 'node:fs'
 import { homedir } from 'node:os'
 import { promisify } from 'node:util'
-import { CAST, TTS_MODEL } from '../src/film/cast.ts'
+import { CAST, LOCAL_MODEL, TTS_MODEL } from '../src/film/cast.ts'
 import { allLines } from '../src/film/engine.ts'
 import type { Film, Line, VoiceManifest } from '../src/film/types.ts'
 import { compare, type Verdict } from './hear.ts'
@@ -25,13 +25,13 @@ if (ids.includes('_kit')) stop('_kit 是样张，不配音')
 const SCRIPTS = homedir() + '/.agents/skills/tts/scripts/', TMP = ROOT + '.shots/film/.voice', RAW = TMP + '/raw', SLOTS = ROOT + '.shots/film/.slots'
 mkdirSync(RAW, { recursive: true }); mkdirSync(SLOTS, { recursive: true })
 
-const styleOf = (l: Line) => [CAST[l.who].style, l.style].filter(Boolean).join(', ')
-const rawHash = (l: Line) => createHash('sha1').update([l.read ?? l.text, CAST[l.who].tts, styleOf(l), TTS_MODEL].join('\n')).digest('hex').slice(0, 14)
+const styleOf = (l: Line) => CAST[l.who].local ? CAST[l.who].style : [CAST[l.who].style, l.style].filter(Boolean).join(', ')
+const rawHash = (l: Line) => createHash('sha1').update([l.read ?? l.text, CAST[l.who].tts, styleOf(l), CAST[l.who].local ? LOCAL_MODEL : TTS_MODEL].join('\n')).digest('hex').slice(0, 14)
 /** 每次都点明说什么话；不算进哈希，早先录好的照用 */
 const TONGUE = 'speaking Mandarin Chinese, '
 const MAXGAP = .4
 /** 这句录得比该有的语速慢多少，就加快多少；短句、本来就快的少动 */
-function tempoOf(l: Line, sec: number): number { const n = ((l.read ?? l.text).match(/[\u4e00-\u9fff]/g) ?? []).length, k = CAST[l.who].pace / (n / sec); return n < 2 ? 1 : +Math.max(.95, Math.min(n < 6 ? 1.3 : 1.5, k ** (n < 6 ? .6 : .92))).toFixed(3) }
+function tempoOf(l: Line, sec: number): number { const n = ((l.read ?? l.text).match(/[\u4e00-\u9fff]/g) ?? []).length, k = CAST[l.who].pace / (n / sec); if (CAST[l.who].local) return n < 5 ? 1 : +Math.max(.95, Math.min(1.2, k)).toFixed(3); return n < 2 ? 1 : +Math.max(.95, Math.min(n < 6 ? 1.3 : 1.5, k ** (n < 6 ? .6 : .92))).toFixed(3) }
 const hashOf = (l: Line) => createHash('sha1').update(rawHash(l) + CAST[l.who].pace + 'v4' + MAXGAP).digest('hex').slice(0, 14)
 
 const pidOf = (d: string) => { try { return readFileSync(d + '/pid', 'utf8') } catch { return '' } }
@@ -50,6 +50,18 @@ async function slot<T>(f: () => Promise<T>): Promise<T> {
     await sleep(700 + Math.random() * 900)
   }
 }
+/** 本机模型一次只跑一句 */
+const LOCAL = ROOT + 'scripts/voice-local.py', TTS_HOME = process.env.TTS_HOME ?? '/Volumes/Data-External/MacCache/tts'
+let queue: Promise<unknown> = Promise.resolve()
+function alone<T>(f: () => Promise<T>): Promise<T> { const p = queue.then(f, f); queue = p.catch(() => {}); return p }
+const quiet = { UV_CACHE_DIR: '/Volumes/Data-External/MacCache/uv', ...process.env, HF_HUB_OFFLINE: '1' }
+async function record(l: Line, out: string, style: string, seed: number): Promise<void> {
+  const text = l.read ?? l.text, c = CAST[l.who]
+  if (c.local) await alone(() => run(TTS_HOME + '/venv/bin/python', [LOCAL, 'say', out, String(seed), c.tts, style, text], { timeout: 1_500_000, env: quiet }))
+  else await slot(() => run('python3', [SCRIPTS + 'tts.py', text, '-o', out, '--voice', c.tts, '--model', TTS_MODEL, '--style', TONGUE + style], { timeout: 140_000 }))
+}
+/** 本机 Whisper 听写 */
+const whisper = (f: string) => alone(async () => (await run('uvx', ['--offline', '--from', 'mlx-whisper', 'python', LOCAL, 'hear', f], { timeout: 300_000, env: quiet })).stdout.match(/^听到\t(.*)$/m)?.[1] ?? '')
 /** 句子中间超过 MAXGAP 秒的空白收到 MAXGAP：留得住语气，不拖 */
 function squeeze(x: Float32Array): Float32Array {
   const F = 240, n = Math.floor(x.length / F), quiet = Array.from({ length: n }, (_, i) => { let s = 0; for (let j = i * F; j < (i + 1) * F; j++) s += x[j] * x[j]; return Math.sqrt(s / F) < .008 }), max = Math.round(MAXGAP * 100), out: Float32Array[] = []; let from = 0
@@ -60,7 +72,7 @@ function squeeze(x: Float32Array): Float32Array {
 /** 短句偶尔会被念成外语（「看好了」念成 can holler）。录完听写一遍，不像就重录 */
 const HEAR = TMP + '/heard', bare = (s: string) => s.replace(/[^\u4e00-\u9fff]/g, ''); mkdirSync(HEAR, { recursive: true })
 async function hear(l: Line, wav: string): Promise<{ ok: boolean; got: string; v: Verdict }> {
-  const got = (await run('python3', [SCRIPTS + 'listen.py', wav, '--ask', '逐字写出听到的话。听到什么语言就写什么语言。数字写成汉字。'], { timeout: 60_000 })).stdout.trim(), a = [...bare(l.read ?? l.text)], b = [...bare(got)], abc = (got.match(/[a-z]+/gi) ?? []).length
+  const got = CAST[l.who].local ? await whisper(wav) : (await run('python3', [SCRIPTS + 'listen.py', wav, '--ask', '逐字写出听到的话。听到什么语言就写什么语言。数字写成汉字。'], { timeout: 60_000 })).stdout.trim(), a = [...bare(l.read ?? l.text)], b = [...bare(got)], abc = (got.match(/[a-z]+/gi) ?? []).length
   let row = new Array(b.length + 1).fill(0) as number[]; for (const c of a) { const next = [0]; b.forEach((d, j) => next.push(c === d ? row[j] + 1 : Math.max(row[j + 1], next[j]))); row = next }
   const v = compare(l.read ?? l.text, got)
   return { v, got, ok: !v.number && (a.length < 2 || row[b.length] / a.length >= (a.length < 6 ? .4 : .5) && abc <= ((l.read ?? l.text).match(/[a-z]+/gi) ?? []).length + 1) }
@@ -72,7 +84,7 @@ async function verify(l: Line, raw: string, part: string) {
     if (h.v.look) { try { const h2 = await hear(l, raw); if (h2.ok && !h2.v.look) h = h2 } catch { /* 用第一遍的 */ } } // 听写自己也会听错，可疑的再听一遍
     if (h.ok) { writeFileSync(mark, h.got); if (h.v.look && !h.v.mood) console.log(`  要人听一下（${h.v.diffs.join('、')}）：${l.read ?? l.text} → ${h.got.replace(/\s+/g, ' ')}`); return }
     console.log(`  念错了，${k < 3 ? '重录' : '留着，要人听'}：${l.text.slice(0, 20)} → ${h.got.replace(/\s+/g, ' ').slice(0, 40)}`); if (k >= 3) return
-    await slot(() => run('python3', [SCRIPTS + 'tts.py', l.read ?? l.text, '-o', part, '--voice', CAST[l.who].tts, '--model', TTS_MODEL, '--style', TONGUE + (k < 1 ? styleOf(l) : CAST[l.who].style)], { timeout: 140_000 })); renameSync(part, raw); note({ raw: rawHash(l), ok: true, again: true, n: [...(l.read ?? l.text)].length })
+    await record(l, part, k < 1 ? styleOf(l) : CAST[l.who].style, 11 + k); renameSync(part, raw); note({ raw: rawHash(l), ok: true, again: true, n: [...(l.read ?? l.text)].length })
   }
 }
 async function speak(l: Line, out: string, fresh: boolean): Promise<{ dur: number; env: string }> {
@@ -81,7 +93,7 @@ async function speak(l: Line, out: string, fresh: boolean): Promise<{ dur: numbe
   if (fresh) rmSync(`${HEAR}/${rawHash(l)}`, { force: true })
   if (fresh || !existsSync(raw)) for (let k = 0; ; k++) {
     const t0 = Date.now()
-    try { await slot(() => run('python3', [SCRIPTS + 'tts.py', l.read ?? l.text, '-o', part, '--voice', CAST[l.who].tts, '--model', TTS_MODEL, '--style', TONGUE + styleOf(l)], { timeout: 140_000 })); renameSync(part, raw); note({ raw: rawHash(l), ok: true, n: [...(l.read ?? l.text)].length, ms: Date.now() - t0 }); break }
+    try { await record(l, part, styleOf(l), fresh ? Date.now() % 9973 : 7); renameSync(part, raw); note({ raw: rawHash(l), ok: true, n: [...(l.read ?? l.text)].length, ms: Date.now() - t0 }); break }
     catch (e) { const m = String((e as { stderr?: string }).stderr ?? (e as Error).message).replace(/Bearer \S+/g, ''); note({ raw: rawHash(l), ok: false, ms: Date.now() - t0 }); if (k >= 6) throw new Error(m.slice(-300)); console.log(`  重试 ${k + 1}：${m.trim().split('\n').pop()?.slice(0, 110)}`); await sleep(Math.min(60_000, 4000 * 2 ** k) * (.8 + Math.random() * .5)) }
   }
   await verify(l, raw, part)
@@ -126,7 +138,8 @@ for (const id of ids) {
 await L.close(); await sleep(50); process.exit(failed ? 1 : 0)
 
 /** 听一段成品 mp3，写出听到的字 */
-async function dictate(file: string, wav: string): Promise<string> {
+async function dictate(file: string, wav: string, local?: boolean): Promise<string> {
+  if (local) return whisper(file)
   await run('ffmpeg', ['-v', 'error', '-y', '-i', file, '-ar', '16000', '-ac', '1', wav]); let got = ''
   for (let k = 0; k < 4 && !got; k++) try { got = (await run('python3', [SCRIPTS + 'listen.py', wav, '--ask', '只逐字写出听到的中文，数字写成汉字，不要任何别的话。'], { timeout: 90_000 })).stdout.trim() } catch { await sleep(2500 * (k + 1)) }
   rmSync(wav, { force: true }); return got
@@ -136,7 +149,7 @@ async function listen(id: string, all: ReturnType<typeof allLines>, m: VoiceMani
   const uniq = [...new Map(all.filter(x => m[x.key]).map(x => [m[x.key].file, x])).values()], arg = opt('listen'), keys = arg && !/^\d+$/.test(arg) ? arg.split(',') : undefined, n = keys ? 0 : +(arg ?? 0) || uniq.length
   const pick = keys ? all.filter(x => m[x.key] && keys.some(k => x.key.includes(k))) : uniq.filter((_, i) => i % Math.ceil(uniq.length / n) === 0)
   if (!pick.length) { console.log(`${id}：没有配过音的台词对得上「${arg}」。key 有：${all.map(x => x.key).join(' ')}`); failed++; return }
-  for (const x of pick) { const want = x.line.read ?? x.line.text, got = await dictate(`${dir}/${m[x.key].file.split('/').pop()}`, `${TMP}/listen-${process.pid}.wav`), v = compare(want, got), g = grade(v, got)
+  for (const x of pick) { const want = x.line.read ?? x.line.text, got = await dictate(`${dir}/${m[x.key].file.split('/').pop()}`, `${TMP}/listen-${process.pid}.wav`, CAST[x.line.who].local), v = compare(want, got), g = grade(v, got)
     console.log(`${g ? '？' : '✓'} ${id} ${x.key}  台词：${want}${g || v.diffs.length ? `\n     听到：${got.replace(/\s+/g, ' ').slice(0, 120)}${g ? `   【${g}】` : ''}${v.diffs.length ? ` ${v.diffs.join('、')}` : ''}` : ''}`) }
 }
 /** 只读核对。听写结果按录音文件名记下来，改了规矩可以不花钱重判；可疑的再听一遍，两遍都可疑才列 */
@@ -146,7 +159,7 @@ async function review(id: string, all: ReturnType<typeof allLines>, m: VoiceMani
   await Promise.all(Array.from({ length: 3 }, async (_, w) => { for (let x = todo.shift(); x; x = todo.shift()) { const name = m[x.key].file.split('/').pop()!, want = x.line.read ?? x.line.text, mark = `${box}/${name.replace('.mp3', '')}.json`
     const heard: string[] = existsSync(mark) ? JSON.parse(readFileSync(mark, 'utf8')) : []
     let v = compare(want, heard[0] ?? ''), got = heard[0] ?? ''
-    for (let k = 0; k < 2; k++) { if (!heard[k]) { const h = await dictate(`${dir}/${name}`, `${TMP}/review-${process.pid}-${w}.wav`); if (!h) break; heard[k] = h; writeFileSync(mark, JSON.stringify(heard)) } const q = compare(want, heard[k]); if (!k || !q.look || q.diffs.length < v.diffs.length) { v = q; got = heard[k] } if (!q.look) break }
+    for (let k = 0; k < 2; k++) { if (!heard[k]) { const h = await dictate(`${dir}/${name}`, `${TMP}/review-${process.pid}-${w}.wav`, CAST[x.line.who].local); if (!h) break; heard[k] = h; writeFileSync(mark, JSON.stringify(heard)) } const q = compare(want, heard[k]); if (!k || !q.look || q.diffs.length < v.diffs.length) { v = q; got = heard[k] } if (!q.look) break }
     const g = grade(v, got); if (g) out.push({ x, g, got, v }) } }))
   const rank = ['没听到', '数字不对', '改了字', '近音', '语气词'], mood = out.filter(o => o.g === '语气词'); out.sort((a, b) => rank.indexOf(a.g) - rank.indexOf(b.g))
   console.log(`${out.length > mood.length ? '？' : '✓'} ${id}：核对 ${count} 句，可疑 ${out.length - mood.length}${mood.length ? `，另有 ${mood.length} 句只差语气词（${mood.map(o => `${o.x.key} ${o.v.diffs.join('、')}`).join('；')}）` : ''}${stale ? `，另有 ${stale} 句还没配音或台词改过` : ''}`)
